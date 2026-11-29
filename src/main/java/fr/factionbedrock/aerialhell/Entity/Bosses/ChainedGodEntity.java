@@ -17,7 +17,6 @@ import fr.factionbedrock.aerialhell.Registry.AerialHellSoundEvents;
 import fr.factionbedrock.aerialhell.Registry.Entities.AerialHellEntities;
 import fr.factionbedrock.aerialhell.Registry.Misc.AerialHellTags;
 import fr.factionbedrock.aerialhell.Util.EntityHelper;
-import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
@@ -249,7 +248,9 @@ public class ChainedGodEntity extends AbstractBossEntity implements ImplodingEnt
 		{
 			if (this.lastDamageSource != null && lastDamageSource.getEntity() instanceof ServerPlayer player)
 			{
-				CriteriaTriggers.PLAYER_KILLED_ENTITY.trigger(player, this, lastDamageSource);
+				//forcing the chained god to remember the attacker
+				//so that vanilla gives the stats, scoreboard, advancement, and experience to the player
+				this.setLastHurtByPlayer(player, 100);
 			}
 			this.tryDying(this.lastDamageSource == null ? this.damageSources().generic() : this.lastDamageSource);
 		}

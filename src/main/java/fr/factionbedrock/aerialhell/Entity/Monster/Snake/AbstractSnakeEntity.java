@@ -23,6 +23,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
@@ -65,6 +66,7 @@ public abstract class AbstractSnakeEntity extends AbstractCustomHurtMonsterEntit
     protected boolean reverseDrag;
     protected int timeInInvalidSituation;
     private static final int MAX_TIME_IN_INVALID_SITUATION = 20; //in tick
+    @Nullable private DamageSource propagatedDeathSource; //original damage source, if this body part dies because another body part died
 
     public AbstractSnakeEntity(EntityType<? extends AbstractSnakeEntity> type, Level world)
     {
@@ -76,6 +78,7 @@ public abstract class AbstractSnakeEntity extends AbstractCustomHurtMonsterEntit
         this.bodyPartDeathReaction = this.getBodyPartDeathReaction();
         this.length = this.getLength().sample(this.getRandom());
         this.timeInInvalidSituation = 0;
+        this.propagatedDeathSource = null;
     }
 
     protected abstract BodyPartDeathReaction getBodyPartDeathReaction();
@@ -413,8 +416,23 @@ public abstract class AbstractSnakeEntity extends AbstractCustomHurtMonsterEntit
     {
         AbstractSnakeEntity torchbearer = direction == SendDirection.BACKWARD ? this.nextBodyPart : this.previousBodyPart; //next one to receive and send the message
         if (torchbearer != null) {torchbearer.sendDie(damageSource, sender, direction);}
+        this.dieFromPropagation(damageSource);
+    }
+
+    //death propagated from another body part : only the body part really killed counts as a kill (vanilla kill statistics, scoreboard, advancements)
+    //this body part dies with a damage source without attacker and gives no kill credit, but its loot still uses the original damage source (looting)
+    protected void dieFromPropagation(DamageSource originalSource)
+    {
+        this.propagatedDeathSource = originalSource;
         this.setHealth(0.0F);
-        this.customOnDeath(damageSource, this.shouldPlayHurtOrDeathSoundOnHurt());
+        this.customOnDeath(new DamageSource(originalSource.typeHolder()), this.shouldPlayHurtOrDeathSoundOnHurt());
+    }
+
+    @Override @Nullable public LivingEntity getKillCredit() {return this.propagatedDeathSource == null ? super.getKillCredit() : null;}
+
+    @Override protected void dropFromLootTable(ServerLevel level, DamageSource damageSource, boolean playerKilled)
+    {
+        super.dropFromLootTable(level, this.propagatedDeathSource == null ? damageSource : this.propagatedDeathSource, playerKilled);
     }
 
     public void sendRemove(ServerLevel serverWorld, RemovalReason reason, AbstractSnakeEntity sender, SendDirection direction)
@@ -439,33 +457,31 @@ public abstract class AbstractSnakeEntity extends AbstractCustomHurtMonsterEntit
 
     @Override public void customOnDeath(DamageSource damageSource, boolean playSound)
     {
+        DamageSource originalSource = this.propagatedDeathSource == null ? damageSource : this.propagatedDeathSource; //propagated to the other body parts
         if (this.bodyPartDeathReaction == BodyPartDeathReaction.ALWAYS_DIE)
         {
             AbstractSnakeEntity head = this.getHead();
             if (head != null && !head.isDeadOrDying())
             {
-                head.setHealth(0.0F);
-                head.customOnDeath(damageSource, head.shouldPlayHurtOrDeathSoundOnHurt()); //mélange entre die et customDie
+                head.dieFromPropagation(originalSource); //mélange entre die et customDie
             }
             if (this.nextBodyPart != null && !this.nextBodyPart.isDeadOrDying())
             {
-                this.nextBodyPart.setHealth(0.0F);
-                this.nextBodyPart.customOnDeath(damageSource, this.nextBodyPart.shouldPlayHurtOrDeathSoundOnHurt());
+                this.nextBodyPart.dieFromPropagation(originalSource);
             }
         }
         else if (this.nextBodyPart != null)
         {
             if (this.bodyPartDeathReaction == BodyPartDeathReaction.LOOSE_TAIL)
             {
-                this.nextBodyPart.setHealth(0.0F);
-                this.nextBodyPart.customOnDeath(damageSource, this.nextBodyPart.shouldPlayHurtOrDeathSoundOnHurt());
+                this.nextBodyPart.dieFromPropagation(originalSource);
             }
             else if (this.bodyPartDeathReaction == BodyPartDeathReaction.ALWAYS_SPLIT) {}
             else if (this.bodyPartDeathReaction == BodyPartDeathReaction.SPLIT_IF_NOT_HEAD)
             {
                 if (this.isHead())
                 {
-                    this.nextBodyPart.sendDie(damageSource, this, SendDirection.BACKWARD);
+                    this.nextBodyPart.sendDie(originalSource, this, SendDirection.BACKWARD);
                 }
             }
         }
