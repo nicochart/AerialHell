@@ -95,6 +95,10 @@ public class BlockCrackerItem extends WithInformationItem
         else if (previousBlock == AerialHellBlocks.SLIPPERY_SAND_STONE_BRICKS_SLAB.get()) {return AerialHellBlocks.CRACKED_SLIPPERY_SAND_STONE_BRICKS_SLAB.get();}
         else if (previousBlock == AerialHellBlocks.SLIPPERY_SAND_STONE_BRICKS_STAIRS.get()) {return AerialHellBlocks.CRACKED_SLIPPERY_SAND_STONE_BRICKS_STAIRS.get();}
         else if (previousBlock == AerialHellBlocks.SLIPPERY_SAND_STONE_BRICKS_WALL.get()) {return AerialHellBlocks.CRACKED_SLIPPERY_SAND_STONE_BRICKS_WALL.get();}
+        else if (previousBlock == AerialHellBlocks.STELLAR_STONE_BRICKS.get()) {return AerialHellBlocks.CRACKED_STELLAR_STONE_BRICKS.get();}
+        else if (previousBlock == AerialHellBlocks.STELLAR_STONE_BRICKS_SLAB.get()) {return AerialHellBlocks.CRACKED_STELLAR_STONE_BRICKS_SLAB.get();}
+        else if (previousBlock == AerialHellBlocks.STELLAR_STONE_BRICKS_STAIRS.get()) {return AerialHellBlocks.CRACKED_STELLAR_STONE_BRICKS_STAIRS.get();}
+        else if (previousBlock == AerialHellBlocks.STELLAR_STONE_BRICKS_WALL.get()) {return AerialHellBlocks.CRACKED_STELLAR_STONE_BRICKS_WALL.get();}
         return null;
     }
 }

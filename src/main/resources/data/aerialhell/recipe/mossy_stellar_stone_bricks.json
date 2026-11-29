@@ -1,0 +1,11 @@
+{
+    "type": "minecraft:crafting_shapeless",
+    "ingredients": [
+        "aerialhell:stellar_stone_bricks",
+        "minecraft:vine"
+    ],
+    "result": {
+        "id": "aerialhell:mossy_stellar_stone_bricks",
+        "count": 1
+    }
+}

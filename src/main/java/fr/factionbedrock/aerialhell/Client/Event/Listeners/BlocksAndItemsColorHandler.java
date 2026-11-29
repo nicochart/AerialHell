@@ -69,6 +69,10 @@ public class BlocksAndItemsColorHandler
                 AerialHellBlocks.MOSSY_STELLAR_COBBLESTONE_SLAB.get(),
                 AerialHellBlocks.MOSSY_STELLAR_STONE_STAIRS.get(),
                 AerialHellBlocks.MOSSY_STELLAR_COBBLESTONE_STAIRS.get(),
+                AerialHellBlocks.MOSSY_STELLAR_STONE_BRICKS.get(),
+                AerialHellBlocks.MOSSY_STELLAR_STONE_BRICKS_WALL.get(),
+                AerialHellBlocks.MOSSY_STELLAR_STONE_BRICKS_SLAB.get(),
+                AerialHellBlocks.MOSSY_STELLAR_STONE_BRICKS_STAIRS.get(),
                 AerialHellBlocks.MOSSY_MUD_BRICKS.get(),
                 AerialHellBlocks.MOSSY_MUD_BRICKS_WALL.get(),
                 AerialHellBlocks.MOSSY_MUD_BRICKS_SLAB.get(),
@@ -145,7 +149,7 @@ public class BlocksAndItemsColorHandler
                 {
                     return ColorHandlerHelper.getPurpleShadowVegetationTint(level, pos);
                 }
-                else if (state.is(AerialHellBlocks.MOSSY_STELLAR_STONE.get()) || state.is(AerialHellBlocks.MOSSY_STELLAR_COBBLESTONE.get()) || state.is(AerialHellBlocks.MOSSY_STELLAR_STONE_WALL.get()) || state.is(AerialHellBlocks.MOSSY_STELLAR_COBBLESTONE_WALL.get()) || state.is(AerialHellBlocks.MOSSY_STELLAR_STONE_SLAB.get()) || state.is(AerialHellBlocks.MOSSY_STELLAR_COBBLESTONE_SLAB.get()) || state.is(AerialHellBlocks.MOSSY_STELLAR_STONE_STAIRS.get()) || state.is(AerialHellBlocks.MOSSY_STELLAR_COBBLESTONE_STAIRS.get()) || state.is(AerialHellBlocks.MOSSY_MUD_BRICKS.get()) || state.is(AerialHellBlocks.MOSSY_MUD_BRICKS_WALL.get()) || state.is(AerialHellBlocks.MOSSY_MUD_BRICKS_SLAB.get()) || state.is(AerialHellBlocks.MOSSY_MUD_BRICKS_STAIRS.get()) || state.is(AerialHellBlocks.MOSSY_SHADOW_CATACOMBS_BRICKS.get()) || state.is(AerialHellBlocks.MOSSY_SHADOW_CATACOMBS_BRICKS_WALL.get()) || state.is(AerialHellBlocks.MOSSY_SHADOW_CATACOMBS_BRICKS_SLAB.get()) || state.is(AerialHellBlocks.MOSSY_SHADOW_CATACOMBS_BRICKS_STAIRS.get()))
+                else if (state.is(AerialHellBlocks.MOSSY_STELLAR_STONE.get()) || state.is(AerialHellBlocks.MOSSY_STELLAR_COBBLESTONE.get()) || state.is(AerialHellBlocks.MOSSY_STELLAR_STONE_WALL.get()) || state.is(AerialHellBlocks.MOSSY_STELLAR_COBBLESTONE_WALL.get()) || state.is(AerialHellBlocks.MOSSY_STELLAR_STONE_SLAB.get()) || state.is(AerialHellBlocks.MOSSY_STELLAR_COBBLESTONE_SLAB.get()) || state.is(AerialHellBlocks.MOSSY_STELLAR_STONE_STAIRS.get()) || state.is(AerialHellBlocks.MOSSY_STELLAR_COBBLESTONE_STAIRS.get()) || state.is(AerialHellBlocks.MOSSY_STELLAR_STONE_BRICKS.get()) || state.is(AerialHellBlocks.MOSSY_STELLAR_STONE_BRICKS_WALL.get()) || state.is(AerialHellBlocks.MOSSY_STELLAR_STONE_BRICKS_SLAB.get()) || state.is(AerialHellBlocks.MOSSY_STELLAR_STONE_BRICKS_STAIRS.get()) || state.is(AerialHellBlocks.MOSSY_MUD_BRICKS.get()) || state.is(AerialHellBlocks.MOSSY_MUD_BRICKS_WALL.get()) || state.is(AerialHellBlocks.MOSSY_MUD_BRICKS_SLAB.get()) || state.is(AerialHellBlocks.MOSSY_MUD_BRICKS_STAIRS.get()) || state.is(AerialHellBlocks.MOSSY_SHADOW_CATACOMBS_BRICKS.get()) || state.is(AerialHellBlocks.MOSSY_SHADOW_CATACOMBS_BRICKS_WALL.get()) || state.is(AerialHellBlocks.MOSSY_SHADOW_CATACOMBS_BRICKS_SLAB.get()) || state.is(AerialHellBlocks.MOSSY_SHADOW_CATACOMBS_BRICKS_STAIRS.get()))
                 {
                     return ColorHandlerHelper.getPurpleShadowVegetationTint(level, pos);
                 }

@@ -240,6 +240,8 @@ public class AerialHellBlocks
 	public static final DeferredBlock<Block> STELLAR_STONE_BRICKS = BLOCKS.register(Keys.STELLAR_STONE_BRICKS.identifier().getPath(), () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICKS).setId(Keys.STELLAR_STONE_BRICKS).strength(0.5F, 10.0F)));
 	public static final DeferredBlock<Block> MOSSY_STELLAR_STONE = BLOCKS.register(Keys.MOSSY_STELLAR_STONE.identifier().getPath(), () -> new Block(BlockBehaviour.Properties.ofFullCopy(STELLAR_STONE.get()).setId(Keys.MOSSY_STELLAR_STONE)));
 	public static final DeferredBlock<Block> MOSSY_STELLAR_COBBLESTONE = BLOCKS.register(Keys.MOSSY_STELLAR_COBBLESTONE.identifier().getPath(), () -> new Block(BlockBehaviour.Properties.ofFullCopy(STELLAR_STONE.get()).setId(Keys.MOSSY_STELLAR_COBBLESTONE)));
+	public static final DeferredBlock<Block> MOSSY_STELLAR_STONE_BRICKS = BLOCKS.register(Keys.MOSSY_STELLAR_STONE_BRICKS.identifier().getPath(), () -> new Block(BlockBehaviour.Properties.ofFullCopy(STELLAR_STONE_BRICKS.get()).setId(Keys.MOSSY_STELLAR_STONE_BRICKS)));
+	public static final DeferredBlock<Block> CRACKED_STELLAR_STONE_BRICKS = BLOCKS.register(Keys.CRACKED_STELLAR_STONE_BRICKS.identifier().getPath(), () -> new Block(BlockBehaviour.Properties.ofFullCopy(STELLAR_STONE_BRICKS.get()).setId(Keys.CRACKED_STELLAR_STONE_BRICKS)));
 	public static final DeferredBlock<Block> STELLAR_CLAY = BLOCKS.register(Keys.STELLAR_CLAY.identifier().getPath(), () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.CLAY).setId(Keys.STELLAR_CLAY)));
 	public static final DeferredBlock<Block> GLAUCOPHANITE = BLOCKS.register(Keys.GLAUCOPHANITE.identifier().getPath(),() -> new Block(BlockBehaviour.Properties.of().setId(Keys.GLAUCOPHANITE).strength(3.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
 	public static final DeferredBlock<Block> POLISHED_GLAUCOPHANITE = BLOCKS.register(Keys.POLISHED_GLAUCOPHANITE.identifier().getPath(),() -> new Block(BlockBehaviour.Properties.of().setId(Keys.POLISHED_GLAUCOPHANITE).strength(3.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
@@ -605,6 +607,8 @@ public class AerialHellBlocks
 	public static final DeferredBlock<WallBlock> STELLAR_STONE_BRICKS_WALL = BLOCKS.register(Keys.STELLAR_STONE_BRICKS_WALL.identifier().getPath(), () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(STELLAR_STONE_BRICKS.get()).setId(Keys.STELLAR_STONE_BRICKS_WALL)));
 	public static final DeferredBlock<WallBlock> MOSSY_STELLAR_STONE_WALL = BLOCKS.register(Keys.MOSSY_STELLAR_STONE_WALL.identifier().getPath(), () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(MOSSY_STELLAR_STONE.get()).setId(Keys.MOSSY_STELLAR_STONE_WALL)));
 	public static final DeferredBlock<WallBlock> MOSSY_STELLAR_COBBLESTONE_WALL = BLOCKS.register(Keys.MOSSY_STELLAR_COBBLESTONE_WALL.identifier().getPath(), () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(MOSSY_STELLAR_COBBLESTONE.get()).setId(Keys.MOSSY_STELLAR_COBBLESTONE_WALL)));
+	public static final DeferredBlock<WallBlock> MOSSY_STELLAR_STONE_BRICKS_WALL = BLOCKS.register(Keys.MOSSY_STELLAR_STONE_BRICKS_WALL.identifier().getPath(), () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(MOSSY_STELLAR_STONE_BRICKS.get()).setId(Keys.MOSSY_STELLAR_STONE_BRICKS_WALL)));
+	public static final DeferredBlock<WallBlock> CRACKED_STELLAR_STONE_BRICKS_WALL = BLOCKS.register(Keys.CRACKED_STELLAR_STONE_BRICKS_WALL.identifier().getPath(), () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(CRACKED_STELLAR_STONE_BRICKS.get()).setId(Keys.CRACKED_STELLAR_STONE_BRICKS_WALL)));
 	public static final DeferredBlock<WallBlock> SLIPPERY_SAND_STONE_WALL = BLOCKS.register(Keys.SLIPPERY_SAND_STONE_WALL.identifier().getPath(), () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(SLIPPERY_SAND_STONE.get()).setId(Keys.SLIPPERY_SAND_STONE_WALL)));
 	public static final DeferredBlock<WallBlock> SLIPPERY_SAND_STONE_BRICKS_WALL = BLOCKS.register(Keys.SLIPPERY_SAND_STONE_BRICKS_WALL.identifier().getPath(), () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(SLIPPERY_SAND_STONE_BRICKS.get()).setId(Keys.SLIPPERY_SAND_STONE_BRICKS_WALL)));
 	public static final DeferredBlock<WallBlock> CRACKED_SLIPPERY_SAND_STONE_BRICKS_WALL = BLOCKS.register(Keys.CRACKED_SLIPPERY_SAND_STONE_BRICKS_WALL.identifier().getPath(), () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(SLIPPERY_SAND_STONE_BRICKS.get()).setId(Keys.CRACKED_SLIPPERY_SAND_STONE_BRICKS_WALL)));
@@ -690,6 +694,8 @@ public class AerialHellBlocks
 	public static final DeferredBlock<SlabBlock> STELLAR_STONE_BRICKS_SLAB = BLOCKS.register(Keys.STELLAR_STONE_BRICKS_SLAB.identifier().getPath(), () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(STELLAR_STONE_BRICKS.get()).setId(Keys.STELLAR_STONE_BRICKS_SLAB)));
 	public static final DeferredBlock<SlabBlock> MOSSY_STELLAR_STONE_SLAB = BLOCKS.register(Keys.MOSSY_STELLAR_STONE_SLAB.identifier().getPath(), () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(MOSSY_STELLAR_STONE.get()).setId(Keys.MOSSY_STELLAR_STONE_SLAB)));
 	public static final DeferredBlock<SlabBlock> MOSSY_STELLAR_COBBLESTONE_SLAB = BLOCKS.register(Keys.MOSSY_STELLAR_COBBLESTONE_SLAB.identifier().getPath(), () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(MOSSY_STELLAR_COBBLESTONE.get()).setId(Keys.MOSSY_STELLAR_COBBLESTONE_SLAB)));
+	public static final DeferredBlock<SlabBlock> MOSSY_STELLAR_STONE_BRICKS_SLAB = BLOCKS.register(Keys.MOSSY_STELLAR_STONE_BRICKS_SLAB.identifier().getPath(), () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(MOSSY_STELLAR_STONE_BRICKS.get()).setId(Keys.MOSSY_STELLAR_STONE_BRICKS_SLAB)));
+	public static final DeferredBlock<SlabBlock> CRACKED_STELLAR_STONE_BRICKS_SLAB = BLOCKS.register(Keys.CRACKED_STELLAR_STONE_BRICKS_SLAB.identifier().getPath(), () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(CRACKED_STELLAR_STONE_BRICKS.get()).setId(Keys.CRACKED_STELLAR_STONE_BRICKS_SLAB)));
 	public static final DeferredBlock<SlabBlock> SLIPPERY_SAND_STONE_SLAB = BLOCKS.register(Keys.SLIPPERY_SAND_STONE_SLAB.identifier().getPath(), () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(SLIPPERY_SAND_STONE.get()).setId(Keys.SLIPPERY_SAND_STONE_SLAB)));
 	public static final DeferredBlock<SlabBlock> SLIPPERY_SAND_STONE_BRICKS_SLAB = BLOCKS.register(Keys.SLIPPERY_SAND_STONE_BRICKS_SLAB.identifier().getPath(), () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(SLIPPERY_SAND_STONE_BRICKS.get()).setId(Keys.SLIPPERY_SAND_STONE_BRICKS_SLAB)));
 	public static final DeferredBlock<SlabBlock> CRACKED_SLIPPERY_SAND_STONE_BRICKS_SLAB = BLOCKS.register(Keys.CRACKED_SLIPPERY_SAND_STONE_BRICKS_SLAB.identifier().getPath(), () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(SLIPPERY_SAND_STONE_BRICKS.get()).setId(Keys.CRACKED_SLIPPERY_SAND_STONE_BRICKS_SLAB)));
@@ -710,6 +716,8 @@ public class AerialHellBlocks
 	public static final DeferredBlock<StairBlock> STELLAR_STONE_BRICKS_STAIRS = BLOCKS.register(Keys.STELLAR_STONE_BRICKS_STAIRS.identifier().getPath(), () -> new StairBlock(STELLAR_STONE_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(STELLAR_STONE_BRICKS.get()).setId(Keys.STELLAR_STONE_BRICKS_STAIRS)));
 	public static final DeferredBlock<StairBlock> MOSSY_STELLAR_STONE_STAIRS = BLOCKS.register(Keys.MOSSY_STELLAR_STONE_STAIRS.identifier().getPath(), () -> new StairBlock(MOSSY_STELLAR_STONE.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(MOSSY_STELLAR_STONE.get()).setId(Keys.MOSSY_STELLAR_STONE_STAIRS)));
 	public static final DeferredBlock<StairBlock> MOSSY_STELLAR_COBBLESTONE_STAIRS = BLOCKS.register(Keys.MOSSY_STELLAR_COBBLESTONE_STAIRS.identifier().getPath(), () -> new StairBlock(MOSSY_STELLAR_COBBLESTONE.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(MOSSY_STELLAR_COBBLESTONE.get()).setId(Keys.MOSSY_STELLAR_COBBLESTONE_STAIRS)));
+	public static final DeferredBlock<StairBlock> MOSSY_STELLAR_STONE_BRICKS_STAIRS = BLOCKS.register(Keys.MOSSY_STELLAR_STONE_BRICKS_STAIRS.identifier().getPath(), () -> new StairBlock(MOSSY_STELLAR_STONE_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(MOSSY_STELLAR_STONE_BRICKS.get()).setId(Keys.MOSSY_STELLAR_STONE_BRICKS_STAIRS)));
+	public static final DeferredBlock<StairBlock> CRACKED_STELLAR_STONE_BRICKS_STAIRS = BLOCKS.register(Keys.CRACKED_STELLAR_STONE_BRICKS_STAIRS.identifier().getPath(), () -> new StairBlock(CRACKED_STELLAR_STONE_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(CRACKED_STELLAR_STONE_BRICKS.get()).setId(Keys.CRACKED_STELLAR_STONE_BRICKS_STAIRS)));
 	public static final DeferredBlock<StairBlock> SLIPPERY_SAND_STONE_STAIRS = BLOCKS.register(Keys.SLIPPERY_SAND_STONE_STAIRS.identifier().getPath(), () -> new StairBlock(SLIPPERY_SAND_STONE.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(SLIPPERY_SAND_STONE.get()).setId(Keys.SLIPPERY_SAND_STONE_STAIRS)));
 	public static final DeferredBlock<StairBlock> SLIPPERY_SAND_STONE_BRICKS_STAIRS = BLOCKS.register(Keys.SLIPPERY_SAND_STONE_BRICKS_STAIRS.identifier().getPath(), () -> new StairBlock(SLIPPERY_SAND_STONE_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(SLIPPERY_SAND_STONE_BRICKS.get()).setId(Keys.SLIPPERY_SAND_STONE_BRICKS_STAIRS)));
 	public static final DeferredBlock<StairBlock> CRACKED_SLIPPERY_SAND_STONE_BRICKS_STAIRS = BLOCKS.register(Keys.CRACKED_SLIPPERY_SAND_STONE_BRICKS_STAIRS.identifier().getPath(), () -> new StairBlock(SLIPPERY_SAND_STONE_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(SLIPPERY_SAND_STONE_BRICKS.get()).setId(Keys.CRACKED_SLIPPERY_SAND_STONE_BRICKS_STAIRS)));
@@ -972,6 +980,8 @@ public class AerialHellBlocks
 		public static final ResourceKey<Block> STELLAR_STONE_BRICKS = createKey("stellar_stone_bricks");
 		public static final ResourceKey<Block> MOSSY_STELLAR_STONE = createKey("mossy_stellar_stone");
 		public static final ResourceKey<Block> MOSSY_STELLAR_COBBLESTONE = createKey("mossy_stellar_cobblestone");
+		public static final ResourceKey<Block> MOSSY_STELLAR_STONE_BRICKS = createKey("mossy_stellar_stone_bricks");
+		public static final ResourceKey<Block> CRACKED_STELLAR_STONE_BRICKS = createKey("cracked_stellar_stone_bricks");
 		public static final ResourceKey<Block> STELLAR_CLAY = createKey("stellar_clay");
 		public static final ResourceKey<Block> GLAUCOPHANITE = createKey("glaucophanite");
 		public static final ResourceKey<Block> POLISHED_GLAUCOPHANITE = createKey("polished_glaucophanite");
@@ -1335,6 +1345,8 @@ public class AerialHellBlocks
 		public static final ResourceKey<Block> STELLAR_STONE_BRICKS_WALL = createKey("stellar_stone_bricks_wall");
 		public static final ResourceKey<Block> MOSSY_STELLAR_STONE_WALL = createKey("mossy_stellar_stone_wall");
 		public static final ResourceKey<Block> MOSSY_STELLAR_COBBLESTONE_WALL = createKey("mossy_stellar_cobblestone_wall");
+		public static final ResourceKey<Block> MOSSY_STELLAR_STONE_BRICKS_WALL = createKey("mossy_stellar_stone_bricks_wall");
+		public static final ResourceKey<Block> CRACKED_STELLAR_STONE_BRICKS_WALL = createKey("cracked_stellar_stone_bricks_wall");
 		public static final ResourceKey<Block> SLIPPERY_SAND_STONE_WALL = createKey("slippery_sand_stone_wall");
 		public static final ResourceKey<Block> SLIPPERY_SAND_STONE_BRICKS_WALL = createKey("slippery_sand_stone_bricks_wall");
 		public static final ResourceKey<Block> CRACKED_SLIPPERY_SAND_STONE_BRICKS_WALL = createKey("cracked_slippery_sand_stone_bricks_wall");
@@ -1420,6 +1432,8 @@ public class AerialHellBlocks
 		public static final ResourceKey<Block> STELLAR_STONE_BRICKS_SLAB = createKey("stellar_stone_bricks_slab");
 		public static final ResourceKey<Block> MOSSY_STELLAR_STONE_SLAB = createKey("mossy_stellar_stone_slab");
 		public static final ResourceKey<Block> MOSSY_STELLAR_COBBLESTONE_SLAB = createKey("mossy_stellar_cobblestone_slab");
+		public static final ResourceKey<Block> MOSSY_STELLAR_STONE_BRICKS_SLAB = createKey("mossy_stellar_stone_bricks_slab");
+		public static final ResourceKey<Block> CRACKED_STELLAR_STONE_BRICKS_SLAB = createKey("cracked_stellar_stone_bricks_slab");
 		public static final ResourceKey<Block> SLIPPERY_SAND_STONE_SLAB = createKey("slippery_sand_stone_slab");
 		public static final ResourceKey<Block> SLIPPERY_SAND_STONE_BRICKS_SLAB = createKey("slippery_sand_stone_bricks_slab");
 		public static final ResourceKey<Block> CRACKED_SLIPPERY_SAND_STONE_BRICKS_SLAB = createKey("cracked_slippery_sand_stone_bricks_slab");
@@ -1440,6 +1454,8 @@ public class AerialHellBlocks
 		public static final ResourceKey<Block> STELLAR_STONE_BRICKS_STAIRS = createKey("stellar_stone_bricks_stairs");
 		public static final ResourceKey<Block> MOSSY_STELLAR_STONE_STAIRS = createKey("mossy_stellar_stone_stairs");
 		public static final ResourceKey<Block> MOSSY_STELLAR_COBBLESTONE_STAIRS = createKey("mossy_stellar_cobblestone_stairs");
+		public static final ResourceKey<Block> MOSSY_STELLAR_STONE_BRICKS_STAIRS = createKey("mossy_stellar_stone_bricks_stairs");
+		public static final ResourceKey<Block> CRACKED_STELLAR_STONE_BRICKS_STAIRS = createKey("cracked_stellar_stone_bricks_stairs");
 		public static final ResourceKey<Block> SLIPPERY_SAND_STONE_STAIRS = createKey("slippery_sand_stone_stairs");
 		public static final ResourceKey<Block> SLIPPERY_SAND_STONE_BRICKS_STAIRS = createKey("slippery_sand_stone_bricks_stairs");
 		public static final ResourceKey<Block> CRACKED_SLIPPERY_SAND_STONE_BRICKS_STAIRS = createKey("cracked_slippery_sand_stone_bricks_stairs");
