@@ -11,6 +11,7 @@ import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.control.BodyRotationControl;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -19,6 +20,7 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import org.jetbrains.annotations.Nullable;
 
 public class VoluciteWardenPartEntity extends Monster implements PartEntity
 {
@@ -84,6 +86,9 @@ public class VoluciteWardenPartEntity extends Monster implements PartEntity
     @Override public final boolean hurtServer(ServerLevel level, DamageSource source, float amount) {return this.partDoHurtServer(level, source, amount, false);}
 
     @Override public boolean is(Entity other) {return super.is(other) || this.recognizesPart(other);}
+
+    @Override public void die(DamageSource source) {super.die(this.getPartDeathSource(source));}
+    @Override @Nullable public LivingEntity getKillCredit() {return this.getPartKillCredit(super.getKillCredit());}
 
     @Override protected BodyRotationControl createBodyControl() {return this.createPartBodyControl();}
 

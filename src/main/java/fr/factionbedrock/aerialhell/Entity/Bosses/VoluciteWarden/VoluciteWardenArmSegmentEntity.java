@@ -7,6 +7,7 @@ import fr.factionbedrock.aerialhell.Entity.AI.VoluciteWarden.VoluciteWardenArmSe
 import fr.factionbedrock.aerialhell.Entity.Monster.BeamAttackEntity;
 import fr.factionbedrock.aerialhell.Entity.MultipartEntity.PartEntity;
 import fr.factionbedrock.aerialhell.Entity.MultipartEntity.PartStatus;
+import fr.factionbedrock.aerialhell.Registry.AerialHellDamageTypes;
 import fr.factionbedrock.aerialhell.Registry.Misc.AerialHellTags;
 import fr.factionbedrock.aerialhell.Util.EntityHelper;
 import net.minecraft.core.PositionAndRotation;
@@ -17,6 +18,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -245,7 +247,8 @@ public class VoluciteWardenArmSegmentEntity extends VoluciteWardenPartEntity imp
         AABB damageArea = this.getBoundingBox().inflate(LANDING_DAMAGE_RANGE, 1.0D, LANDING_DAMAGE_RANGE);
         for (LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class, damageArea, this::canBeHurtByLanding))
         {
-            entity.hurtServer(level, this.damageSources().mobAttack(this), LANDING_DAMAGE);
+            Entity trueSource = this.getMaster() != null ? this.getMaster().getSelf() : this;
+            entity.hurtServer(level, AerialHellDamageTypes.getDamageSource(level, DamageTypes.MOB_ATTACK, this, trueSource), LANDING_DAMAGE);
             Vec3 knockback = new Vec3(entity.getX() - landingPos.x, 0.0D, entity.getZ() - landingPos.z).normalize().scale(LANDING_KNOCKBACK_SCALE);
             entity.push(knockback.x, 0.5D, knockback.z);
         }

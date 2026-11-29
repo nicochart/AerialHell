@@ -6,6 +6,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.control.BodyRotationControl;
 import net.minecraft.world.entity.ai.control.LookControl;
 import net.minecraft.world.level.storage.ValueInput;
@@ -80,6 +81,9 @@ public interface PartEntity extends BaseMobEntityInterface
         return this.getMaster() == other || this.getMaster().recognizesChildPart(other);
     }
 
+    default DamageSource getPartDeathSource(DamageSource source) {return this.isPartDeathAKill() ? source : new DamageSource(source.typeHolder());} //call in die(source) : super.die(this.getPartDeathSource(source)) - a part death is not a kill
+    @Nullable default LivingEntity getPartKillCredit(@Nullable LivingEntity killCredit) {return this.isPartDeathAKill() ? killCredit : null;} //call & return in getKillCredit() : return this.getPartKillCredit(super.getKillCredit())
+
     default BodyRotationControl createPartBodyControl() {return new PartBodyRotationControl(this);} //return it in createBodyControl() (optional : for parts whose model turns with the body rotation, see PartBodyRotationControl)
     default LookControl createPartLookControl() {return new PartLookControl(this);} //set it as lookControl in the constructor (optional : for parts whose model uses the head pitch, see PartLookControl)
     /* ----------------------------------------------- */
@@ -91,6 +95,9 @@ public interface PartEntity extends BaseMobEntityInterface
     /* -------------------------------------------------------------- */
 
     default void onPartDeath() {} //additional things to do when a part is killed, override if necessary
+
+    //kill statistics, scoreboard & advancements : killing a part is not a kill, only killing its master is. a fully detached part is independent : its death is a kill
+    default boolean isPartDeathAKill() {return this.getPartStatus() == PartStatus.FULLY_DETACHED;}
 
     default PartInvalidSituationBehavior getInvalidSituationBehavior() {return PartInvalidSituationBehavior.DISCARD;}
 
