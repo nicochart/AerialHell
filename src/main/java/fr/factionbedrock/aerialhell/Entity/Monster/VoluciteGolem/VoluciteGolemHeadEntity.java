@@ -115,6 +115,9 @@ public class VoluciteGolemHeadEntity extends Monster implements PartEntity, Beam
     @Override public final boolean hurtServer(ServerLevel world, DamageSource source, float amount) {return this.partDamage(world, source, amount, false);}
 
     @Override public boolean is(Entity other) {return super.is(other) || this.recognizesPart(other);}
+
+    @Override public void die(DamageSource source) {super.die(this.getPartDeathSource(source));}
+    @Override @Nullable public LivingEntity getKillCredit() {return this.getPartKillCredit(super.getKillCredit());}
     /* ----------------------------------------------------------------------------------------- */
     /* ----------------------------------------------------------------------------------------- */
     /* ----------------------------------------------------------------------------------------- */
