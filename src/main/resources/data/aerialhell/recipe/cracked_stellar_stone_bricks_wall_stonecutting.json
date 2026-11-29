@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "aerialhell:cracked_stellar_stone_bricks",
+  "result": {
+    "count": 1,
+    "id": "aerialhell:cracked_stellar_stone_bricks_wall"
+  }
+}

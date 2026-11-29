@@ -98,6 +98,10 @@ public class BlockCrackerItem extends WithInformationItem
         else if (previousBlock == AerialHellBlocks.SLIPPERY_SAND_STONE_BRICKS_SLAB) {return AerialHellBlocks.CRACKED_SLIPPERY_SAND_STONE_BRICKS_SLAB;}
         else if (previousBlock == AerialHellBlocks.SLIPPERY_SAND_STONE_BRICKS_STAIRS) {return AerialHellBlocks.CRACKED_SLIPPERY_SAND_STONE_BRICKS_STAIRS;}
         else if (previousBlock == AerialHellBlocks.SLIPPERY_SAND_STONE_BRICKS_WALL) {return AerialHellBlocks.CRACKED_SLIPPERY_SAND_STONE_BRICKS_WALL;}
+        else if (previousBlock == AerialHellBlocks.STELLAR_STONE_BRICKS) {return AerialHellBlocks.CRACKED_STELLAR_STONE_BRICKS;}
+        else if (previousBlock == AerialHellBlocks.STELLAR_STONE_BRICKS_SLAB) {return AerialHellBlocks.CRACKED_STELLAR_STONE_BRICKS_SLAB;}
+        else if (previousBlock == AerialHellBlocks.STELLAR_STONE_BRICKS_STAIRS) {return AerialHellBlocks.CRACKED_STELLAR_STONE_BRICKS_STAIRS;}
+        else if (previousBlock == AerialHellBlocks.STELLAR_STONE_BRICKS_WALL) {return AerialHellBlocks.CRACKED_STELLAR_STONE_BRICKS_WALL;}
         return null;
     }
 }

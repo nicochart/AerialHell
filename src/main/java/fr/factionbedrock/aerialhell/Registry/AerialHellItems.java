@@ -205,6 +205,8 @@ public class AerialHellItems
     public static final Item STELLAR_COBBLESTONE = register(Keys.STELLAR_COBBLESTONE.identifier().getPath(), new BlockItem(AerialHellBlocks.STELLAR_COBBLESTONE, new Item.Properties().setId(Keys.STELLAR_COBBLESTONE).useBlockDescriptionPrefix()));
     public static final Item MOSSY_STELLAR_STONE = register(Keys.MOSSY_STELLAR_STONE.identifier().getPath(), new BlockItem(AerialHellBlocks.MOSSY_STELLAR_STONE, new Item.Properties().setId(Keys.MOSSY_STELLAR_STONE).useBlockDescriptionPrefix()));
     public static final Item MOSSY_STELLAR_COBBLESTONE = register(Keys.MOSSY_STELLAR_COBBLESTONE.identifier().getPath(), new BlockItem(AerialHellBlocks.MOSSY_STELLAR_COBBLESTONE, new Item.Properties().setId(Keys.MOSSY_STELLAR_COBBLESTONE).useBlockDescriptionPrefix()));
+    public static final Item MOSSY_STELLAR_STONE_BRICKS = register(Keys.MOSSY_STELLAR_STONE_BRICKS.identifier().getPath(), new BlockItem(AerialHellBlocks.MOSSY_STELLAR_STONE_BRICKS, new Item.Properties().setId(Keys.MOSSY_STELLAR_STONE_BRICKS).useBlockDescriptionPrefix()));
+    public static final Item CRACKED_STELLAR_STONE_BRICKS = register(Keys.CRACKED_STELLAR_STONE_BRICKS.identifier().getPath(), new BlockItem(AerialHellBlocks.CRACKED_STELLAR_STONE_BRICKS, new Item.Properties().setId(Keys.CRACKED_STELLAR_STONE_BRICKS).useBlockDescriptionPrefix()));
     public static final Item STELLAR_CLAY = register(Keys.STELLAR_CLAY.identifier().getPath(), new BlockItem(AerialHellBlocks.STELLAR_CLAY, new Item.Properties().setId(Keys.STELLAR_CLAY).useBlockDescriptionPrefix()));
     public static final Item STELLAR_STONE_BRICKS = register(Keys.STELLAR_STONE_BRICKS.identifier().getPath(), new BlockItem(AerialHellBlocks.STELLAR_STONE_BRICKS, new Item.Properties().setId(Keys.STELLAR_STONE_BRICKS).useBlockDescriptionPrefix()));
     public static final Item GLAUCOPHANITE = register(Keys.GLAUCOPHANITE.identifier().getPath(), new BlockItem(AerialHellBlocks.GLAUCOPHANITE, new Item.Properties().setId(Keys.GLAUCOPHANITE).useBlockDescriptionPrefix()));
@@ -561,6 +563,8 @@ public class AerialHellItems
     public static final Item STELLAR_STONE_BRICKS_WALL = register(Keys.STELLAR_STONE_BRICKS_WALL.identifier().getPath(), new BlockItem(AerialHellBlocks.STELLAR_STONE_BRICKS_WALL, new Item.Properties().setId(Keys.STELLAR_STONE_BRICKS_WALL).useBlockDescriptionPrefix()));
     public static final Item MOSSY_STELLAR_STONE_WALL = register(Keys.MOSSY_STELLAR_STONE_WALL.identifier().getPath(), new BlockItem(AerialHellBlocks.MOSSY_STELLAR_STONE_WALL, new Item.Properties().setId(Keys.MOSSY_STELLAR_STONE_WALL).useBlockDescriptionPrefix()));
     public static final Item MOSSY_STELLAR_COBBLESTONE_WALL = register(Keys.MOSSY_STELLAR_COBBLESTONE_WALL.identifier().getPath(), new BlockItem(AerialHellBlocks.MOSSY_STELLAR_COBBLESTONE_WALL, new Item.Properties().setId(Keys.MOSSY_STELLAR_COBBLESTONE_WALL).useBlockDescriptionPrefix()));
+    public static final Item MOSSY_STELLAR_STONE_BRICKS_WALL = register(Keys.MOSSY_STELLAR_STONE_BRICKS_WALL.identifier().getPath(), new BlockItem(AerialHellBlocks.MOSSY_STELLAR_STONE_BRICKS_WALL, new Item.Properties().setId(Keys.MOSSY_STELLAR_STONE_BRICKS_WALL).useBlockDescriptionPrefix()));
+    public static final Item CRACKED_STELLAR_STONE_BRICKS_WALL = register(Keys.CRACKED_STELLAR_STONE_BRICKS_WALL.identifier().getPath(), new BlockItem(AerialHellBlocks.CRACKED_STELLAR_STONE_BRICKS_WALL, new Item.Properties().setId(Keys.CRACKED_STELLAR_STONE_BRICKS_WALL).useBlockDescriptionPrefix()));
     public static final Item SLIPPERY_SAND_STONE_WALL = register(Keys.SLIPPERY_SAND_STONE_WALL.identifier().getPath(), new BlockItem(AerialHellBlocks.SLIPPERY_SAND_STONE_WALL, new Item.Properties().setId(Keys.SLIPPERY_SAND_STONE_WALL).useBlockDescriptionPrefix()));
     public static final Item SLIPPERY_SAND_STONE_BRICKS_WALL = register(Keys.SLIPPERY_SAND_STONE_BRICKS_WALL.identifier().getPath(), new BlockItem(AerialHellBlocks.SLIPPERY_SAND_STONE_BRICKS_WALL, new Item.Properties().setId(Keys.SLIPPERY_SAND_STONE_BRICKS_WALL).useBlockDescriptionPrefix()));
     public static final Item CRACKED_SLIPPERY_SAND_STONE_BRICKS_WALL = register(Keys.CRACKED_SLIPPERY_SAND_STONE_BRICKS_WALL.identifier().getPath(), new BlockItem(AerialHellBlocks.CRACKED_SLIPPERY_SAND_STONE_BRICKS_WALL, new Item.Properties().setId(Keys.CRACKED_SLIPPERY_SAND_STONE_BRICKS_WALL).useBlockDescriptionPrefix()));
@@ -646,6 +650,8 @@ public class AerialHellItems
     public static final Item STELLAR_STONE_BRICKS_SLAB = register(Keys.STELLAR_STONE_BRICKS_SLAB.identifier().getPath(), new BlockItem(AerialHellBlocks.STELLAR_STONE_BRICKS_SLAB, new Item.Properties().setId(Keys.STELLAR_STONE_BRICKS_SLAB).useBlockDescriptionPrefix()));
     public static final Item MOSSY_STELLAR_STONE_SLAB = register(Keys.MOSSY_STELLAR_STONE_SLAB.identifier().getPath(), new BlockItem(AerialHellBlocks.MOSSY_STELLAR_STONE_SLAB, new Item.Properties().setId(Keys.MOSSY_STELLAR_STONE_SLAB).useBlockDescriptionPrefix()));
     public static final Item MOSSY_STELLAR_COBBLESTONE_SLAB = register(Keys.MOSSY_STELLAR_COBBLESTONE_SLAB.identifier().getPath(), new BlockItem(AerialHellBlocks.MOSSY_STELLAR_COBBLESTONE_SLAB, new Item.Properties().setId(Keys.MOSSY_STELLAR_COBBLESTONE_SLAB).useBlockDescriptionPrefix()));
+    public static final Item MOSSY_STELLAR_STONE_BRICKS_SLAB = register(Keys.MOSSY_STELLAR_STONE_BRICKS_SLAB.identifier().getPath(), new BlockItem(AerialHellBlocks.MOSSY_STELLAR_STONE_BRICKS_SLAB, new Item.Properties().setId(Keys.MOSSY_STELLAR_STONE_BRICKS_SLAB).useBlockDescriptionPrefix()));
+    public static final Item CRACKED_STELLAR_STONE_BRICKS_SLAB = register(Keys.CRACKED_STELLAR_STONE_BRICKS_SLAB.identifier().getPath(), new BlockItem(AerialHellBlocks.CRACKED_STELLAR_STONE_BRICKS_SLAB, new Item.Properties().setId(Keys.CRACKED_STELLAR_STONE_BRICKS_SLAB).useBlockDescriptionPrefix()));
     public static final Item SLIPPERY_SAND_STONE_SLAB = register(Keys.SLIPPERY_SAND_STONE_SLAB.identifier().getPath(), new BlockItem(AerialHellBlocks.SLIPPERY_SAND_STONE_SLAB, new Item.Properties().setId(Keys.SLIPPERY_SAND_STONE_SLAB).useBlockDescriptionPrefix()));
     public static final Item SLIPPERY_SAND_STONE_BRICKS_SLAB = register(Keys.SLIPPERY_SAND_STONE_BRICKS_SLAB.identifier().getPath(), new BlockItem(AerialHellBlocks.SLIPPERY_SAND_STONE_BRICKS_SLAB, new Item.Properties().setId(Keys.SLIPPERY_SAND_STONE_BRICKS_SLAB).useBlockDescriptionPrefix()));
     public static final Item CRACKED_SLIPPERY_SAND_STONE_BRICKS_SLAB = register(Keys.CRACKED_SLIPPERY_SAND_STONE_BRICKS_SLAB.identifier().getPath(), new BlockItem(AerialHellBlocks.CRACKED_SLIPPERY_SAND_STONE_BRICKS_SLAB, new Item.Properties().setId(Keys.CRACKED_SLIPPERY_SAND_STONE_BRICKS_SLAB).useBlockDescriptionPrefix()));
@@ -666,6 +672,8 @@ public class AerialHellItems
     public static final Item STELLAR_STONE_BRICKS_STAIRS = register(Keys.STELLAR_STONE_BRICKS_STAIRS.identifier().getPath(), new BlockItem(AerialHellBlocks.STELLAR_STONE_BRICKS_STAIRS, new Item.Properties().setId(Keys.STELLAR_STONE_BRICKS_STAIRS).useBlockDescriptionPrefix()));
     public static final Item MOSSY_STELLAR_STONE_STAIRS = register(Keys.MOSSY_STELLAR_STONE_STAIRS.identifier().getPath(), new BlockItem(AerialHellBlocks.MOSSY_STELLAR_STONE_STAIRS, new Item.Properties().setId(Keys.MOSSY_STELLAR_STONE_STAIRS).useBlockDescriptionPrefix()));
     public static final Item MOSSY_STELLAR_COBBLESTONE_STAIRS = register(Keys.MOSSY_STELLAR_COBBLESTONE_STAIRS.identifier().getPath(), new BlockItem(AerialHellBlocks.MOSSY_STELLAR_COBBLESTONE_STAIRS, new Item.Properties().setId(Keys.MOSSY_STELLAR_COBBLESTONE_STAIRS).useBlockDescriptionPrefix()));
+    public static final Item MOSSY_STELLAR_STONE_BRICKS_STAIRS = register(Keys.MOSSY_STELLAR_STONE_BRICKS_STAIRS.identifier().getPath(), new BlockItem(AerialHellBlocks.MOSSY_STELLAR_STONE_BRICKS_STAIRS, new Item.Properties().setId(Keys.MOSSY_STELLAR_STONE_BRICKS_STAIRS).useBlockDescriptionPrefix()));
+    public static final Item CRACKED_STELLAR_STONE_BRICKS_STAIRS = register(Keys.CRACKED_STELLAR_STONE_BRICKS_STAIRS.identifier().getPath(), new BlockItem(AerialHellBlocks.CRACKED_STELLAR_STONE_BRICKS_STAIRS, new Item.Properties().setId(Keys.CRACKED_STELLAR_STONE_BRICKS_STAIRS).useBlockDescriptionPrefix()));
     public static final Item SLIPPERY_SAND_STONE_STAIRS = register(Keys.SLIPPERY_SAND_STONE_STAIRS.identifier().getPath(), new BlockItem(AerialHellBlocks.SLIPPERY_SAND_STONE_STAIRS, new Item.Properties().setId(Keys.SLIPPERY_SAND_STONE_STAIRS).useBlockDescriptionPrefix()));
     public static final Item SLIPPERY_SAND_STONE_BRICKS_STAIRS = register(Keys.SLIPPERY_SAND_STONE_BRICKS_STAIRS.identifier().getPath(), new BlockItem(AerialHellBlocks.SLIPPERY_SAND_STONE_BRICKS_STAIRS, new Item.Properties().setId(Keys.SLIPPERY_SAND_STONE_BRICKS_STAIRS).useBlockDescriptionPrefix()));
     public static final Item CRACKED_SLIPPERY_SAND_STONE_BRICKS_STAIRS = register(Keys.CRACKED_SLIPPERY_SAND_STONE_BRICKS_STAIRS.identifier().getPath(), new BlockItem(AerialHellBlocks.CRACKED_SLIPPERY_SAND_STONE_BRICKS_STAIRS, new Item.Properties().setId(Keys.CRACKED_SLIPPERY_SAND_STONE_BRICKS_STAIRS).useBlockDescriptionPrefix()));
@@ -1199,6 +1207,8 @@ public class AerialHellItems
         public static final ResourceKey<Item> STELLAR_STONE_BRICKS = createKey("stellar_stone_bricks");
         public static final ResourceKey<Item> MOSSY_STELLAR_STONE = createKey("mossy_stellar_stone");
         public static final ResourceKey<Item> MOSSY_STELLAR_COBBLESTONE = createKey("mossy_stellar_cobblestone");
+        public static final ResourceKey<Item> MOSSY_STELLAR_STONE_BRICKS = createKey("mossy_stellar_stone_bricks");
+        public static final ResourceKey<Item> CRACKED_STELLAR_STONE_BRICKS = createKey("cracked_stellar_stone_bricks");
         public static final ResourceKey<Item> STELLAR_CLAY = createKey("stellar_clay");
         public static final ResourceKey<Item> GLAUCOPHANITE = createKey("glaucophanite");
         public static final ResourceKey<Item> POLISHED_GLAUCOPHANITE = createKey("polished_glaucophanite");
@@ -1552,6 +1562,8 @@ public class AerialHellItems
         public static final ResourceKey<Item> STELLAR_STONE_BRICKS_WALL = createKey("stellar_stone_bricks_wall");
         public static final ResourceKey<Item> MOSSY_STELLAR_STONE_WALL = createKey("mossy_stellar_stone_wall");
         public static final ResourceKey<Item> MOSSY_STELLAR_COBBLESTONE_WALL = createKey("mossy_stellar_cobblestone_wall");
+        public static final ResourceKey<Item> MOSSY_STELLAR_STONE_BRICKS_WALL = createKey("mossy_stellar_stone_bricks_wall");
+        public static final ResourceKey<Item> CRACKED_STELLAR_STONE_BRICKS_WALL = createKey("cracked_stellar_stone_bricks_wall");
         public static final ResourceKey<Item> SLIPPERY_SAND_STONE_WALL = createKey("slippery_sand_stone_wall");
         public static final ResourceKey<Item> SLIPPERY_SAND_STONE_BRICKS_WALL = createKey("slippery_sand_stone_bricks_wall");
         public static final ResourceKey<Item> CRACKED_SLIPPERY_SAND_STONE_BRICKS_WALL = createKey("cracked_slippery_sand_stone_bricks_wall");
@@ -1637,6 +1649,8 @@ public class AerialHellItems
         public static final ResourceKey<Item> STELLAR_STONE_BRICKS_SLAB = createKey("stellar_stone_bricks_slab");
         public static final ResourceKey<Item> MOSSY_STELLAR_STONE_SLAB = createKey("mossy_stellar_stone_slab");
         public static final ResourceKey<Item> MOSSY_STELLAR_COBBLESTONE_SLAB = createKey("mossy_stellar_cobblestone_slab");
+        public static final ResourceKey<Item> MOSSY_STELLAR_STONE_BRICKS_SLAB = createKey("mossy_stellar_stone_bricks_slab");
+        public static final ResourceKey<Item> CRACKED_STELLAR_STONE_BRICKS_SLAB = createKey("cracked_stellar_stone_bricks_slab");
         public static final ResourceKey<Item> SLIPPERY_SAND_STONE_SLAB = createKey("slippery_sand_stone_slab");
         public static final ResourceKey<Item> SLIPPERY_SAND_STONE_BRICKS_SLAB = createKey("slippery_sand_stone_bricks_slab");
         public static final ResourceKey<Item> CRACKED_SLIPPERY_SAND_STONE_BRICKS_SLAB = createKey("cracked_slippery_sand_stone_bricks_slab");
@@ -1657,6 +1671,8 @@ public class AerialHellItems
         public static final ResourceKey<Item> STELLAR_STONE_BRICKS_STAIRS = createKey("stellar_stone_bricks_stairs");
         public static final ResourceKey<Item> MOSSY_STELLAR_STONE_STAIRS = createKey("mossy_stellar_stone_stairs");
         public static final ResourceKey<Item> MOSSY_STELLAR_COBBLESTONE_STAIRS = createKey("mossy_stellar_cobblestone_stairs");
+        public static final ResourceKey<Item> MOSSY_STELLAR_STONE_BRICKS_STAIRS = createKey("mossy_stellar_stone_bricks_stairs");
+        public static final ResourceKey<Item> CRACKED_STELLAR_STONE_BRICKS_STAIRS = createKey("cracked_stellar_stone_bricks_stairs");
         public static final ResourceKey<Item> SLIPPERY_SAND_STONE_STAIRS = createKey("slippery_sand_stone_stairs");
         public static final ResourceKey<Item> SLIPPERY_SAND_STONE_BRICKS_STAIRS = createKey("slippery_sand_stone_bricks_stairs");
         public static final ResourceKey<Item> CRACKED_SLIPPERY_SAND_STONE_BRICKS_STAIRS = createKey("cracked_slippery_sand_stone_bricks_stairs");

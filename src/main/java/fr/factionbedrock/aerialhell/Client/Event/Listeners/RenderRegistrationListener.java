@@ -98,6 +98,10 @@ public class RenderRegistrationListener
         BlockRenderLayerMap.putBlock(AerialHellBlocks.MOSSY_STELLAR_COBBLESTONE_STAIRS, cutout);
         BlockRenderLayerMap.putBlock(AerialHellBlocks.MOSSY_STELLAR_STONE_WALL, cutout);
         BlockRenderLayerMap.putBlock(AerialHellBlocks.MOSSY_STELLAR_COBBLESTONE_WALL, cutout);
+        BlockRenderLayerMap.putBlock(AerialHellBlocks.MOSSY_STELLAR_STONE_BRICKS, cutout);
+        BlockRenderLayerMap.putBlock(AerialHellBlocks.MOSSY_STELLAR_STONE_BRICKS_SLAB, cutout);
+        BlockRenderLayerMap.putBlock(AerialHellBlocks.MOSSY_STELLAR_STONE_BRICKS_STAIRS, cutout);
+        BlockRenderLayerMap.putBlock(AerialHellBlocks.MOSSY_STELLAR_STONE_BRICKS_WALL, cutout);
         BlockRenderLayerMap.putBlock(AerialHellBlocks.MOSSY_MUD_BRICKS, cutout);
         BlockRenderLayerMap.putBlock(AerialHellBlocks.MOSSY_SHADOW_CATACOMBS_BRICKS, cutout);
         BlockRenderLayerMap.putBlock(AerialHellBlocks.MOSSY_MUD_BRICKS_SLAB, cutout);
