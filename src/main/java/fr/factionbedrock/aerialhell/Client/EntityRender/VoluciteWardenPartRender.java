@@ -4,8 +4,10 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import fr.factionbedrock.aerialhell.AerialHell;
 import fr.factionbedrock.aerialhell.Client.EntityModels.VoluciteWardenPartModel;
 import fr.factionbedrock.aerialhell.Client.EntityRender.Helper.EmissiveRenderHelper;
+import fr.factionbedrock.aerialhell.Client.EntityRender.Helper.SmoothLightingRenderHelper;
 import fr.factionbedrock.aerialhell.Client.EntityRender.Layers.VoluciteWardenAwakenedLayer;
 import fr.factionbedrock.aerialhell.Client.EntityRender.Layers.VoluciteWardenHeadReactorLayer;
+import fr.factionbedrock.aerialhell.Client.EntityRender.Layers.VoluciteWardenSmoothLitModelLayer;
 import fr.factionbedrock.aerialhell.Client.EntityRender.State.VoluciteWardenPartRenderState;
 import fr.factionbedrock.aerialhell.Entity.Bosses.VoluciteWarden.VoluciteWardenChestPartEntity;
 import fr.factionbedrock.aerialhell.Entity.Bosses.VoluciteWarden.VoluciteWardenEntity;
@@ -15,29 +17,34 @@ import fr.factionbedrock.aerialhell.Entity.MultipartEntity.PartStatus;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 
 public class VoluciteWardenPartRender<P extends VoluciteWardenPartEntity> extends MobRenderer<P, VoluciteWardenPartRenderState, VoluciteWardenPartModel>
 {
 	private final VoluciteWardenPartModel.Part part;
+	private final SmoothLightingRenderHelper.LightCache lightCache = new SmoothLightingRenderHelper.LightCache(); //shared by the lit layers of the parts rendered by this renderer
 
+	//parts are lit like terrain (see SmoothLightingRenderHelper) : the base model is rendered by VoluciteWardenSmoothLitModelLayer, the lit layers use the same lighting
     public VoluciteWardenPartRender(EntityRendererProvider.Context context, VoluciteWardenPartModel.Part part)
 	{
 		super(context, new VoluciteWardenPartModel(context.bakeLayer(part.getModelLayerLocation()), part), 1.0F);
         this.part = part;
+		this.addLayer(new VoluciteWardenSmoothLitModelLayer(this, this.lightCache));
 		if (part == VoluciteWardenPartModel.Part.HEAD)
 		{
-			this.addLayer(new VoluciteWardenHeadReactorLayer(this));
-			this.addLayer(new VoluciteWardenAwakenedLayer(this, "head_mask", EmissiveRenderHelper.Mode.SEMI_EMISSIVE, 1)); //orders 1 & 2
-			this.addLayer(new VoluciteWardenAwakenedLayer(this, "head_eye", EmissiveRenderHelper.Mode.EMISSIVE, 3));
+			this.addLayer(new VoluciteWardenHeadReactorLayer(this, this.lightCache));
+			this.addLayer(new VoluciteWardenAwakenedLayer(this, "head_mask", EmissiveRenderHelper.Mode.SEMI_EMISSIVE, 1, this.lightCache)); //orders 1 & 2
+			this.addLayer(new VoluciteWardenAwakenedLayer(this, "head_eye", EmissiveRenderHelper.Mode.EMISSIVE, 3, this.lightCache));
 		}
 		else if (part == VoluciteWardenPartModel.Part.ARM)
 		{
-			this.addLayer(new VoluciteWardenAwakenedLayer(this, "arm_frame", EmissiveRenderHelper.Mode.NORMAL, 1));
-			this.addLayer(new VoluciteWardenAwakenedLayer(this, "arm_lights", EmissiveRenderHelper.Mode.SEMI_EMISSIVE, 2)); //orders 2 & 3
+			this.addLayer(new VoluciteWardenAwakenedLayer(this, "arm_frame", EmissiveRenderHelper.Mode.NORMAL, 1, this.lightCache));
+			this.addLayer(new VoluciteWardenAwakenedLayer(this, "arm_lights", EmissiveRenderHelper.Mode.SEMI_EMISSIVE, 2, this.lightCache)); //orders 2 & 3
 		}
     }
 
@@ -68,7 +75,16 @@ public class VoluciteWardenPartRender<P extends VoluciteWardenPartEntity> extend
 	@Override public void submit(VoluciteWardenPartRenderState renderState, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState cameraRenderState)
 	{
 		if (!renderState.shouldRender) {return;}
+		renderState.cameraPos = cameraRenderState.pos;
 		super.submit(renderState, poseStack, submitNodeCollector, cameraRenderState);
+	}
+
+	//no vanilla base model render (a single light value for the whole part) : rendered by VoluciteWardenSmoothLitModelLayer
+	//glowing part : the outline of the base render type, an outline render type only draws the outline (see SubmitNodeCollection.submitModel). custom geometry has no outline
+	@Override protected @Nullable RenderType getRenderType(VoluciteWardenPartRenderState renderState, boolean isBodyVisible, boolean forceTransparent, boolean appearGlowing)
+	{
+		if (!isBodyVisible) {return super.getRenderType(renderState, isBodyVisible, forceTransparent, appearGlowing);}
+		return appearGlowing ? this.getModel().renderType(this.getTextureLocation(renderState)).outline().orElse(null) : null;
 	}
 
 	@Override public AABB getBoundingBoxForCulling(P entity, float partialTicks)

@@ -7,10 +7,13 @@ import fr.factionbedrock.aerialhell.AerialHell;
 import fr.factionbedrock.aerialhell.Client.EntityModels.AerialHellModelLayers;
 import fr.factionbedrock.aerialhell.Client.EntityModels.EmptyModel;
 import fr.factionbedrock.aerialhell.Client.EntityRender.Helper.BeamRenderHelper;
+import fr.factionbedrock.aerialhell.Client.EntityRender.Helper.SmoothLightingRenderHelper;
 import fr.factionbedrock.aerialhell.Client.EntityRender.State.VoluciteWardenMasterRenderState;
 import fr.factionbedrock.aerialhell.Entity.Bosses.VoluciteWarden.VoluciteWardenArmSegmentEntity;
 import fr.factionbedrock.aerialhell.Entity.Bosses.VoluciteWarden.VoluciteWardenEntity;
 import fr.factionbedrock.aerialhell.Entity.MultipartEntity.PartStatus;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
@@ -25,6 +28,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Vector3f;
 
 import java.awt.Color;
 import java.util.List;
@@ -35,6 +39,7 @@ public class VoluciteWardenMasterRender extends LivingEntityRenderer<VoluciteWar
     private static final float ARM_SEGMENTS_CONNECTION_THICKNESS = 1.0F;
     private static final float DEATH_BEAM_LENGTH = 32.0F;
     private static final int DEATH_BEAM_COLOR = new Color(89, 153, 202).getRGB();
+    private final SmoothLightingRenderHelper.LightCache lightCache = new SmoothLightingRenderHelper.LightCache(); //arm connections lighting, see renderCuboid
 
     //--- things from EmptyRender ---
     public VoluciteWardenMasterRender(EntityRendererProvider.Context context)
@@ -122,12 +127,11 @@ public class VoluciteWardenMasterRender extends LivingEntityRenderer<VoluciteWar
     {
         super.submit(renderState, poseStack, submitNodeCollector, cameraRenderState);
 
-        // Récupération de la lumière et de l'overlay de dégâts depuis le state
-        int light = renderState.lightCoords;
+        // Récupération de l'overlay de dégâts depuis le state
         int overlay = OverlayTexture.pack(OverlayTexture.u(this.getWhiteOverlayProgress(renderState)), OverlayTexture.v(renderState.hasRedOverlay));
 
-        renderArmConnections(renderState.leftArmPositions, poseStack, submitNodeCollector, light, overlay);
-        renderArmConnections(renderState.rightArmPositions, poseStack, submitNodeCollector, light, overlay);
+        renderArmConnections(renderState.leftArmPositions, poseStack, submitNodeCollector, cameraRenderState.pos, overlay);
+        renderArmConnections(renderState.rightArmPositions, poseStack, submitNodeCollector, cameraRenderState.pos, overlay);
 
         if (!renderState.deathBeamVectors.isEmpty())
         {
@@ -139,18 +143,20 @@ public class VoluciteWardenMasterRender extends LivingEntityRenderer<VoluciteWar
         }
     }
 
-    private void renderArmConnections(List<Vec3> positions, PoseStack poseStack, SubmitNodeCollector nodeCollector, int light, int overlay)
+    private void renderArmConnections(List<Vec3> positions, PoseStack poseStack, SubmitNodeCollector nodeCollector, Vec3 cameraPos, int overlay)
     {
         for (int i = 0; i < positions.size() - 1; i++)
         {
             @Nullable Vec3 start = positions.get(i);
             @Nullable Vec3 end = positions.get(i + 1);
 
-            if (start != null && end != null) {renderCuboid(poseStack, nodeCollector, start, end, light, overlay);}
+            if (start != null && end != null) {renderCuboid(poseStack, nodeCollector, start, end, cameraPos, overlay);}
         }
     }
 
-    private void renderCuboid(PoseStack poseStack, SubmitNodeCollector nodeCollector, @NotNull Vec3 start, @NotNull Vec3 end, int light, int overlay)
+    //connections lit like the arm segments (see SmoothLightingRenderHelper). cameraPos : vertices are relative to the camera
+    //vanilla smooth lighting option on : each vertex gets the world light at its position. off : the whole connection gets the light of the block at its middle
+    private void renderCuboid(PoseStack poseStack, SubmitNodeCollector nodeCollector, @NotNull Vec3 start, @NotNull Vec3 end, Vec3 cameraPos, int overlay)
     {
         Vec3 diff = end.subtract(start);
         float length = (float) diff.length();
@@ -166,28 +172,40 @@ public class VoluciteWardenMasterRender extends LivingEntityRenderer<VoluciteWar
 
         nodeCollector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(ARM_SEGMENTS_CONNECTION_TEXTURE), (pose, consumer) ->
         {
+            Minecraft minecraft = Minecraft.getInstance();
+            @Nullable ClientLevel level = minecraft.level;
+            if (level == null) {return;}
+            this.lightCache.prepare(level);
+            Vector3f middle = pose.pose().transformPosition(0.0F, length / 2.0F, 0.0F, new Vector3f());
+            int light = minecraft.options.ambientOcclusion().get() ? SmoothLightingRenderHelper.SMOOTH_LIGHT : this.lightCache.getBlockLightCoords(cameraPos.x + middle.x(), cameraPos.y + middle.y(), cameraPos.z + middle.z());
             float w = ARM_SEGMENTS_CONNECTION_THICKNESS / 2.0F;
             float vMax = length;
 
-            addQuad(consumer, pose, -w, w, 0, length, w, w, vMax, light, overlay);
-            addQuad(consumer, pose, w, -w, 0, length, -w, -w, vMax, light, overlay);
-            addQuad(consumer, pose, -w, -w, 0, length, -w, w, vMax, light, overlay);
-            addQuad(consumer, pose, w, w, 0, length, w, -w, vMax, light, overlay);
+            addQuad(consumer, pose, -w, w, 0, length, w, w, vMax, cameraPos, light, overlay);
+            addQuad(consumer, pose, w, -w, 0, length, -w, -w, vMax, cameraPos, light, overlay);
+            addQuad(consumer, pose, -w, -w, 0, length, -w, w, vMax, cameraPos, light, overlay);
+            addQuad(consumer, pose, w, w, 0, length, w, -w, vMax, cameraPos, light, overlay);
         });
 
         poseStack.popPose();
     }
 
-    private void addQuad(VertexConsumer consumer, PoseStack.Pose pose, float x1, float x2, float yMin, float yMax, float z1, float z2, float vMax, int light, int overlay)
+    private void addQuad(VertexConsumer consumer, PoseStack.Pose pose, float x1, float x2, float yMin, float yMax, float z1, float z2, float vMax, Vec3 cameraPos, int light, int overlay)
     {
-        vertex(consumer, pose, x1, yMin, z1, 0.0F, vMax, light, overlay);
-        vertex(consumer, pose, x2, yMin, z2, 1.0F, vMax, light, overlay);
-        vertex(consumer, pose, x2, yMax, z2, 1.0F, 0.0F, light, overlay);
-        vertex(consumer, pose, x1, yMax, z1, 0.0F, 0.0F, light, overlay);
+        vertex(consumer, pose, x1, yMin, z1, 0.0F, vMax, cameraPos, light, overlay);
+        vertex(consumer, pose, x2, yMin, z2, 1.0F, vMax, cameraPos, light, overlay);
+        vertex(consumer, pose, x2, yMax, z2, 1.0F, 0.0F, cameraPos, light, overlay);
+        vertex(consumer, pose, x1, yMax, z1, 0.0F, 0.0F, cameraPos, light, overlay);
     }
 
-    private void vertex(VertexConsumer consumer, PoseStack.Pose pose, float x, float y, float z, float u, float v, int light, int overlay)
+    //light : SMOOTH_LIGHT for the world light at the vertex position
+    private void vertex(VertexConsumer consumer, PoseStack.Pose pose, float x, float y, float z, float u, float v, Vec3 cameraPos, int light, int overlay)
     {
+        if (light == SmoothLightingRenderHelper.SMOOTH_LIGHT)
+        {
+            Vector3f pos = pose.pose().transformPosition(x, y, z, new Vector3f());
+            light = this.lightCache.getLightCoords(cameraPos.x + pos.x(), cameraPos.y + pos.y(), cameraPos.z + pos.z());
+        }
         consumer.addVertex(pose, x, y, z).setColor(255, 255, 255, 255).setUv(u, v).setOverlay(overlay).setLight(light).setNormal(pose, 0.0F, 1.0F, 0.0F);
     }
 }
