@@ -44,6 +44,8 @@ public class VoluciteGolemEntity extends AerialHellGolemEntity implements Master
     private final PartInfo HEAD = new PartInfo(AerialHellEntities.VOLUCITE_GOLEM_HEAD.get(), "head", HEAD_ID, new Vec3(0.0F, 2.15F, 0.0F), true, PARTS_MAP);
     /* ----------------------------- */
 
+    private static final EntityDataAccessor<Boolean> PRISTINE = SynchedEntityData.defineId(VoluciteGolemEntity.class, EntityDataSerializers.BOOLEAN);
+
     public VoluciteGolemEntity(EntityType<? extends Monster> type, Level level)
     {
         super(type, level);
@@ -53,6 +55,7 @@ public class VoluciteGolemEntity extends AerialHellGolemEntity implements Master
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder)
     {
         super.defineSynchedData(builder);
+        builder.define(PRISTINE, false);
 
         /* -- MasterPartEntity synched data -- */
         builder.define(HEAD_ID, 0);
@@ -122,12 +125,14 @@ public class VoluciteGolemEntity extends AerialHellGolemEntity implements Master
     {
         super.addAdditionalSaveData(valueOutput);
         this.partAddAdditionalSaveData(valueOutput);
+        valueOutput.putBoolean("is_pristine", this.isPristine());
     }
 
     @Override public void readAdditionalSaveData(ValueInput valueInput)
     {
         super.readAdditionalSaveData(valueInput);
         this.partReadAdditionalSaveData(valueInput);
+        this.setPristine(valueInput.getBooleanOr("is_pristine", false));
     }
 
     @Override public void push(Entity other)
@@ -179,6 +184,9 @@ public class VoluciteGolemEntity extends AerialHellGolemEntity implements Master
         this.targetSelector.addGoal(0, new HurtByTargetGoal(this));
         this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, MudSoldierEntity.class, true));
     }
+
+    public boolean isPristine() {return this.entityData.get(PRISTINE);}
+    public void setPristine(boolean isPristine) {this.entityData.set(PRISTINE, isPristine);}
 
     @Override public float getYMotionOnAttack() {return 0.4F;}
 	@Override public boolean updateTargetOnHurtByLivingEntity() {return true;}

@@ -6,6 +6,7 @@ import org.jspecify.annotations.Nullable;
 
 public class VoluciteGolemRenderState extends AerialHellGolemRenderState
 {
+    public boolean isPristine;
     public Vec3 beamTargetPosition;
     public Vec3 beamStartPosition;
     public float maxBeamLength;

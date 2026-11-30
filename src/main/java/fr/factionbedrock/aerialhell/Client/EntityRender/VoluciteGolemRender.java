@@ -13,6 +13,7 @@ public class VoluciteGolemRender extends MobRenderer<VoluciteGolemEntity, Voluci
 {
 	private static String name = "volucite_golem";
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(AerialHell.MODID, "textures/entity/" + name + "/" + name + ".png");
+    private static final Identifier PRISTINE_TEXTURE = Identifier.fromNamespaceAndPath(AerialHell.MODID, "textures/entity/" + name + "/" + name + "_pristine.png");
 
     public VoluciteGolemRender(EntityRendererProvider.Context context)
     {
@@ -24,9 +25,12 @@ public class VoluciteGolemRender extends MobRenderer<VoluciteGolemEntity, Voluci
     @Override public void extractRenderState(VoluciteGolemEntity entity, VoluciteGolemRenderState renderState, float partialTick)
     {
         super.extractRenderState(entity, renderState, partialTick);
+        renderState.isPristine = entity.isPristine();
         renderState.attackTimer = entity.attackTimer;
         renderState.beamStartPosition = entity.getEyePosition(partialTick);
     }
 
-    @Override public Identifier getTextureLocation(VoluciteGolemRenderState renderState) {return TEXTURE;}
+    @Override public Identifier getTextureLocation(VoluciteGolemRenderState renderState) {return getTexture(renderState);}
+
+    public static Identifier getTexture(VoluciteGolemRenderState renderState) {return renderState.isPristine ? PRISTINE_TEXTURE : TEXTURE;}
 }

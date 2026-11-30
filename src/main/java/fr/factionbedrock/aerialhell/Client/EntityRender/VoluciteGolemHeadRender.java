@@ -1,12 +1,12 @@
 package fr.factionbedrock.aerialhell.Client.EntityRender;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import fr.factionbedrock.aerialhell.AerialHell;
 import fr.factionbedrock.aerialhell.Client.EntityModels.AerialHellModelLayers;
 import fr.factionbedrock.aerialhell.Client.EntityModels.VoluciteGolemHeadModel;
 import fr.factionbedrock.aerialhell.Client.EntityRender.Helper.BeamRenderHelper;
 import fr.factionbedrock.aerialhell.Client.EntityRender.State.VoluciteGolemRenderState;
 import fr.factionbedrock.aerialhell.Entity.AI.BeamingPhases;
+import fr.factionbedrock.aerialhell.Entity.Monster.VoluciteGolem.VoluciteGolemEntity;
 import fr.factionbedrock.aerialhell.Entity.Monster.VoluciteGolem.VoluciteGolemHeadEntity;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -17,9 +17,6 @@ import net.minecraft.world.phys.AABB;
 
 public class VoluciteGolemHeadRender extends MobRenderer<VoluciteGolemHeadEntity, VoluciteGolemRenderState, VoluciteGolemHeadModel>
 {
-	private static String name = "volucite_golem";
-    private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(AerialHell.MODID, "textures/entity/" + name + "/" + name + ".png");
-
     public VoluciteGolemHeadRender(EntityRendererProvider.Context context)
     {
         super(context, new VoluciteGolemHeadModel(context.bakeLayer(AerialHellModelLayers.VOLUCITE_GOLEM_HEAD)), 0.1f);
@@ -30,7 +27,9 @@ public class VoluciteGolemHeadRender extends MobRenderer<VoluciteGolemHeadEntity
     @Override public void extractRenderState(VoluciteGolemHeadEntity entity, VoluciteGolemRenderState renderState, float partialTick)
     {
         super.extractRenderState(entity, renderState, partialTick);
-        renderState.attackTimer = entity.getMaster() != null ? entity.getMaster().attackTimer : 0;
+        VoluciteGolemEntity master = entity.getMaster();
+        renderState.isPristine = master != null && master.isPristine();
+        renderState.attackTimer = master != null ? master.attackTimer : 0;
 
         if (entity.isBeaming() && entity.getBeamEndPos() != null && entity.getPrevBeamEndPos() != null)
         {
@@ -53,7 +52,7 @@ public class VoluciteGolemHeadRender extends MobRenderer<VoluciteGolemHeadEntity
         }
     }
 
-    @Override public Identifier getTextureLocation(VoluciteGolemRenderState renderState) {return TEXTURE;}
+    @Override public Identifier getTextureLocation(VoluciteGolemRenderState renderState) {return VoluciteGolemRender.getTexture(renderState);}
 
     @Override public void submit(VoluciteGolemRenderState renderState, PoseStack poseStack, SubmitNodeCollector nodeCollector, CameraRenderState cameraRenderState)
     {

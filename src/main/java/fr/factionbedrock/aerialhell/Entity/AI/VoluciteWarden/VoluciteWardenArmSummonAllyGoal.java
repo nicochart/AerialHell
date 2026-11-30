@@ -54,6 +54,7 @@ public class VoluciteWardenArmSummonAllyGoal extends VoluciteWardenArmGoal
         if (entity instanceof VoluciteGolemEntity golem)
         {
             golem.snapTo(spawnPos.x, spawnPos.y, spawnPos.z, this.goalOwner.getYRot(), 0.0F);
+            golem.setPristine(true);
             golem.finalizeSpawn(level, level.getCurrentDifficultyAt(golem.blockPosition()), EntitySpawnReason.MOB_SUMMONED, null); //summons golem parts (without them, the golem would be reset, losing its slow falling)
             addSlowFalling(golem, slowFallingDuration);
             level.addFreshEntity(golem);
