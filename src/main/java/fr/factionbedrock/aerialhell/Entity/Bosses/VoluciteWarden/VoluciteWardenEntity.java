@@ -970,7 +970,7 @@ public class VoluciteWardenEntity extends AbstractBossEntity implements MasterPa
 	
 	@Override public boolean isPushable() {return false;}
 	
-	@Override protected SoundEvent getAmbientSound() {return AerialHellSoundEvents.ENTITY_VOLUCITE_WARDEN_AMBIENT.get();}
+	@Override @Nullable protected SoundEvent getAmbientSound() {return this.alreadyActivatedOnce() ? AerialHellSoundEvents.ENTITY_VOLUCITE_WARDEN_AMBIENT.get() : null;} //silent when has never been activated
     @Override protected SoundEvent getHurtSound(DamageSource damageSource) {return AerialHellSoundEvents.ENTITY_VOLUCITE_WARDEN_HURT.get();}
     @Override protected SoundEvent getDeathSound() {return AerialHellSoundEvents.ENTITY_VOLUCITE_WARDEN_DEATH.get();}
     protected SoundEvent getFastDeathSound() {return AerialHellSoundEvents.ENTITY_VOLUCITE_WARDEN_DEATH.get();}
