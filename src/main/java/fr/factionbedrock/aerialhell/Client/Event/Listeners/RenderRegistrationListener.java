@@ -1,6 +1,7 @@
 package fr.factionbedrock.aerialhell.Client.Event.Listeners;
 
 import fr.factionbedrock.aerialhell.AerialHell;
+import fr.factionbedrock.aerialhell.Client.BlockBakedModels.GlyphBlockBakedModel;
 import fr.factionbedrock.aerialhell.Client.BlockBakedModels.PhasedGlowBlockBakedModel;
 import fr.factionbedrock.aerialhell.Client.BlockEntityRenderer.AerialHellChestBlockEntityRenderer;
 import fr.factionbedrock.aerialhell.Client.BlockEntityRenderer.AerialHellChestMimicBlockEntityRenderer;
@@ -318,6 +319,8 @@ public class RenderRegistrationListener
     {
         //client side model to render volucite stone glow
         CustomUnbakedBlockStateModel.register(AerialHell.id("phased_glow"), PhasedGlowBlockBakedModel.Unbaked.MAP_CODEC);
+        //client side model to render glyph block states (base model + glyph faces)
+        CustomUnbakedBlockStateModel.register(AerialHell.id("glyph_block"), GlyphBlockBakedModel.Unbaked.MAP_CODEC);
     }
 
     public static void registerSpriteSources()
