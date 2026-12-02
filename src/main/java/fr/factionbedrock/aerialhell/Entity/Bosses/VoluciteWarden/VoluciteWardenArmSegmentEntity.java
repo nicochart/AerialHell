@@ -47,7 +47,8 @@ public class VoluciteWardenArmSegmentEntity extends VoluciteWardenPartEntity imp
 
     public VoluciteWardenArmSegmentEntity(EntityType<? extends VoluciteWardenPartEntity> type, Level level) {super(type, level);}
 
-    @Override public boolean isSecondaryPart() {return false;}
+    //can't hit during shield break transitions & vulnerable phases
+    @Override public boolean isSecondaryPart() {VoluciteWardenEntity warden = this.getWardenMaster(); return warden != null && warden.isRealHealthVulnerable();}
 
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder)
     {
