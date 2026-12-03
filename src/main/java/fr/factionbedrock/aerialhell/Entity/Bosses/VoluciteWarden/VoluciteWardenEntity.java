@@ -166,6 +166,7 @@ public class VoluciteWardenEntity extends AbstractBossEntity implements MasterPa
 	public final BossRoomStairsHandler bossRoomStairsHandler; //boss room stairs, in a volucite castle
 	public final BossRoomShieldBeaconsHandler bossRoomShieldBeaconsHandler; //boss room shield beacons (placed on pedestals), in a volucite castle
 	public final BossRoomCoreLightsHandler bossRoomCoreLightsHandler; //boss room light blocks in the core corners, in a volucite castle
+	public final BossRoomCoreProtectionHandler bossRoomCoreProtectionHandler; //boss room volucite blocks unprotected when the warden dies, in a volucite castle
 	/* ----------------------------- */
 
 	/* -- Boss phases fields -- */
@@ -292,6 +293,7 @@ public class VoluciteWardenEntity extends AbstractBossEntity implements MasterPa
 		this.bossRoomStairsHandler = new BossRoomStairsHandler(this);
 		this.bossRoomShieldBeaconsHandler = new BossRoomShieldBeaconsHandler(this);
 		this.bossRoomCoreLightsHandler = new BossRoomCoreLightsHandler(this);
+		this.bossRoomCoreProtectionHandler = new BossRoomCoreProtectionHandler(this);
 	}
 
 	@Override protected void defineSynchedData(SynchedEntityData.Builder builder)
@@ -954,11 +956,12 @@ public class VoluciteWardenEntity extends AbstractBossEntity implements MasterPa
 
 	@Override public void tickDeadPhase() {}
 
-	//end of the death animation (or /kill) : the core lights go out (see BossRoomCoreLightsHandler)
+	//end of the death animation (or /kill) : the core lights go out (see BossRoomCoreLightsHandler), the boss room volucite blocks lose their core protection (see BossRoomCoreProtectionHandler)
 	@Override public void die(DamageSource damageSource)
 	{
 		super.die(damageSource);
 		this.bossRoomCoreLightsHandler.removeLights();
+		this.bossRoomCoreProtectionHandler.removeCoreProtection();
 	}
 
 	@Override public Item getTrophy() {return AerialHellItems.VOLUCITE_ORE.get();}
@@ -1233,7 +1236,7 @@ public class VoluciteWardenEntity extends AbstractBossEntity implements MasterPa
 	//anchored warden (dungeon boss : boss room nbt, or /summon with {is_anchored:true}) :
 	//  stays at the center of its boss room with an axis aligned rotation, goes through all boss phases, activated by a hit (awakening), invulnerable secondary parts, players can stand on it,
 	//  destroys & rebuilds the boss room stairs (see BossRoomStairsHandler), places shield beacons on the boss room pedestals (see BossRoomShieldBeaconsHandler),
-	//  lights its core with invisible light blocks until it dies (see BossRoomCoreLightsHandler)
+	//  lights its core with invisible light blocks until it dies (see BossRoomCoreLightsHandler), removes the core protection of the boss room volucite blocks when it dies (see BossRoomCoreProtectionHandler)
 	//free warden (default : /summon, spawn egg) :
 	//  no anchor & free rotation, activated (already awakened) as soon as it appears, constantly in its first phase, vulnerable secondary parts, players can't stand on it
 	public boolean isAnchored() {return this.entityData.get(IS_ANCHORED);}
@@ -1283,6 +1286,7 @@ public class VoluciteWardenEntity extends AbstractBossEntity implements MasterPa
 		this.bossRoomStairsHandler.setRoom(null); //no stairs outside a volucite castle
 		this.bossRoomShieldBeaconsHandler.setRoom(null); //no shield beacons outside a volucite castle (no pedestals)
 		this.bossRoomCoreLightsHandler.setRoom(null); //no core lights outside a volucite castle
+		this.bossRoomCoreProtectionHandler.setRoom(null); //no core protection change outside a volucite castle
 		if (!(this.level() instanceof ServerLevel serverLevel)) {return;}
 
 		BlockPos pos = this.blockPosition();
@@ -1297,6 +1301,7 @@ public class VoluciteWardenEntity extends AbstractBossEntity implements MasterPa
 				this.bossRoomStairsHandler.setRoom(box);
 				this.bossRoomShieldBeaconsHandler.setRoom(box);
 				this.bossRoomCoreLightsHandler.setRoom(box);
+				this.bossRoomCoreProtectionHandler.setRoom(box);
 				return;
 			}
 		}

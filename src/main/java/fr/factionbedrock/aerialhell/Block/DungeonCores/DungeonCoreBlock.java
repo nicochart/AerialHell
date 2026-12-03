@@ -59,26 +59,28 @@ public class DungeonCoreBlock extends Block
 		}
 	}
 	
-	private void setAreaProtected(Level worldIn, BlockPos originPos, TagKey<Block> tag, boolean protect)
+	private void setAreaProtected(Level world, BlockPos originPos, TagKey<Block> tag, boolean protect) {setAreaProtected(world, originPos, this.coreProtectRange, tag, protect);}
+	
+	public static void setAreaProtected(Level world, BlockPos originPos, int range, TagKey<Block> tag, boolean protect)
 	{
-		for(int x = originPos.getX() - (coreProtectRange - 1)/2; x <= originPos.getX() + (coreProtectRange - 1)/2; x++)
+		for(int x = originPos.getX() - (range - 1)/2; x <= originPos.getX() + (range - 1)/2; x++)
         {
-			for(int y = originPos.getY() - (coreProtectRange - 1)/2; y <= originPos.getY() + (coreProtectRange - 1)/2; y++)
+			for(int y = originPos.getY() - (range - 1)/2; y <= originPos.getY() + (range - 1)/2; y++)
 	        {
-				for(int z = originPos.getZ() - (coreProtectRange - 1)/2; z <= originPos.getZ() + (coreProtectRange - 1)/2; z++)
+				for(int z = originPos.getZ() - (range - 1)/2; z <= originPos.getZ() + (range - 1)/2; z++)
 		        {
 					BlockPos newPos = new BlockPos(x, y, z);
-					BlockState blockstate = worldIn.getBlockState(newPos);
+					BlockState blockstate = world.getBlockState(newPos);
 					if (blockstate.is(tag))
 					{
-						setBlockProtected(worldIn, newPos, protect);
+						setBlockProtected(world, newPos, protect);
 					}
 		        }
 	        }
         }
 	}
 	
-	private void setBlockProtected(Level level, BlockPos pos, boolean protect)
+	private static void setBlockProtected(Level level, BlockPos pos, boolean protect)
 	{
 		BlockState old_blockstate = level.getBlockState(pos);
 		if (old_blockstate.getBlock() instanceof CoreProtectedPropertyBlock)

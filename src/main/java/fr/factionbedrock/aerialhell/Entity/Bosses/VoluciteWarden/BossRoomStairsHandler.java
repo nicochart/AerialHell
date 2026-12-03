@@ -28,7 +28,8 @@ import java.util.*;
 //shield transitions & shield phases : every staircase is destroyed (from top to bottom), the warden arms can turn freely
 //shield break transitions & vulnerable phases (the warden does not turn) : the 2 staircases on the warden facing axis (front & back) are built (from bottom to top),
 //  the 2 others are destroyed. the arms are on the other axis
-//final transition, final phase, dying & dead phases (the warden does not turn anymore) : every staircase is built
+//final transition, final phase & dying phase (the warden does not turn anymore) : every staircase is built
+//dead warden (after die) : the stairs stay as they are, their core protection was removed (see BossRoomCoreProtectionHandler)
 //each tick, the world converges toward the wanted stairs, a few blocks at a time (one at a time when every staircase is wanted, instant before the first awakening : dungeon just generated)
 //blocks placed by players at stairs positions are destroyed with their drops (when a staircase is destroyed or built). stairs blocks (core protected) never drop
 public class BossRoomStairsHandler
@@ -75,7 +76,7 @@ public class BossRoomStairsHandler
 
     public void tick()
     {
-        if (this.room == null || !(this.warden.level() instanceof ServerLevel level)) {return;}
+        if (this.room == null || this.warden.isDeadOrDying() || !(this.warden.level() instanceof ServerLevel level)) {return;}
         if (!this.stairsBlocksComputed) {this.computeStairsBlocks(level);}
 
         StairsTarget target = this.getTarget();
