@@ -5,7 +5,7 @@
     {
       "weight": 1,
       "element": {
-        "location": "aerialhell:volucite_castle/boss_room/first_floor/n_decoration",
+        "location": "aerialhell:volucite_castle/boss_room/first_floor/n_decoration_v1",
         "processors": "minecraft:empty",
 	"projection": "rigid",
         "element_type": "minecraft:single_pool_element"

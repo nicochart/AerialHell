@@ -5,7 +5,43 @@
     {
       "weight": 1,
       "element": {
-        "location": "aerialhell:volucite_castle/boss_room/ground_floor/n_corridor",
+        "location": "aerialhell:volucite_castle/boss_room/ground_floor/n_corridor_v1",
+        "processors": "minecraft:empty",
+	"projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "location": "aerialhell:volucite_castle/boss_room/ground_floor/n_corridor_v2",
+        "processors": "minecraft:empty",
+	"projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "location": "aerialhell:volucite_castle/boss_room/ground_floor/n_corridor_v3",
+        "processors": "minecraft:empty",
+	"projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "location": "aerialhell:volucite_castle/boss_room/ground_floor/n_corridor_v4",
+        "processors": "minecraft:empty",
+	"projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "location": "aerialhell:volucite_castle/boss_room/ground_floor/n_corridor_v5",
         "processors": "minecraft:empty",
 	"projection": "rigid",
         "element_type": "minecraft:single_pool_element"

@@ -5,7 +5,16 @@
     {
       "weight": 1,
       "element": {
-        "location": "aerialhell:volucite_castle/boss_room/first_floor/sw_corner",
+        "location": "aerialhell:volucite_castle/boss_room/first_floor/sw_corner_v1",
+        "processors": "minecraft:empty",
+	"projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "location": "aerialhell:volucite_castle/boss_room/first_floor/sw_corner_v2",
         "processors": "minecraft:empty",
 	"projection": "rigid",
         "element_type": "minecraft:single_pool_element"
