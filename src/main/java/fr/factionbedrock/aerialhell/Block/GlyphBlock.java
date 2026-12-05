@@ -10,6 +10,8 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -43,7 +45,7 @@ public class GlyphBlock extends Block
 
 		if (!player.onGround()) //disable / able glyph block face
 		{
-			BooleanProperty property = face == Direction.NORTH ? NORTH : face == Direction.EAST ? EAST : face == Direction.SOUTH ? SOUTH : WEST;
+			BooleanProperty property = getFaceProperty(face);
 			level.setBlockAndUpdate(pos, state.setValue(property, !state.getValue(property)));
 			level.playSound(player, pos, this.getInteractSound(state, level, pos, player), SoundSource.BLOCKS, 1.0F, 0.9F + (0.2F * level.getRandom().nextFloat()));
 			return InteractionResult.SUCCESS;
@@ -69,4 +71,20 @@ public class GlyphBlock extends Block
 	}
 
 	protected SoundEvent getInteractSound(BlockState state, Level level, BlockPos pos, Player entity) {return AerialHellSoundEvents.GLYPH_BLOCK_INTERACT.get();}
+
+	@Override protected BlockState rotate(BlockState state, Rotation rotation)
+	{
+		BlockState rotatedState = state;
+		for (Direction face : Direction.Plane.HORIZONTAL) {rotatedState = rotatedState.setValue(getFaceProperty(rotation.rotate(face)), state.getValue(getFaceProperty(face)));}
+		return rotatedState;
+	}
+
+	@Override protected BlockState mirror(BlockState state, Mirror mirror)
+	{
+		BlockState mirroredState = state;
+		for (Direction face : Direction.Plane.HORIZONTAL) {mirroredState = mirroredState.setValue(getFaceProperty(mirror.mirror(face)), state.getValue(getFaceProperty(face)));}
+		return mirroredState;
+	}
+
+	public static BooleanProperty getFaceProperty(Direction horizontalFace) {return horizontalFace == Direction.NORTH ? NORTH : horizontalFace == Direction.EAST ? EAST : horizontalFace == Direction.SOUTH ? SOUTH : WEST;}
 }
