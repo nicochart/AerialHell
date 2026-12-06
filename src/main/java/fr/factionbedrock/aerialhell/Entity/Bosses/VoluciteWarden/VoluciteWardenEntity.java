@@ -455,6 +455,7 @@ public class VoluciteWardenEntity extends AbstractBossEntity implements MasterPa
 		valueOutput.putFloat("vulnerable_health_floor", this.vulnerableHealthFloor);
 		valueOutput.putInt("phase_ticks", this.phaseTicks);
 		valueOutput.putBoolean("is_anchored", this.isAnchored());
+		this.bossRoomStairsHandler.addAdditionalSaveData(valueOutput);
 	}
 
 	@Override public void readAdditionalSaveData(ValueInput valueInput)
@@ -467,6 +468,7 @@ public class VoluciteWardenEntity extends AbstractBossEntity implements MasterPa
 		this.vulnerableHealthFloor = valueInput.getFloatOr("vulnerable_health_floor", 0.0F);
 		this.phaseTicks = valueInput.getIntOr("phase_ticks", 0);
 		this.setAnchored(valueInput.getBooleanOr("is_anchored", false));
+		this.bossRoomStairsHandler.readAdditionalSaveData(valueInput);
 	}
 
 	@Override public void push(Entity other)

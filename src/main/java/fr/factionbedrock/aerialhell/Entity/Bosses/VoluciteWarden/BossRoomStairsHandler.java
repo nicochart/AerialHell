@@ -1,5 +1,7 @@
 package fr.factionbedrock.aerialhell.Entity.Bosses.VoluciteWarden;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import fr.factionbedrock.aerialhell.AerialHell;
 import fr.factionbedrock.aerialhell.Entity.MultipartEntity.PartStatus;
 import fr.factionbedrock.aerialhell.Entity.Util.VoluciteGlyphParticles;
@@ -17,6 +19,8 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
@@ -31,7 +35,8 @@ import java.util.*;
 //final transition, final phase & dying phase (the warden does not turn anymore) : every staircase is built
 //dead warden (after die) : the stairs stay as they are, their core protection was removed (see BossRoomCoreProtectionHandler)
 //each tick, the world converges toward the wanted stairs, a few blocks at a time (one at a time when every staircase is wanted, instant before the first awakening : dungeon just generated)
-//blocks placed by players at stairs positions are destroyed with their drops (when a staircase is destroyed or built). stairs blocks (core protected) never drop
+//once the wanted stairs are reached, no block is destroyed or placed until the wanted stairs change (players can build in the room). the reached stairs are saved with the warden
+//blocks placed by players at stairs positions are destroyed with their drops (while the world converges). stairs blocks (core protected) never drop
 public class BossRoomStairsHandler
 {
     public static final Identifier STAIRS_TEMPLATE = Identifier.fromNamespaceAndPath(AerialHell.MODID, "volucite_castle/boss_room/ground_floor/center_stairs");
@@ -59,12 +64,29 @@ public class BossRoomStairsHandler
 
     private record StairsBlock(Direction side, BlockPos pos, BlockState state) {}
 
+    //staircases wanted in a boss room
+    private record StairsState(BoundingBox room, Set<Direction> sides)
+    {
+        private static final Codec<StairsState> CODEC = RecordCodecBuilder.create(
+            i -> i.group(
+                    BoundingBox.CODEC.fieldOf("room").forGetter(StairsState::room),
+                    Direction.CODEC.listOf().<Set<Direction>>xmap(Set::copyOf, List::copyOf).fieldOf("sides").forGetter(StairsState::sides)
+                )
+                .apply(i, StairsState::new)
+        );
+    }
+
     private final VoluciteWardenEntity warden;
     @Nullable private BoundingBox room; //boss room piece (the one the warden stands in), null outside a volucite castle
     private final List<StairsBlock> stairsBlocks = new ArrayList<>(); //the 4 staircases, from bottom to top (staircases are built & destroyed at the same time)
     private boolean stairsBlocksComputed;
+    @Nullable private StairsState reachedStairs; //wanted stairs once reached, null while the world converges. saved : still reached after a reload
+    private boolean hasPendingBlocks; //current tick : a block could not be handled (not loaded, or an entity in the way)
 
     public BossRoomStairsHandler(VoluciteWardenEntity warden) {this.warden = warden;}
+
+    public void addAdditionalSaveData(ValueOutput valueOutput) {valueOutput.storeNullable("reached_stairs", StairsState.CODEC, this.reachedStairs);}
+    public void readAdditionalSaveData(ValueInput valueInput) {this.reachedStairs = valueInput.read("reached_stairs", StairsState.CODEC).orElse(null);}
 
     public void setRoom(@Nullable BoundingBox room)
     {
@@ -77,13 +99,17 @@ public class BossRoomStairsHandler
     public void tick()
     {
         if (this.room == null || this.warden.isDeadOrDying() || !(this.warden.level() instanceof ServerLevel level)) {return;}
+        StairsTarget target = this.getTarget();
+        StairsState wantedStairs = new StairsState(this.room, target.getSides(this.warden.getFacingDirection()));
+        if (wantedStairs.equals(this.reachedStairs)) {return;} //already reached : blocks are left as they are
+        this.reachedStairs = null; //the world leaves the reached stairs (another state could be wanted again before this one is reached)
         if (!this.stairsBlocksComputed) {this.computeStairsBlocks(level);}
 
-        StairsTarget target = this.getTarget();
         int budget = !this.warden.alreadyActivatedOnce() ? Integer.MAX_VALUE : target == StairsTarget.ALL ? 1 : 4; //blocks per tick (infinite before the first awakening - to make stairs build instant, 1 for the slow side staircases build of the final transition)
-        Set<Direction> wantedSides = target.getSides(this.warden.getFacingDirection());
-        budget = this.destroy(level, wantedSides, budget);
-        this.build(level, wantedSides, budget);
+        this.hasPendingBlocks = false;
+        budget = this.destroy(level, wantedStairs.sides(), budget);
+        budget = this.build(level, wantedStairs.sides(), budget);
+        if (budget > 0 && !this.hasPendingBlocks) {this.reachedStairs = wantedStairs;} //nothing left to destroy or build
     }
 
     //activation phase : front staircase. shield transitions & shield phases : no stairs. phases where the warden does not turn : stairs on its facing axis
@@ -103,7 +129,8 @@ public class BossRoomStairsHandler
         for (int i = this.stairsBlocks.size() - 1; i >= 0 && budget > 0; i--)
         {
             StairsBlock block = this.stairsBlocks.get(i);
-            if (wantedSides.contains(block.side()) || !level.isLoaded(block.pos())) {continue;}
+            if (wantedSides.contains(block.side())) {continue;}
+            if (!level.isLoaded(block.pos())) {this.hasPendingBlocks = true; continue;}
             BlockState current = level.getBlockState(block.pos());
             if (!canDestroy(level, block.pos(), current)) {continue;} //nothing to destroy
             level.destroyBlock(block.pos(), !isStairsBlock(current, block), this.warden); //break particles & sound
@@ -120,9 +147,11 @@ public class BossRoomStairsHandler
         {
             if (budget <= 0) {break;}
             BlockPos pos = block.pos();
-            if (!wantedSides.contains(block.side()) || !level.isLoaded(pos)) {continue;}
+            if (!wantedSides.contains(block.side())) {continue;}
+            if (!level.isLoaded(pos)) {this.hasPendingBlocks = true; continue;}
             BlockState current = level.getBlockState(pos);
-            if (isStairsBlock(current, block) || this.isOccupied(level, pos)) {continue;} //already built, or an entity in the way (tried again next tick)
+            if (isStairsBlock(current, block)) {continue;} //already built
+            if (this.isOccupied(level, pos)) {this.hasPendingBlocks = true; continue;} //an entity in the way : tried again next tick
             if (!current.canBeReplaced())
             {
                 if (!canDestroy(level, pos, current)) {continue;} //unbreakable block in the way
