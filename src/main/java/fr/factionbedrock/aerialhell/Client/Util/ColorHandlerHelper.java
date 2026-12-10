@@ -49,7 +49,7 @@ public class ColorHandlerHelper
     public static final ColorResolver GRASS_SHIFTED_RESOLVER = shadowAwareResolver(BiomeColors.GRASS_COLOR_RESOLVER, SHADOW_BLACK, true);
     public static final ColorResolver PLANT_VEGETATION_RESOLVER = shadowAwareResolver(BiomeColors.GRASS_COLOR_RESOLVER, SHADOW_DEEP_BLACK, false);
     public static final ColorResolver PLANT_VEGETATION_SHIFTED_RESOLVER = shadowAwareResolver(BiomeColors.GRASS_COLOR_RESOLVER, SHADOW_DEEP_BLACK, true);
-    public static final ColorResolver PURPLE_SHADOW_VEGETATION_RESOLVER = shadowAwareResolver(BiomeColors.GRASS_COLOR_RESOLVER, SHADOW_PURPLE, false); //roots, vines & mossy blocks
+    public static final ColorResolver PURPLE_SHADOW_VEGETATION_RESOLVER = shadowAwareResolver(BiomeColors.GRASS_COLOR_RESOLVER, SHADOW_PURPLE, false); //roots, vines, moss & mossy blocks
     public static final ColorResolver PURPLE_SHADOW_VEGETATION_SHIFTED_RESOLVER = shadowAwareResolver(BiomeColors.GRASS_COLOR_RESOLVER, SHADOW_PURPLE, true);
     public static final ColorResolver FOLIAGE_RESOLVER = shadowAwareResolver(BiomeColors.FOLIAGE_COLOR_RESOLVER, SHADOW_PURPLE, false);
     public static final ColorResolver FOLIAGE_SHIFTED_RESOLVER = shadowAwareResolver(BiomeColors.FOLIAGE_COLOR_RESOLVER, SHADOW_PURPLE, true);

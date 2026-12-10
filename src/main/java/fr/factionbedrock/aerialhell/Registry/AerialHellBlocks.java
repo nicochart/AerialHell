@@ -111,6 +111,10 @@ public class AerialHellBlocks
 	public static final DeferredBlock<Block> CHISELED_STELLAR_DIRT = BLOCKS.register(Keys.CHISELED_STELLAR_DIRT.identifier().getPath(), () -> new Block(BlockBehaviour.Properties.ofFullCopy(STELLAR_DIRT.get()).setId(Keys.CHISELED_STELLAR_DIRT)));
 	public static final DeferredBlock<ShadowGrassBlock> SHADOW_GRASS_BLOCK = BLOCKS.register(Keys.SHADOW_GRASS_BLOCK.identifier().getPath(), () -> new ShadowGrassBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GRASS_BLOCK).setId(Keys.SHADOW_GRASS_BLOCK)));
 
+	//moss
+	public static final DeferredBlock<Block> STELLAR_MOSS_BLOCK = BLOCKS.register(Keys.STELLAR_MOSS_BLOCK.identifier().getPath(), () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.MOSS_BLOCK).setId(Keys.STELLAR_MOSS_BLOCK)));
+	public static final DeferredBlock<Block> STELLAR_MOSS_CARPET = BLOCKS.register(Keys.STELLAR_MOSS_CARPET.identifier().getPath(), () -> new StellarMossCarpetBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.MOSS_CARPET).setId(Keys.STELLAR_MOSS_CARPET)));
+
 	//slippery sand
 	public static final DeferredBlock<Block> SLIPPERY_SAND = BLOCKS.register(Keys.SLIPPERY_SAND.identifier().getPath(), () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.SAND).setId(Keys.SLIPPERY_SAND).friction(1.025F)));
 	public static final DeferredBlock<Block> SLIPPERY_SAND_STONE = BLOCKS.register(Keys.SLIPPERY_SAND_STONE.identifier().getPath(), () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.SANDSTONE).setId(Keys.SLIPPERY_SAND_STONE).friction(1.01F)));
@@ -850,6 +854,10 @@ public class AerialHellBlocks
 		public static final ResourceKey<Block> STELLAR_CRYSTAL_PODZOL = createKey("stellar_crystal_podzol");
 		public static final ResourceKey<Block> CHISELED_STELLAR_DIRT = createKey("chiseled_stellar_dirt");
 		public static final ResourceKey<Block> SHADOW_GRASS_BLOCK = createKey("shadow_grass_block");
+
+		//moss
+		public static final ResourceKey<Block> STELLAR_MOSS_BLOCK = createKey("stellar_moss_block");
+		public static final ResourceKey<Block> STELLAR_MOSS_CARPET = createKey("stellar_moss_carpet");
 
 		//slippery sand
 		public static final ResourceKey<Block> SLIPPERY_SAND = createKey("slippery_sand");

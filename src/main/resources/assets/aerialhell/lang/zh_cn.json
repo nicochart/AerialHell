@@ -313,6 +313,8 @@
   "block.aerialhell.stellar_dirt_path" : "天星土径",
   "block.aerialhell.stellar_podzol" : "天星灰化土",
   "block.aerialhell.stellar_crystal_podzol" : "天星水晶灰化土",
+  "block.aerialhell.stellar_moss_block" : "天星苔藓块",
+  "block.aerialhell.stellar_moss_carpet" : "天星覆地苔藓",
   "block.aerialhell.stellar_grass" : "天星草",
   "block.aerialhell.stellar_grass_ball" : "天星草丛",
   "block.aerialhell.stellar_tall_grass" : "天星高草",
