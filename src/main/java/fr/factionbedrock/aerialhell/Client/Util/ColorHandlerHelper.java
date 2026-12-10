@@ -10,6 +10,8 @@ import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.util.ARGB;
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.ColorResolver;
 import net.minecraft.world.level.biome.Biome;
 
@@ -49,8 +51,10 @@ public class ColorHandlerHelper
     public static final ColorResolver GRASS_SHIFTED_RESOLVER = shadowAwareResolver(BiomeColors.GRASS_COLOR_RESOLVER, SHADOW_BLACK, true);
     public static final ColorResolver PLANT_VEGETATION_RESOLVER = shadowAwareResolver(BiomeColors.GRASS_COLOR_RESOLVER, SHADOW_DEEP_BLACK, false);
     public static final ColorResolver PLANT_VEGETATION_SHIFTED_RESOLVER = shadowAwareResolver(BiomeColors.GRASS_COLOR_RESOLVER, SHADOW_DEEP_BLACK, true);
-    public static final ColorResolver PURPLE_SHADOW_VEGETATION_RESOLVER = shadowAwareResolver(BiomeColors.GRASS_COLOR_RESOLVER, SHADOW_PURPLE, false); //roots, vines, moss & mossy blocks
+    public static final ColorResolver PURPLE_SHADOW_VEGETATION_RESOLVER = shadowAwareResolver(BiomeColors.GRASS_COLOR_RESOLVER, SHADOW_PURPLE, false); //roots, vines & mossy blocks
     public static final ColorResolver PURPLE_SHADOW_VEGETATION_SHIFTED_RESOLVER = shadowAwareResolver(BiomeColors.GRASS_COLOR_RESOLVER, SHADOW_PURPLE, true);
+    public static final ColorResolver STELLAR_MOSS_RESOLVER = stellarMossResolver(PURPLE_SHADOW_VEGETATION_RESOLVER);
+    public static final ColorResolver STELLAR_MOSS_SHIFTED_RESOLVER = stellarMossResolver(PURPLE_SHADOW_VEGETATION_SHIFTED_RESOLVER);
     public static final ColorResolver FOLIAGE_RESOLVER = shadowAwareResolver(BiomeColors.FOLIAGE_COLOR_RESOLVER, SHADOW_PURPLE, false);
     public static final ColorResolver FOLIAGE_SHIFTED_RESOLVER = shadowAwareResolver(BiomeColors.FOLIAGE_COLOR_RESOLVER, SHADOW_PURPLE, true);
     //when not shifted, bluish & polychrome ferns use vanilla grass (first layer) and foliage (second layer) colors in every biome
@@ -64,6 +68,7 @@ public class ColorHandlerHelper
             GRASS_RESOLVER, GRASS_SHIFTED_RESOLVER,
             PLANT_VEGETATION_RESOLVER, PLANT_VEGETATION_SHIFTED_RESOLVER,
             PURPLE_SHADOW_VEGETATION_RESOLVER, PURPLE_SHADOW_VEGETATION_SHIFTED_RESOLVER,
+            STELLAR_MOSS_RESOLVER, STELLAR_MOSS_SHIFTED_RESOLVER,
             FOLIAGE_RESOLVER, FOLIAGE_SHIFTED_RESOLVER,
             COLORED_FERN_FIRST_LAYER_SHIFTED_RESOLVER, COLORED_FERN_SECOND_LAYER_SHIFTED_RESOLVER,
             SLIPPERY_SAND_RESOLVER
@@ -72,6 +77,7 @@ public class ColorHandlerHelper
     public static int getGrassTint(BlockAndTintGetter level, BlockPos pos) {return getTint(level, pos, GRASS_RESOLVER, GRASS_SHIFTED_RESOLVER);}
     public static int getPlantVegetationTint(BlockAndTintGetter level, BlockPos pos) {return getTint(level, pos, PLANT_VEGETATION_RESOLVER, PLANT_VEGETATION_SHIFTED_RESOLVER);}
     public static int getPurpleShadowVegetationTint(BlockAndTintGetter level, BlockPos pos) {return getTint(level, pos, PURPLE_SHADOW_VEGETATION_RESOLVER, PURPLE_SHADOW_VEGETATION_SHIFTED_RESOLVER);}
+    public static int getStellarMossTint(BlockAndTintGetter level, BlockPos pos) {return getTint(level, pos, STELLAR_MOSS_RESOLVER, STELLAR_MOSS_SHIFTED_RESOLVER);}
     public static int getFoliageTint(BlockAndTintGetter level, BlockPos pos) {return getTint(level, pos, FOLIAGE_RESOLVER, FOLIAGE_SHIFTED_RESOLVER);}
 
     public static int getTint(BlockAndTintGetter level, BlockPos pos, ColorResolver resolver, ColorResolver shiftedResolver)
@@ -99,6 +105,19 @@ public class ColorHandlerHelper
             return isShadowBiome(biomeHolder) ? getShadowBiomeColor(biomeHolder, SHADOW_BLACK, true) : lightBiomeColor;
         };
     }
+
+    //vegetation colors with the moss offset, except the shadow purple which stays the same as on mossy blocks
+    public static ColorResolver stellarMossResolver(ColorResolver vegetationResolver)
+    {
+        return (biome, x, z) ->
+        {
+            int color = vegetationResolver.getColor(biome, x, z);
+            return color == SHADOW_PURPLE ? color : getStellarMossColor(color); //shadow biomes keep normal purple color
+        };
+    }
+
+    //grass color shifted towards blue-green, so that the moss stands out from the grass
+    public static int getStellarMossColor(int grassColor) {return ARGB.color(ARGB.alpha(grassColor), Mth.clamp(ARGB.red(grassColor) - 20, 0, 255), Mth.clamp(ARGB.green(grassColor) + 15, 0, 255), Mth.clamp(ARGB.blue(grassColor) + 5, 0, 255));}
 
     public static int getShadowBiomeColor(Holder<Biome> biome, int shadowColor, boolean shifted)
     {

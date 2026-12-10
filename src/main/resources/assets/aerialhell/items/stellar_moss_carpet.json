@@ -4,7 +4,7 @@
     "model": "aerialhell:item/stellar_moss_carpet",
     "tints": [
       {
-        "type": "aerialhell:stellar_grass"
+        "type": "aerialhell:stellar_moss"
       }
     ]
   }
