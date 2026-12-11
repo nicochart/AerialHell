@@ -77,6 +77,10 @@ public class AerialHellItems
     public static final Item CHISELED_STELLAR_DIRT = register(Keys.CHISELED_STELLAR_DIRT.identifier().getPath(), new BlockItem(AerialHellBlocks.CHISELED_STELLAR_DIRT, new Item.Properties().setId(Keys.CHISELED_STELLAR_DIRT).useBlockDescriptionPrefix()));
     public static final Item SHADOW_GRASS_BLOCK = register(Keys.SHADOW_GRASS_BLOCK.identifier().getPath(), new BlockItem(AerialHellBlocks.SHADOW_GRASS_BLOCK, new Item.Properties().setId(Keys.SHADOW_GRASS_BLOCK).useBlockDescriptionPrefix()));
 
+    //moss
+    public static final Item STELLAR_MOSS_BLOCK = register(Keys.STELLAR_MOSS_BLOCK.identifier().getPath(), new BlockItem(AerialHellBlocks.STELLAR_MOSS_BLOCK, new Item.Properties().setId(Keys.STELLAR_MOSS_BLOCK).useBlockDescriptionPrefix().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
+    public static final Item STELLAR_MOSS_CARPET = register(Keys.STELLAR_MOSS_CARPET.identifier().getPath(), new BlockItem(AerialHellBlocks.STELLAR_MOSS_CARPET, new Item.Properties().setId(Keys.STELLAR_MOSS_CARPET).useBlockDescriptionPrefix().compostable(ContextIntProviders.COMPOSTABLE_LOW)));
+
     //slippery sand
     public static final Item SLIPPERY_SAND = register(Keys.SLIPPERY_SAND.identifier().getPath(), new BlockItem(AerialHellBlocks.SLIPPERY_SAND, new Item.Properties().setId(Keys.SLIPPERY_SAND).useBlockDescriptionPrefix()));
     public static final Item SLIPPERY_SAND_STONE = register(Keys.SLIPPERY_SAND_STONE.identifier().getPath(), new BlockItem(AerialHellBlocks.SLIPPERY_SAND_STONE, new Item.Properties().setId(Keys.SLIPPERY_SAND_STONE).useBlockDescriptionPrefix()));
@@ -1077,6 +1081,10 @@ public class AerialHellItems
         public static final ResourceKey<Item> STELLAR_CRYSTAL_PODZOL = createKey("stellar_crystal_podzol");
         public static final ResourceKey<Item> CHISELED_STELLAR_DIRT = createKey("chiseled_stellar_dirt");
         public static final ResourceKey<Item> SHADOW_GRASS_BLOCK = createKey("shadow_grass_block");
+
+        //moss
+        public static final ResourceKey<Item> STELLAR_MOSS_BLOCK = createKey("stellar_moss_block");
+        public static final ResourceKey<Item> STELLAR_MOSS_CARPET = createKey("stellar_moss_carpet");
 
         //slippery sand
         public static final ResourceKey<Item> SLIPPERY_SAND = createKey("slippery_sand");

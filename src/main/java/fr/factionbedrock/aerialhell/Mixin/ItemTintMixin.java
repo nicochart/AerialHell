@@ -15,6 +15,7 @@ public class ItemTintMixin
     private static void onBootstrapItemTint(CallbackInfo callbackInfo)
     {
         ItemTintSources.ID_MAPPER.put(AerialHell.id("stellar_grass"), StellarGrassItemTint.MAP_CODEC);
+        ItemTintSources.ID_MAPPER.put(AerialHell.id("stellar_moss"), StellarMossItemTint.MAP_CODEC);
         ItemTintSources.ID_MAPPER.put(AerialHell.id("shadow_grass"), ShadowGrassItemTint.MAP_CODEC);
         ItemTintSources.ID_MAPPER.put(AerialHell.id("glyph_block"), GlyphBlockItemTint.MAP_CODEC);
     }

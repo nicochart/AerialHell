@@ -192,6 +192,10 @@ public class AerialHellBlocks
     public static final Block CHISELED_STELLAR_DIRT = register(Keys.CHISELED_STELLAR_DIRT.identifier().getPath(), new Block(BlockBehaviour.Properties.ofFullCopy(STELLAR_DIRT).setId(Keys.CHISELED_STELLAR_DIRT)));
     public static final ShadowGrassBlock SHADOW_GRASS_BLOCK = register(Keys.SHADOW_GRASS_BLOCK.identifier().getPath(), new ShadowGrassBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GRASS_BLOCK).setId(Keys.SHADOW_GRASS_BLOCK)));
 
+    //moss
+    public static final Block STELLAR_MOSS_BLOCK = register(Keys.STELLAR_MOSS_BLOCK.identifier().getPath(), new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.MOSS_BLOCK).setId(Keys.STELLAR_MOSS_BLOCK)));
+    public static final Block STELLAR_MOSS_CARPET = register(Keys.STELLAR_MOSS_CARPET.identifier().getPath(), new StellarMossCarpetBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.MOSS_CARPET).setId(Keys.STELLAR_MOSS_CARPET)));
+
     //slippery sand
     public static final Block SLIPPERY_SAND = register(Keys.SLIPPERY_SAND.identifier().getPath(), new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.SAND).setId(Keys.SLIPPERY_SAND).friction(1.025F)));
     public static final Block SLIPPERY_SAND_STONE = register(Keys.SLIPPERY_SAND_STONE.identifier().getPath(), new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.SANDSTONE).setId(Keys.SLIPPERY_SAND_STONE).friction(1.01F)));
@@ -931,6 +935,10 @@ public class AerialHellBlocks
         public static final ResourceKey<Block> STELLAR_CRYSTAL_PODZOL = createKey("stellar_crystal_podzol");
         public static final ResourceKey<Block> CHISELED_STELLAR_DIRT = createKey("chiseled_stellar_dirt");
         public static final ResourceKey<Block> SHADOW_GRASS_BLOCK = createKey("shadow_grass_block");
+
+        //moss
+        public static final ResourceKey<Block> STELLAR_MOSS_BLOCK = createKey("stellar_moss_block");
+        public static final ResourceKey<Block> STELLAR_MOSS_CARPET = createKey("stellar_moss_carpet");
 
         //slippery sand
         public static final ResourceKey<Block> SLIPPERY_SAND = createKey("slippery_sand");

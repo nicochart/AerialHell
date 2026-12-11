@@ -176,6 +176,8 @@ public class BuildContentsEvent
             entries.accept(AerialHellItems.STELLAR_CRYSTAL_PODZOL);
             entries.accept(AerialHellItems.CHISELED_STELLAR_DIRT);
             entries.accept(AerialHellItems.SHADOW_GRASS_BLOCK);
+            entries.accept(AerialHellItems.STELLAR_MOSS_BLOCK);
+            entries.accept(AerialHellItems.STELLAR_MOSS_CARPET);
 
             entries.accept(AerialHellItems.SLIPPERY_SAND);
             entries.accept(AerialHellItems.SLIPPERY_SAND_STONE);

@@ -78,6 +78,8 @@ public class BlocksAndItemsColorHandler
                 AerialHellBlocks.MOSSY_SHADOW_CATACOMBS_BRICKS_WALL,
                 AerialHellBlocks.MOSSY_SHADOW_CATACOMBS_BRICKS_SLAB,
                 AerialHellBlocks.MOSSY_SHADOW_CATACOMBS_BRICKS_STAIRS,
+                AerialHellBlocks.STELLAR_MOSS_BLOCK,
+                AerialHellBlocks.STELLAR_MOSS_CARPET,
                 AerialHellBlocks.STELLAR_GRASS_BLOCK,
                 AerialHellBlocks.SHADOW_GRASS_BLOCK,
                 AerialHellBlocks.STELLAR_JUNGLE_TREE_LEAVES,
@@ -145,6 +147,10 @@ public class BlocksAndItemsColorHandler
                 else if (state.is(AerialHellBlocks.STELLAR_ROOTS) || state.is(AerialHellBlocks.STELLAR_ROOTS_PLANT) || state.is(AerialHellBlocks.BLOSSOMING_VINES) || state.is(AerialHellBlocks.BLOSSOMING_VINES_PLANT))
                 {
                     return ColorHandlerHelper.getPurpleShadowVegetationTint(level, pos);
+                }
+                else if (state.is(AerialHellBlocks.STELLAR_MOSS_BLOCK) || state.is(AerialHellBlocks.STELLAR_MOSS_CARPET))
+                {
+                    return ColorHandlerHelper.getStellarMossTint(level, pos);
                 }
                 else if (state.is(AerialHellBlocks.MOSSY_STELLAR_STONE) || state.is(AerialHellBlocks.MOSSY_STELLAR_COBBLESTONE) || state.is(AerialHellBlocks.MOSSY_STELLAR_STONE_WALL) || state.is(AerialHellBlocks.MOSSY_STELLAR_COBBLESTONE_WALL) || state.is(AerialHellBlocks.MOSSY_STELLAR_STONE_SLAB) || state.is(AerialHellBlocks.MOSSY_STELLAR_COBBLESTONE_SLAB) || state.is(AerialHellBlocks.MOSSY_STELLAR_STONE_STAIRS) || state.is(AerialHellBlocks.MOSSY_STELLAR_COBBLESTONE_STAIRS) || state.is(AerialHellBlocks.MOSSY_STELLAR_STONE_BRICKS) || state.is(AerialHellBlocks.MOSSY_STELLAR_STONE_BRICKS_WALL) || state.is(AerialHellBlocks.MOSSY_STELLAR_STONE_BRICKS_SLAB) || state.is(AerialHellBlocks.MOSSY_STELLAR_STONE_BRICKS_STAIRS) || state.is(AerialHellBlocks.MOSSY_MUD_BRICKS) || state.is(AerialHellBlocks.MOSSY_MUD_BRICKS_WALL) || state.is(AerialHellBlocks.MOSSY_MUD_BRICKS_SLAB) || state.is(AerialHellBlocks.MOSSY_MUD_BRICKS_STAIRS) || state.is(AerialHellBlocks.MOSSY_SHADOW_CATACOMBS_BRICKS) || state.is(AerialHellBlocks.MOSSY_SHADOW_CATACOMBS_BRICKS_WALL) || state.is(AerialHellBlocks.MOSSY_SHADOW_CATACOMBS_BRICKS_SLAB) || state.is(AerialHellBlocks.MOSSY_SHADOW_CATACOMBS_BRICKS_STAIRS))
                 {

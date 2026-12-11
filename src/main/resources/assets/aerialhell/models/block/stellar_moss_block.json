@@ -1,0 +1,6 @@
+{
+  "parent": "aerialhell:block/tinted_cube_all",
+  "textures": {
+    "all": "aerialhell:block/stellar_moss_block"
+  }
+}

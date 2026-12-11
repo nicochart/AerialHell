@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values":
+  [
+    "#aerialhell:volucite_dungeon",
+    "aerialhell:volucite_dungeon_core",
+    "aerialhell:volucite_block",
+    "aerialhell:raw_volucite_block"
+  ]
+}

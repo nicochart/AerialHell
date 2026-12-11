@@ -1,0 +1,6 @@
+{
+  "parent": "aerialhell:block/tinted_carpet",
+  "textures": {
+    "wool": "aerialhell:block/stellar_moss_block"
+  }
+}

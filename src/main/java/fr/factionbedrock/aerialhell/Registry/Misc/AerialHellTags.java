@@ -25,6 +25,8 @@ public class AerialHellTags
 
 		public static final TagKey<Block> STELLAR_PLANTS_MAY_PLACE_ON = tag("stellar_plants_may_place_on");
 
+		public static final TagKey<Block> CANNOT_SUPPORT_MOSS = tag("cannot_support_moss");
+
 		public static final TagKey<Block> SHROOMS_REPLACEABLE = tag("shrooms_replaceable");
 
 		public static final TagKey<Block> WOODEN_GHOST_BLOCK = tag("wooden_ghost_blocks");
