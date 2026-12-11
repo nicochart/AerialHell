@@ -57,7 +57,7 @@ public interface MasterPartEntity extends BaseMobEntityInterface
                 boolean canBeInvalidSituation = partInfo.getStatus() == PartStatus.ATTACHED && !this.getLevel().isClientSide();
                 if (canBeInvalidSituation && partInfo.getTicksInInvalidSituation() > MAX_TICKS_IN_INVALID_SITUATION)  //should not happen if part is not removed or if the uuid changed (if the entity is loaded from a structure nbt for example)
                 {
-                    DebugHelper.sendDebugMessage(this.getLevel(), "Master Part : invalid situation with child part "+partInfo.getName(), true); //temporary debug TODO remove
+                    //DebugHelper.sendDebugMessage(this.getLevel(), "Master Part : invalid situation with child part "+partInfo.getName(), true); //temporary debug TODO remove
                     boolean shouldBreak = this.reactToInvalidSituationWithPart(partInfo);
                     if (shouldBreak) {break;}
                 }
@@ -65,7 +65,7 @@ public interface MasterPartEntity extends BaseMobEntityInterface
                 //if it was only unloaded, it will die by itself when loaded back (no master found, see PartEntity semiDetachedPartTick)
                 if (partInfo.getStatus() == PartStatus.SEMI_DETACHED && !this.getLevel().isClientSide() && partInfo.getTicksInInvalidSituation() > this.getSemiDetachedPartMaxMissingTicks())
                 {
-                    DebugHelper.sendDebugMessage(this.getLevel(), "Master Part : semi detached child part "+partInfo.getName()+" missing for too long, considered dead", true); //temporary debug TODO remove
+                    //DebugHelper.sendDebugMessage(this.getLevel(), "Master Part : semi detached child part "+partInfo.getName()+" missing for too long, considered dead", true); //temporary debug TODO remove
                     partInfo.setStatus(PartStatus.DEAD);
                     this.forgetChildPart(partInfo);
                     continue;
@@ -319,7 +319,7 @@ public interface MasterPartEntity extends BaseMobEntityInterface
         }
         else if (part.getPartStatus() != partInfo.getStatus())
         {
-            DebugHelper.sendDebugMessage(this.getLevel(), "Master Part : inconsistent status with child part "+partInfo.getName()+" (master : "+partInfo.getStatus()+", part : "+part.getPartStatus()+"), part status corrected", true); //temporary debug TODO remove
+            //DebugHelper.sendDebugMessage(this.getLevel(), "Master Part : inconsistent status with child part "+partInfo.getName()+" (master : "+partInfo.getStatus()+", part : "+part.getPartStatus()+"), part status corrected", true); //temporary debug TODO remove
             part.setPartStatus(partInfo.getStatus());
         }
     }
