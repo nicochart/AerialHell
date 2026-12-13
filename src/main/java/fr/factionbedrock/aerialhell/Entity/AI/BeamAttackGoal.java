@@ -9,7 +9,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
@@ -148,7 +147,7 @@ public class BeamAttackGoal extends Goal
 
     public static List<Entity> getBeamHitEntities(Level level, LivingEntity beamingEntity, Vec3 beamStart, Vec3 beamEnd, float beamScale)
     {
-        float hitRadius = 0.105F * beamScale;
+        float hitRadius = BeamAttackEntity.getBeamHitRadius(beamScale);
 
         AABB boxFromBeamStartToBeamEnd = new AABB(beamStart, beamEnd).inflate(1.0F + hitRadius);
 
@@ -158,7 +157,8 @@ public class BeamAttackGoal extends Goal
         for (Entity entity : entitiesInBox)
         {
             AABB hitbox = entity.getBoundingBox().inflate(hitRadius);
-            hitbox.clip(beamStart, beamEnd).ifPresent(vec3 -> hits.add(new EntityHitResult(entity, vec3).getEntity()));
+            //do not use clip : it misses entities that are too close from beam start pos
+            if (hitbox.contains(beamStart) || hitbox.clip(beamStart, beamEnd).isPresent()) {hits.add(entity);}
         }
 
         return hits;

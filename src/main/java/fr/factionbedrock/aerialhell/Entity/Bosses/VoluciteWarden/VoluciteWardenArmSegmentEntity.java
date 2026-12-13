@@ -88,6 +88,7 @@ public class VoluciteWardenArmSegmentEntity extends VoluciteWardenPartEntity imp
     /* ---------- BeamAttackEntity : Interface implementation ---------- */
     @Override public BeamAttackEntityInfo getBeamAttackEntityInfo() {return this.BEAM_ATTACK_ENTITY_INFO;}
     @Override public boolean canBeamHitEntity(LivingEntity entity) {return this.getMaster() != null && !this.getMaster().is(entity) && !entity.is(AerialHellTags.Entities.VOLUCITE);}
+    @Override public boolean canBeamBeAbsorbedBy(Entity entity) {return !(entity instanceof VoluciteWardenArmSegmentEntity && this.is(entity)) && BeamAttackEntity.super.canBeamBeAbsorbedBy(entity);}
     @Override public Entity getImmediateBeamSource() {return this;}
     @Override public Entity getTrueBeamSource() {return this.getMaster() != null ? this.getMaster().getSelf() : this;}
 
@@ -124,6 +125,7 @@ public class VoluciteWardenArmSegmentEntity extends VoluciteWardenPartEntity imp
 
         this.setPrevBeamTargetPos(beamTargetPos);
         this.setPrevBeamEndPos(beamEndPos);
+        this.setPrevBeamBlockEndPos(this.getBeamBlockEndPos());
 
         Vec3 startPos = this.getBeamStartPos();
         LivingEntity referenceEntity = this.getMaster() != null ? this.getMaster().getSelf() : this.getSelf();

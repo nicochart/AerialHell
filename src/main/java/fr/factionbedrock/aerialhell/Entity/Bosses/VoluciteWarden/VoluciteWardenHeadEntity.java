@@ -133,7 +133,7 @@ public class VoluciteWardenHeadEntity extends VoluciteWardenPartEntity implement
 
     @Override public Vec3 getBeamStartPos(Vec3 eyePos, float partialTick)
     {
-        Vec3 targetPos = this.getBeamEndPos(partialTick);
+        Vec3 targetPos = this.getBeamBlockEndPos(partialTick); //not the beam end : an entity absorbing the beam must not move the beam start
 
         if (targetPos == null) {return BeamAttackEntity.super.getBeamStartPos(eyePos, partialTick);}
 

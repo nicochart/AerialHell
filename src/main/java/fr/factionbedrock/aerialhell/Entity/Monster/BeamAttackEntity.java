@@ -3,6 +3,7 @@ package fr.factionbedrock.aerialhell.Entity.Monster;
 import fr.factionbedrock.aerialhell.Entity.AI.BeamingPhases;
 import fr.factionbedrock.aerialhell.Registry.AerialHellDamageTypes;
 import fr.factionbedrock.aerialhell.Registry.AerialHellSoundEvents;
+import fr.factionbedrock.aerialhell.Registry.Misc.AerialHellTags;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -13,8 +14,10 @@ import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -22,6 +25,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.Nullable;
 
 import java.awt.*;
+import java.util.Optional;
 
 public interface BeamAttackEntity extends SyncedTargetEntity
 {
@@ -52,6 +56,8 @@ public interface BeamAttackEntity extends SyncedTargetEntity
             this.setPrevBeamTargetPos(null);
             this.setBeamEndPos(null);
             this.setPrevBeamEndPos(null);
+            this.setBeamBlockEndPos(null);
+            this.setPrevBeamBlockEndPos(null);
         }
         else //if (this.isBeaming())
         {
@@ -125,6 +131,7 @@ public interface BeamAttackEntity extends SyncedTargetEntity
     default boolean isBeamSilent() {return this.getSelf().isSilent();}
 
     default boolean canBeamHitEntity(LivingEntity entity) {return true;}
+    default boolean canBeamBeAbsorbedBy(Entity entity) {return entity.is(AerialHellTags.Entities.ABSORBS_BEAMS);}
     default Entity getImmediateBeamSource() {return this.getSelf();}
     default Entity getTrueBeamSource() {return this.getSelf();}
     default ResourceKey<DamageType> getBeamDamageType() {return AerialHellDamageTypes.GOLEM_BEAM;}
@@ -134,6 +141,7 @@ public interface BeamAttackEntity extends SyncedTargetEntity
     default void onStopBeaming() {this.getSelf().removeEffect(MobEffects.SLOWNESS);}
 
     default float getMaxBeamLength() {return 30.0F;}
+    default float getAbsorbedBeamMaxDepth() {return 0.5F;}
     default Vec3 getBeamStartPos() {return this.getBeamStartPos(1.0F);}
     default Vec3 getBeamStartPos(float partialTick) {return this.getBeamStartPos(this.getSelf().getEyePosition(partialTick), partialTick);}
     default Vec3 getBeamStartPos(Vec3 eyePos, float partialTick) {return eyePos;} //override this method, adding offset, if you want to move beam start pos
@@ -149,6 +157,7 @@ public interface BeamAttackEntity extends SyncedTargetEntity
     /* ---------------------------------------------------------------------------- */
     /* ---------------------------------------------------------------------------- */
     default float getBeamScale() {return this.getBeamScale(this.getBeamingPhase());}
+    static float getBeamHitRadius(float beamScale) {return 0.105F * beamScale;}
 
     default int getBeamLoadConvergenceTick() {return this.getBeamAttackEntityInfo().loadConvergenceTick;}
     default int getBeamPrevLoadConvergenceTick() {return this.getBeamAttackEntityInfo().prevLoadConvergenceTick;}
@@ -245,18 +254,24 @@ public interface BeamAttackEntity extends SyncedTargetEntity
     default @Nullable Vec3 getPrevBeamTargetPos() {return this.getBeamAttackEntityInfo().prevBeamTargetPos;}
     default @Nullable Vec3 getBeamEndPos() {return this.getBeamAttackEntityInfo().beamEndPos;}
     default @Nullable Vec3 getPrevBeamEndPos() {return this.getBeamAttackEntityInfo().prevBeamEndPos;}
+    default @Nullable Vec3 getBeamBlockEndPos() {return this.getBeamAttackEntityInfo().beamBlockEndPos;}
+    default @Nullable Vec3 getPrevBeamBlockEndPos() {return this.getBeamAttackEntityInfo().prevBeamBlockEndPos;}
 
-    default @Nullable Vec3 getBeamEndPos(float partialTick)
+    default @Nullable Vec3 getBeamEndPos(float partialTick) {return lerpBeamPos(this.getPrevBeamEndPos(), this.getBeamEndPos(), partialTick);}
+    default @Nullable Vec3 getBeamBlockEndPos(float partialTick) {return lerpBeamPos(this.getPrevBeamBlockEndPos(), this.getBeamBlockEndPos(), partialTick);}
+
+    private static @Nullable Vec3 lerpBeamPos(@Nullable Vec3 prevPos, @Nullable Vec3 pos, float partialTick)
     {
-        Vec3 beamEndPos = this.getBeamEndPos(), prevBeamEndPos = this.getPrevBeamEndPos();
-        if (beamEndPos == null || prevBeamEndPos == null || partialTick >= 1.0F) {return beamEndPos;}
-        return prevBeamEndPos.lerp(beamEndPos, partialTick);
+        if (pos == null || prevPos == null || partialTick >= 1.0F) {return pos;}
+        return prevPos.lerp(pos, partialTick);
     }
 
     default void setBeamTargetPos(Vec3 pos) {this.getBeamAttackEntityInfo().beamTargetPos = pos;}
     default void setPrevBeamTargetPos(Vec3 pos) {this.getBeamAttackEntityInfo().prevBeamTargetPos = pos;}
     default void setBeamEndPos(Vec3 pos) {this.getBeamAttackEntityInfo().beamEndPos = pos;}
     default void setPrevBeamEndPos(Vec3 pos) {this.getBeamAttackEntityInfo().prevBeamEndPos = pos;}
+    default void setBeamBlockEndPos(Vec3 pos) {this.getBeamAttackEntityInfo().beamBlockEndPos = pos;}
+    default void setPrevBeamBlockEndPos(Vec3 pos) {this.getBeamAttackEntityInfo().prevBeamBlockEndPos = pos;}
 
     default EntityDataAccessor<Integer> getBeamTargetEntityIdData() {return this.getBeamAttackEntityInfo().beamTargetEntityIdData;}
     default EntityDataAccessor<Integer> getBeamingPhaseData() {return this.getBeamAttackEntityInfo().beamingPhaseData;}
@@ -284,6 +299,7 @@ public interface BeamAttackEntity extends SyncedTargetEntity
         Vec3 previousStep = beamTargetPos.subtract(prevBeamTargetPos);
         this.setPrevBeamTargetPos(beamTargetPos);
         this.setPrevBeamEndPos(beamEndPos);
+        this.setPrevBeamBlockEndPos(this.getBeamBlockEndPos());
         prevBeamTargetPos = beamTargetPos;
         prevBeamEndPos = beamEndPos;
 
@@ -303,7 +319,7 @@ public interface BeamAttackEntity extends SyncedTargetEntity
             this.updateBeamTargetPosRealisticWithInertia(previousStep, targetEntityPos, prevBeamTargetPos, scaledInertia(0.99F, speed), 0.05F * speed * speed, 0.4F * speed);
         }
 
-        //beamEnd update - the pos where the beam hits a solid obstacle (or reaches max distance)
+        //beamEnd update - the pos where the beam hits a solid obstacle, is absorbed by an entity (or reaches max distance)
         this.updateBeamEndPos(this.getBeamTargetPos(), this.getMaxBeamLength());
     }
 
@@ -376,7 +392,33 @@ public interface BeamAttackEntity extends SyncedTargetEntity
         Vec3 furthestBeamEnd = beamStart.add(direction.scale(maxDistance));
 
         BlockHitResult beamHit = this.getLevel().clip(new ClipContext(this.getBeamStartPos(), furthestBeamEnd, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this.getSelf()));
-        this.setBeamEndPos(beamHit.getType() == HitResult.Type.BLOCK ? beamHit.getLocation() : furthestBeamEnd);
+        this.setBeamBlockEndPos(beamHit.getType() == HitResult.Type.BLOCK ? beamHit.getLocation() : furthestBeamEnd);
+        this.setBeamEndPos(this.getAbsorbedBeamEndPos(beamStart, this.getBeamBlockEndPos()));
+    }
+
+    //returns the pos where the first absorbing entity (see canBeamBeAbsorbedBy) stops the beam, or beamEnd if no entity absorbs it
+    default Vec3 getAbsorbedBeamEndPos(Vec3 beamStart, Vec3 beamEnd)
+    {
+        float hitRadius = getBeamHitRadius(this.getBeamScale());
+        double beamLength = beamStart.distanceTo(beamEnd);
+        double stopDistance = beamLength;
+        Entity beamSource = this.getTrueBeamSource();
+
+        for (Entity entity : this.getLevel().getEntities(this.getSelf(), new AABB(beamStart, beamEnd).inflate(hitRadius), EntitySelector.ENTITY_STILL_ALIVE.and(EntitySelector.CAN_BE_PICKED).and(this::canBeamBeAbsorbedBy))) //not pickable hitboxes aren't the entity shape (volucite warden master)
+        {
+            AABB hitbox = entity.getBoundingBox().inflate(hitRadius);
+            boolean containsBeamStart = hitbox.contains(beamStart);
+            if (containsBeamStart && beamSource.is(entity)) {continue;} //the beam comes out of this source part (overlapping hitboxes)
+
+            Optional<Vec3> entryPos = containsBeamStart ? Optional.of(beamStart) : hitbox.clip(beamStart, beamEnd);
+            if (entryPos.isEmpty()) {continue;}
+
+            double entryDistance = beamStart.distanceTo(entryPos.get());
+            double exitDistance = hitbox.clip(beamEnd, beamStart).map(beamStart::distanceTo).orElse(beamLength); //no exit if beamEnd is inside the hitbox
+            stopDistance = Math.min(stopDistance, Math.min((entryDistance + exitDistance) * 0.5D, entryDistance + hitRadius + this.getAbsorbedBeamMaxDepth())); //middle of the hitbox, or max depth past its surface
+        }
+
+        return stopDistance < beamLength ? beamStart.add(beamEnd.subtract(beamStart).scale(stopDistance / beamLength)) : beamEnd;
     }
 
     default boolean isBeamingLoadingPhase() {return this.getBeamingPhase() == BeamingPhases.BEAMING_LOAD;}
@@ -423,8 +465,10 @@ public interface BeamAttackEntity extends SyncedTargetEntity
         private final EntityDataAccessor<Integer> beamingPhaseData;
         @Nullable private Vec3 beamTargetPos;
         @Nullable private Vec3 prevBeamTargetPos;
-        @Nullable private Vec3 beamEndPos;
+        @Nullable private Vec3 beamEndPos; //where the beam stops
         @Nullable private Vec3 prevBeamEndPos;
+        @Nullable private Vec3 beamBlockEndPos; //where the beam would stop without absorbing entities (solid block or max distance)
+        @Nullable private Vec3 prevBeamBlockEndPos;
         private int overheatTransitionTick = 0;
         private int prevOverheatTransitionTick = 0;
         private int loadConvergenceTick = 0;
