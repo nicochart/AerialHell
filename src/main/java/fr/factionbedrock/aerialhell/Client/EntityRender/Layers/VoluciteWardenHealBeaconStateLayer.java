@@ -3,15 +3,13 @@ package fr.factionbedrock.aerialhell.Client.EntityRender.Layers;
 import com.mojang.blaze3d.vertex.PoseStack;
 import fr.factionbedrock.aerialhell.AerialHell;
 import fr.factionbedrock.aerialhell.Client.EntityModels.VoluciteWardenHealBeaconModel;
+import fr.factionbedrock.aerialhell.Client.EntityRender.Helper.EmissiveRenderHelper;
 import fr.factionbedrock.aerialhell.Client.EntityRender.State.VoluciteWardenHealBeaconRenderState;
 import fr.factionbedrock.aerialhell.Entity.Bosses.VoluciteWarden.VoluciteWardenHealBeaconEntity;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.LightCoordsUtil;
 import org.jspecify.annotations.Nullable;
 
 //glowing core of the heal beacon, depending on its state (no layer when inactive)
@@ -27,7 +25,7 @@ public class VoluciteWardenHealBeaconStateLayer extends RenderLayer<VoluciteWard
     {
         @Nullable Identifier texture = getStateTexture(renderState.beaconState);
         if (texture == null) {return;}
-        submitNodeCollector.order(1).submitModel(this.getParentModel(), renderState, poseStack, RenderTypes.entityTranslucentEmissive(texture), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, renderState.outlineColor);
+        EmissiveRenderHelper.submitEmissive(this.getParentModel(), texture, poseStack, submitNodeCollector, renderState, 1, 1.0F, renderState.lighting);
     }
 
     @Nullable private static Identifier getStateTexture(int beaconState)

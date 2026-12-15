@@ -13,12 +13,11 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Mth;
-import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 //overlay textures rendered over a model (same uv), with 3 lighting modes. translucent render types : textures can have semi transparent pixels
 //alpha : opacity of the whole overlay (0 to 1), to fade it in or out
-//smoothLightCache : model lit like terrain (see SmoothLightingRenderHelper, with cameraPos) : lit passes lit the same way, every pass on its tiles. null : vanilla model render, lit passes with the single light value given (lightCoords)
+//smoothLighting : model lit like terrain (see SmoothLightingRenderHelper) : lit passes lit the same way, every pass on its tiles. null : vanilla model render, lit passes with the single light value given (lightCoords)
 public class EmissiveRenderHelper
 {
     //semi emissive textures minimum brightness, as a fraction of full brightness (even in complete darkness). 0.0F = normal (lit) texture, 1.0F = fully emissive texture
@@ -31,40 +30,40 @@ public class EmissiveRenderHelper
         EMISSIVE //always fully bright, like vanilla eyes
     }
 
-    public static <S extends LivingEntityRenderState> void submit(Mode mode, Model<? super S> model, Identifier texture, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, S state, int order) {submit(mode, model, texture, poseStack, submitNodeCollector, lightCoords, state, order, 1.0F, null, Vec3.ZERO);}
-    public static <S extends LivingEntityRenderState> void submit(Mode mode, Model<? super S> model, Identifier texture, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, S state, int order, float alpha, SmoothLightingRenderHelper.@Nullable LightCache smoothLightCache, Vec3 cameraPos)
+    public static <S extends LivingEntityRenderState> void submit(Mode mode, Model<? super S> model, Identifier texture, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, S state, int order) {submit(mode, model, texture, poseStack, submitNodeCollector, lightCoords, state, order, 1.0F, null);}
+    public static <S extends LivingEntityRenderState> void submit(Mode mode, Model<? super S> model, Identifier texture, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, S state, int order, float alpha, SmoothLightingRenderHelper.@Nullable ModelLighting smoothLighting)
     {
         if (state.isInvisible || alpha <= 0.0F) {return;}
         switch (mode)
         {
-            case NORMAL -> submitLit(model, texture, poseStack, submitNodeCollector, lightCoords, state, order, alpha, smoothLightCache, cameraPos);
-            case SEMI_EMISSIVE -> submitSemiEmissive(model, texture, poseStack, submitNodeCollector, lightCoords, state, order, SEMI_EMISSIVE_MIN_BRIGHTNESS, alpha, smoothLightCache, cameraPos);
-            case EMISSIVE -> submitEmissive(model, texture, poseStack, submitNodeCollector, state, order, alpha, smoothLightCache, cameraPos);
+            case NORMAL -> submitLit(model, texture, poseStack, submitNodeCollector, lightCoords, state, order, alpha, smoothLighting);
+            case SEMI_EMISSIVE -> submitSemiEmissive(model, texture, poseStack, submitNodeCollector, lightCoords, state, order, SEMI_EMISSIVE_MIN_BRIGHTNESS, alpha, smoothLighting);
+            case EMISSIVE -> submitEmissive(model, texture, poseStack, submitNodeCollector, state, order, alpha, smoothLighting);
         }
     }
 
-    public static <S extends LivingEntityRenderState> void submitLit(Model<? super S> model, Identifier texture, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, S state, int order, float alpha, SmoothLightingRenderHelper.@Nullable LightCache smoothLightCache, Vec3 cameraPos)
+    public static <S extends LivingEntityRenderState> void submitLit(Model<? super S> model, Identifier texture, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, S state, int order, float alpha, SmoothLightingRenderHelper.@Nullable ModelLighting smoothLighting)
     {
-        int passLightCoords = smoothLightCache != null ? SmoothLightingRenderHelper.SMOOTH_LIGHT : lightCoords;
-        submitPass(model, state, poseStack, submitNodeCollector.order(order), RenderTypes.entityTranslucent(texture), passLightCoords, LivingEntityRenderer.getOverlayCoords(state, 0.0F), white(alpha), smoothLightCache, cameraPos);
+        int passLightCoords = smoothLighting != null ? SmoothLightingRenderHelper.SMOOTH_LIGHT : lightCoords;
+        submitPass(model, state, poseStack, submitNodeCollector.order(order), RenderTypes.entityTranslucent(texture), passLightCoords, LivingEntityRenderer.getOverlayCoords(state, 0.0F), white(alpha), smoothLighting);
     }
 
     //lit texture, then the same texture fully bright on top, with minBrightness opacity : brightness = minBrightness + (1 - minBrightness) * world light
-    public static <S extends LivingEntityRenderState> void submitSemiEmissive(Model<? super S> model, Identifier texture, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, S state, int order, float minBrightness, float alpha, SmoothLightingRenderHelper.@Nullable LightCache smoothLightCache, Vec3 cameraPos)
+    public static <S extends LivingEntityRenderState> void submitSemiEmissive(Model<? super S> model, Identifier texture, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, S state, int order, float minBrightness, float alpha, SmoothLightingRenderHelper.@Nullable ModelLighting smoothLighting)
     {
-        submitLit(model, texture, poseStack, submitNodeCollector, lightCoords, state, order, alpha, smoothLightCache, cameraPos);
-        submitPass(model, state, poseStack, submitNodeCollector.order(order + 1), RenderTypes.entityTranslucentEmissive(texture), LightCoordsUtil.FULL_BRIGHT, LivingEntityRenderer.getOverlayCoords(state, 0.0F), white(Mth.clamp(minBrightness, 0.0F, 1.0F) * alpha), smoothLightCache, cameraPos);
+        submitLit(model, texture, poseStack, submitNodeCollector, lightCoords, state, order, alpha, smoothLighting);
+        submitPass(model, state, poseStack, submitNodeCollector.order(order + 1), RenderTypes.entityTranslucentEmissive(texture), LightCoordsUtil.FULL_BRIGHT, LivingEntityRenderer.getOverlayCoords(state, 0.0F), white(Mth.clamp(minBrightness, 0.0F, 1.0F) * alpha), smoothLighting);
     }
 
-    public static <S extends LivingEntityRenderState> void submitEmissive(Model<? super S> model, Identifier texture, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, S state, int order, float alpha, SmoothLightingRenderHelper.@Nullable LightCache smoothLightCache, Vec3 cameraPos)
+    public static <S extends LivingEntityRenderState> void submitEmissive(Model<? super S> model, Identifier texture, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, S state, int order, float alpha, SmoothLightingRenderHelper.@Nullable ModelLighting smoothLighting)
     {
-        submitPass(model, state, poseStack, submitNodeCollector.order(order), RenderTypes.entityTranslucentEmissive(texture), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, white(alpha), smoothLightCache, cameraPos);
+        submitPass(model, state, poseStack, submitNodeCollector.order(order), RenderTypes.entityTranslucentEmissive(texture), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, white(alpha), smoothLighting);
     }
 
     //smooth lit model : the pass is drawn on the tiles of the model (same vertices, no z-fighting with the passes under it). otherwise : vanilla model submit
-    private static <S extends LivingEntityRenderState> void submitPass(Model<? super S> model, S state, PoseStack poseStack, OrderedSubmitNodeCollector submitNodeCollector, RenderType renderType, int lightCoords, int overlayCoords, int color, SmoothLightingRenderHelper.@Nullable LightCache smoothLightCache, Vec3 cameraPos)
+    private static <S extends LivingEntityRenderState> void submitPass(Model<? super S> model, S state, PoseStack poseStack, OrderedSubmitNodeCollector submitNodeCollector, RenderType renderType, int lightCoords, int overlayCoords, int color, SmoothLightingRenderHelper.@Nullable ModelLighting smoothLighting)
     {
-        if (smoothLightCache != null) {SmoothLightingRenderHelper.submit(model, state, poseStack, submitNodeCollector, renderType, smoothLightCache, cameraPos, lightCoords, overlayCoords, color);}
+        if (smoothLighting != null) {SmoothLightingRenderHelper.submit(model, state, poseStack, submitNodeCollector, renderType, smoothLighting, lightCoords, overlayCoords, color);}
         else {submitNodeCollector.submitModel(model, state, poseStack, renderType, lightCoords, overlayCoords, color, null, state.outlineColor);}
     }
 
