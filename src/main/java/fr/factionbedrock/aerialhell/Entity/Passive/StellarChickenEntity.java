@@ -28,7 +28,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.level.biome.Biome;
 
 import javax.annotation.Nullable;
 
@@ -41,24 +40,21 @@ public class StellarChickenEntity extends Chicken
 
     @Override public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType mobSpawnType, @Nullable SpawnGroupData spawnGroupData)
     {
-        this.setColor(getBlockPositionTint());
+        this.setColor(this.getBlockPositionGrassColor());
         return super.finalizeSpawn(level, difficulty, mobSpawnType, spawnGroupData);
     }
 
     @Override public void tick()
     {
-        if (this.getColor() == 0)
+        if (this.getColor() == 0 && !this.level().isClientSide())
         {
-            int color = getBlockPositionTint();
+            int color = this.getBlockPositionGrassColor();
             this.setColor(color != 0 ? color : 1);
         }
         super.tick();
     }
 
-    private int getBlockPositionTint()
-    {
-        return this.level().getBlockTint(this.blockPosition(), Biome::getGrassColor);
-    }
+    private int getBlockPositionGrassColor() {return this.level().getBiome(this.blockPosition()).value().getGrassColor(this.blockPosition().getX(), this.blockPosition().getZ());}
 
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder)
     {
