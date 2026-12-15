@@ -70,7 +70,7 @@ public class HugeMushroomFeature extends Feature<HugeMushroomFeatureConfiguratio
     protected boolean canGrow(HugeMushroomFeatureConfiguration config, LevelAccessor world, BlockPos blockPos, int stemSize, int capRadius)
     {
         return this.mayPlaceOn(world, blockPos)
-                && canPlaceStem(config, world, blockPos, stemSize)
+               && canPlaceStem(config, world, blockPos, stemSize)
                 && blockPos.getY() >= blockPos.getY() && blockPos.getY() + stemSize + 1 < world.getHeight();
     }
     

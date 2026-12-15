@@ -1,0 +1,29 @@
+{
+  "parent": "aerialhell:classic/ruby_tools",
+  "display": {
+    "icon": {"item": "aerialhell:light_mud_bricks"},
+    "title": {"translate": "advancements.story.enter_mud_dungeon.title"},
+    "description": {"translate": "advancements.story.enter_mud_dungeon.desc"},
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "in_mud_dungeon": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {"location": {"structure": "aerialhell:mud_dungeon"}}
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [["in_mud_dungeon"]],
+  "rewards": {"function": "aerialhell:advancement_story_sound"},
+  "sends_telemetry_event": false
+}

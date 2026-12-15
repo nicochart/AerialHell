@@ -3,6 +3,7 @@ package fr.factionbedrock.aerialhell.Block.CollisionCondition;
 import fr.factionbedrock.aerialhell.Registry.Entities.AerialHellEntities;
 import fr.factionbedrock.aerialhell.Util.EntityHelper;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -23,12 +24,12 @@ public class GhostBoatFenceGateBlock extends FenceGateBlock
 {
 	public GhostBoatFenceGateBlock(WoodType woodType, BlockBehaviour.Properties settings)
 	{
-		super(woodType, settings.isRedstoneConductor((state, blockGetter, pos) -> false).isSuffocating((state, blockGetter, pos) -> false).isViewBlocking((state, blockGetter, pos) -> false).isValidSpawn((state, blockGetter, blockPos, entityType) -> entityType == AerialHellEntities.GHOST_SLIME_PIRATE || entityType == AerialHellEntities.GHOST_SLIME_NINJA_PIRATE));
+		super(settings.isRedstoneConductor((state, blockGetter, pos) -> false).isSuffocating((state, blockGetter, pos) -> false).isViewBlocking((state, blockGetter, pos) -> false).isValidSpawn((state, blockGetter, blockPos, entityType) -> entityType == AerialHellEntities.GHOST_SLIME_PIRATE || entityType == AerialHellEntities.GHOST_SLIME_NINJA_PIRATE), woodType);
 	}
 
-	@Override public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit)
+	@Override public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand handIn, BlockHitResult hit)
 	{
-		return (!canEntityCollide(player) && !player.isCreative()) ? InteractionResult.SUCCESS : super.useWithoutItem(state, level, pos, player, hit);
+		return (!canEntityCollide(player) && !player.isCreative()) ? InteractionResult.SUCCESS : super.use(state, level, pos, player, handIn, hit);
 	}
 
 	@Override public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity)
@@ -59,7 +60,8 @@ public class GhostBoatFenceGateBlock extends FenceGateBlock
 	{
 		if (context instanceof EntityCollisionContext entityCollisionContext && entityCollisionContext.getEntity() != null && !canEntityCollide(entityCollisionContext.getEntity()))
 		{
-			return CollisionConditionHalfTransparentBlock.EMPTY_SHAPE;
+			Entity entity = ((EntityCollisionContext)context).getEntity();
+			if (canEntityCollide(entity)) {return super.getCollisionShape(state, blockGetter, pos, context);}
 		}
 		return super.getCollisionShape(state, blockGetter, pos, context);
 	}

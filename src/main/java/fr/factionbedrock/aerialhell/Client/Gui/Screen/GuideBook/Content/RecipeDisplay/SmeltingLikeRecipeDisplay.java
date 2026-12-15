@@ -16,7 +16,7 @@ import java.util.function.Supplier;
 
 public class SmeltingLikeRecipeDisplay implements PageElement
 {
-    private static final TextureInfo FURNACE_LIKE_DISPLAY = new TextureInfo(ResourceLocation.fromNamespaceAndPath(AerialHell.MODID, "textures/gui/guide_book/recipe/furnace_like_display.png"), 66, 54);
+    private static final TextureInfo FURNACE_LIKE_DISPLAY = new TextureInfo(new ResourceLocation(AerialHell.MODID, "textures/gui/guide_book/recipe/furnace_like_display.png"), 66, 54);
 
     private final int lineIndex;
     private final Alignment alignment;

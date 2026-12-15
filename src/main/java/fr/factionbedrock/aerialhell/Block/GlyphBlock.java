@@ -1,5 +1,7 @@
 package fr.factionbedrock.aerialhell.Block;
 
+import net.minecraft.world.InteractionHand;
+
 import fr.factionbedrock.aerialhell.Registry.AerialHellSoundEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -35,7 +37,7 @@ public class GlyphBlock extends Block
 
 	@Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {builder.add(GLYPH_INDEX, NORTH, EAST, SOUTH, WEST);}
 
-	@Override public InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit)
+	@Override public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit)
 	{
 		Direction face = hit.getDirection();
 		if (face == Direction.UP || face == Direction.DOWN) {return InteractionResult.PASS;}

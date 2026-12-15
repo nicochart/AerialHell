@@ -52,7 +52,7 @@ public class UseItemInHandRendererMixin
                     poseStack.mulPose(Axis.XP.rotationDegrees(-13.935F));
                     poseStack.mulPose(Axis.YP.rotationDegrees((float)invert * 35.3F));
                     poseStack.mulPose(Axis.ZP.rotationDegrees((float)invert * -9.785F));
-                    float f8 = (float)itemStack.getUseDuration(player) - ((float)player.getUseItemRemainingTicks() - frameInterp + 1.0F);
+                    float f8 = (float)itemStack.getUseDuration() - ((float)player.getUseItemRemainingTicks() - frameInterp + 1.0F);
                     float power = f8 / itemUseDuration;
                     power = (power * power + power * 2.0F) / 3.0F;
                     if (power > 1.0F) {

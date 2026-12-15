@@ -10,7 +10,7 @@ import java.util.function.Supplier;
 
 public class SmeltingRecipeDisplay extends SmeltingLikeRecipeDisplay
 {
-    private static final StationInfo STELLAR_FURNACE_STATION_INFO = new StationInfo(new TextureInfo(ResourceLocation.fromNamespaceAndPath(AerialHell.MODID, "textures/block/stellar_furnace_front_on.png"), 16,16), "block.aerialhell.stellar_furnace");
+    private static final StationInfo STELLAR_FURNACE_STATION_INFO = new StationInfo(new TextureInfo(new ResourceLocation(AerialHell.MODID, "textures/block/stellar_furnace_front_on.png"), 16,16), "block.aerialhell.stellar_furnace");
 
     public SmeltingRecipeDisplay(int lineIndex, Alignment alignment, float scale, Supplier<Item> ingredient, Supplier<Item> result, Supplier<Item> fuel, boolean displayTooltip)
     {

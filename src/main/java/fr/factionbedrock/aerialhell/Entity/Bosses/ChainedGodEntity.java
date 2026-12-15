@@ -27,7 +27,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -52,7 +51,6 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -181,11 +179,11 @@ public class ChainedGodEntity extends AbstractBossEntity implements ImplodingEnt
 		return this.isFreelyMoving() && super.tryActuallyHurt(damageSource, amount);
 	}
 
-	@Override protected void defineSynchedData(SynchedEntityData.Builder builder)
+	@Override protected void defineSynchedData()
 	{
-	    super.defineSynchedData(builder);
-	    builder.define(IMPLODING, false);
-	    builder.define(UNCHAINING, false);
+	    super.defineSynchedData();
+	    this.entityData.define(IMPLODING, false);
+	    this.entityData.define(UNCHAINING, false);
 	}
 
 	@Override public void addAdditionalSaveData(CompoundTag valueOutput)
@@ -339,10 +337,8 @@ public class ChainedGodEntity extends AbstractBossEntity implements ImplodingEnt
 
 			target.knockback(kb * kbScale * 0.5F, (double) Mth.sin(this.getYRot() * ((float)Math.PI / 180F)), (double)(-Mth.cos(this.getYRot() * ((float)Math.PI / 180F))));
 			attackedEntity.setDeltaMovement(attackedEntity.getDeltaMovement().x, (double)0.8F, attackedEntity.getDeltaMovement().z);
-			if (this.level() instanceof ServerLevel serverLevel)
-			{
-				EnchantmentHelper.doPostAttackEffects(serverLevel, attackedEntity, damagesource);
-			}
+
+			this.doEnchantDamageEffects(this, attackedEntity);
 		}
 
 		this.playSound(SoundEvents.IRON_GOLEM_ATTACK, 1.0F, 1.0F);

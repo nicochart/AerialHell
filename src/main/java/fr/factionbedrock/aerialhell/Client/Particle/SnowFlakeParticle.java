@@ -18,7 +18,7 @@ public class SnowFlakeParticle extends PortalParticle
 		this.quadSize *= (0.8F + 0.5*Math.random());
 		this.lifetime = ((int)(16.0F / (Math.random() * 0.9F + 0.1F)));
 	}
-
+	
 	public static class Factory implements ParticleProvider<SimpleParticleType>
 	{
 		private final SpriteSet spriteSet;

@@ -20,7 +20,7 @@ import fr.factionbedrock.aerialhell.Registry.Misc.AerialHellTags;
 
 public class AerialHellMushroomBlock extends MushroomBlock
 {
-	public AerialHellMushroomBlock(ResourceKey<ConfiguredFeature<?, ?>> featureKey, BlockBehaviour.Properties settings) {super(featureKey, settings);}
+	public AerialHellMushroomBlock(ResourceKey<ConfiguredFeature<?, ?>> featureKey, BlockBehaviour.Properties settings) {super(settings, featureKey);}
 
 	@Override public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {}
 

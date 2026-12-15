@@ -1,0 +1,19 @@
+{
+  "type": "create:splashing",
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": ["create"]
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "aerialhell:shadow_grass"
+    }
+  ],
+  "results": [
+    {
+      "item": "aerialhell:stellar_grass"
+    }
+  ]
+}

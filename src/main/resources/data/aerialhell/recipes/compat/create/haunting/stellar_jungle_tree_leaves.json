@@ -1,0 +1,19 @@
+{
+  "type": "create:haunting",
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": ["create"]
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "aerialhell:stellar_jungle_tree_leaves"
+    }
+  ],
+  "results": [
+    {
+      "item": "aerialhell:shadow_stellar_jungle_tree_leaves"
+    }
+  ]
+}

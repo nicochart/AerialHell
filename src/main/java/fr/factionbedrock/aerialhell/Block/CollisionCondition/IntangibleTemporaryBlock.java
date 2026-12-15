@@ -1,6 +1,5 @@
 package fr.factionbedrock.aerialhell.Block.CollisionCondition;
 
-import com.mojang.serialization.MapCodec;
 import fr.factionbedrock.aerialhell.BlockEntity.IntangibleTemporaryBlockEntity;
 import fr.factionbedrock.aerialhell.Registry.AerialHellBlockEntities;
 import fr.factionbedrock.aerialhell.Util.EntityHelper;
@@ -11,8 +10,6 @@ import java.util.List;
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
@@ -36,11 +33,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class IntangibleTemporaryBlock extends CollisionConditionHalfTransparentBlockEntity
 {
-    public static final MapCodec<IntangibleTemporaryBlock> CODEC = simpleCodec(IntangibleTemporaryBlock::new);
-
     public IntangibleTemporaryBlock(BlockBehaviour.Properties settings) {super(settings);}
-
-    @Override protected MapCodec<? extends IntangibleTemporaryBlock> codec() {return CODEC;}
 
     @Nullable @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {return new IntangibleTemporaryBlockEntity(pos, state);}
 
@@ -56,12 +49,12 @@ public class IntangibleTemporaryBlock extends CollisionConditionHalfTransparentB
         EntityHelper.multiplyDeltaMovement(entity, default_non_living_entity_xz_delta_movement_factor, 0.05);
     }
 
-    @Override public BlockState playerWillDestroy(Level world, BlockPos pos, BlockState state, Player player)
+    @Override public void playerWillDestroy(Level world, BlockPos pos, BlockState state, Player player)
     {
         List<ItemStack> drops = getBeforeStateDrops(state, world, pos, player);
 
         for (ItemStack stack : drops) {world.addFreshEntity(createItemEntitySupplier(world, pos, stack).get());}
-        return super.playerWillDestroy(world, pos, state, player);
+        super.playerWillDestroy(world, pos, state, player);
     }
 
     private static Supplier<ItemEntity> createItemEntitySupplier(Level world, BlockPos pos, ItemStack stack)
@@ -78,13 +71,13 @@ public class IntangibleTemporaryBlock extends CollisionConditionHalfTransparentB
         {
             //copy of net.minecraft.block.AbstractBlock.getLootTableKey()
             ResourceLocation identifier = BuiltInRegistries.BLOCK.getKey(intangibleBlockEntity.getBeforeState().getBlock());
-            ResourceKey<LootTable> lootTable = ResourceKey.create(Registries.LOOT_TABLE, identifier.withPrefix("blocks/"));
+            ResourceLocation lootTable = identifier.withPrefix("blocks/");
             //copy of net.minecraft.block.AbstractBlock.getDroppedStacks()
             if (lootTable != BuiltInLootTables.EMPTY)
             {
                 LootParams lootContextParameterSet = new LootParams.Builder(serverworld).create(LootContextParamSets.EMPTY);
                 ServerLevel lootparamsServerworld = lootContextParameterSet.getLevel();
-                LootTable loottable = lootparamsServerworld.getServer().reloadableRegistries().getLootTable(lootTable);
+                LootTable loottable = lootparamsServerworld.getServer().getLootData().getLootTable(lootTable);
                 return loottable.getRandomItems(lootContextParameterSet);
             }
         }
@@ -100,7 +93,7 @@ public class IntangibleTemporaryBlock extends CollisionConditionHalfTransparentB
 
     @Override protected VoxelShape getCollidingShape() {return CollisionConditionHalfTransparentBlock.FULL_COLLISION_SHAPE;}
 
-    @Override protected float getShadeBrightness(BlockState state, BlockGetter world, BlockPos pos) {return 1.0F;}
+    @Override public float getShadeBrightness(BlockState state, BlockGetter world, BlockPos pos) {return 1.0F;}
 
-    @Override protected boolean propagatesSkylightDown(BlockState state, BlockGetter world, BlockPos pos) {return true;}
+    @Override public boolean propagatesSkylightDown(BlockState state, BlockGetter world, BlockPos pos) {return true;}
 }

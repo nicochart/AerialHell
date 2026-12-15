@@ -7,6 +7,7 @@ import fr.factionbedrock.aerialhell.Client.Registry.AerialHellParticleTypes;
 import fr.factionbedrock.aerialhell.Registry.AerialHellBlocks;
 
 import java.util.Map;
+import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -26,7 +27,6 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import org.jetbrains.annotations.Nullable;
 
 /*Copy of net.minecraft.block.WallTorchBlock, removing smoke particles, and editing the way particles are added*/
 
@@ -43,7 +43,7 @@ public class AerialHellWallTorchBlock extends AerialHellTorchBlock
 
 	@Override public String getDescriptionId() {return this.asItem().getDescriptionId();}
 
-	@Override protected VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context)
+	@Override public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context)
 	{
 		return getShapeForState(state);
 	}
@@ -58,8 +58,7 @@ public class AerialHellWallTorchBlock extends AerialHellTorchBlock
 		return blockstate.isFaceSturdy(worldIn, blockpos, direction);
 	}
 
-	@Nullable
-	public BlockState getStateForPlacement(BlockPlaceContext context)
+	@Override @Nullable public BlockState getStateForPlacement(BlockPlaceContext context)
 	{
 		BlockState blockstate = this.defaultBlockState();
 		LevelReader iworldreader = context.getLevel();
@@ -78,7 +77,7 @@ public class AerialHellWallTorchBlock extends AerialHellTorchBlock
 		return null;
 	}
 
-	public BlockState updateShape(BlockState stateIn, Direction facing, BlockState facingState, LevelAccessor world, BlockPos currentPos, BlockPos facingPos)
+	@Override public BlockState updateShape(BlockState stateIn, Direction facing, BlockState facingState, LevelAccessor world, BlockPos currentPos, BlockPos facingPos)
 	{
 		return facing.getOpposite() == stateIn.getValue(HORIZONTAL_FACING) && !stateIn.canSurvive(world, currentPos) ? Blocks.AIR.defaultBlockState() : stateIn;
 	}
@@ -100,12 +99,12 @@ public class AerialHellWallTorchBlock extends AerialHellTorchBlock
 		}
 	}
 
-	@Override protected BlockState rotate(BlockState state, Rotation rotation)
+	@Override public BlockState rotate(BlockState state, Rotation rotation)
 	{
 		return state.setValue(HORIZONTAL_FACING, rotation.rotate(state.getValue(HORIZONTAL_FACING)));
 	}
 
-	@Override protected BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror)
+	@Override public BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror)
 	{
 		return state.rotate(mirror.getRotation(state.getValue(HORIZONTAL_FACING)));
 	}

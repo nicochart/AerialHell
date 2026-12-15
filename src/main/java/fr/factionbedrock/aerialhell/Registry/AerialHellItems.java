@@ -15,13 +15,11 @@ import fr.factionbedrock.aerialhell.Item.Material.AttributeEntry;
 import fr.factionbedrock.aerialhell.Item.Material.AttributeEntryList;
 import fr.factionbedrock.aerialhell.Item.Tools.*;
 import fr.factionbedrock.aerialhell.Registry.Entities.AerialHellEntities;
-import fr.factionbedrock.aerialhell.Registry.Misc.AerialHellJukeboxSongs;
 import fr.factionbedrock.aerialhell.Registry.Misc.AerialHellRarities;
 import fr.factionbedrock.aerialhell.Util.ItemHelper;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -794,18 +792,18 @@ public class AerialHellItems
 
 
     //food
-    public static final Item AERIAL_BERRY = register("aerial_berry", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.2F).build())));
-    public static final Item ROASTED_AERIAL_BERRY = register("roasted_aerial_berry", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3F).build())));
-    public static final Item VIBRANT_AERIAL_BERRY = register("vibrant_aerial_berry", new Item(new Item.Properties().rarity(AerialHellRarities.VIBRANT).food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.4F).build())));
+    public static final Item AERIAL_BERRY = register("aerial_berry", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationMod(0.2F).build())));
+    public static final Item ROASTED_AERIAL_BERRY = register("roasted_aerial_berry", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationMod(0.3F).build())));
+    public static final Item VIBRANT_AERIAL_BERRY = register("vibrant_aerial_berry", new Item(new Item.Properties().rarity(AerialHellRarities.VIBRANT).food(new FoodProperties.Builder().nutrition(4).saturationMod(0.4F).build())));
     public static final Item FROZEN_AERIAL_BERRY = register("frozen_aerial_berry", new FoodWithEffectItem(4, 0.4F, AerialHellRarities.FROZEN, () -> new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 310, 0), () -> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 210, 0)));
-    public static final Item STELLAR_BREAD = register("stellar_bread", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.6F).build())));
+    public static final Item STELLAR_BREAD = register("stellar_bread", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationMod(0.6F).build())));
     public static final Item FROZEN_MUTTON = register("frozen_mutton", new FoodWithEffectItem(6, 0.8F, AerialHellRarities.FROZEN, () -> new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 310, 0), () -> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 210, 0)));
     public static final Item VIBRANT_CHICKEN = register("vibrant_chicken", new FoodWithEffectItem(6, 0.8F, AerialHellRarities.VIBRANT, () -> new MobEffectInstance(MobEffects.SLOW_FALLING, 60, 0)));
     public static final Item FROZEN_CHICKEN = register("frozen_chicken", new FoodWithEffectItem(6, 0.8F, AerialHellRarities.FROZEN, () -> new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 310, 0), () -> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 210, 1), () -> new MobEffectInstance(MobEffects.HUNGER, 80, 0)));
     public static final Item RUBY_AERIAL_BERRY = register("ruby_aerial_berry", new FoodWithEffectItem(6, 0.8F, Rarity.RARE, () -> new MobEffectInstance(MobEffects.HEALTH_BOOST, 2400, 0)));
-    public static final Item VOLUCITE_AERIAL_BERRY = register("volucite_aerial_berry", new FoodWithEffectItem(6, 0.8F, AerialHellRarities.VIBRANT, () -> new MobEffectInstance(AerialHellMobEffects.HEAD_IN_THE_CLOUDS, 5000, 2)));
-    public static final Item GLOWING_STICK_FRUIT = register("glowing_stick_fruit", new ItemNameBlockItem(AerialHellBlocks.GLOWING_STICK_FRUIT_VINES, new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3F).build())));
-    public static final Item VIBRANT_GLOWING_STICK_FRUIT = register("vibrant_glowing_stick_fruit", new Item(new Item.Properties().rarity(AerialHellRarities.VIBRANT).food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.8F).build())));
+    public static final Item VOLUCITE_AERIAL_BERRY = register("volucite_aerial_berry", new FoodWithEffectItem(6, 0.8F, AerialHellRarities.VIBRANT, () -> new MobEffectInstance(AerialHellMobEffects.HEAD_IN_THE_CLOUDS, 5000, 1)));
+    public static final Item GLOWING_STICK_FRUIT = register("glowing_stick_fruit", new ItemNameBlockItem(AerialHellBlocks.GLOWING_STICK_FRUIT_VINES, new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationMod(0.3F).build())));
+    public static final Item VIBRANT_GLOWING_STICK_FRUIT = register("vibrant_glowing_stick_fruit", new Item(new Item.Properties().rarity(AerialHellRarities.VIBRANT).food(new FoodProperties.Builder().nutrition(6).saturationMod(0.8F).build())));
     public static final Item FROZEN_GLOWING_STICK_FRUIT = register("frozen_glowing_stick_fruit", new FoodWithEffectItem(6, 0.6F, AerialHellRarities.FROZEN, () -> new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 120, 0), () -> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 180, 0)));
     public static final Item CORTINARIUS_VIOLACEUS_PIECE = register("cortinarius_violaceus_piece", new FoodWithEffectItem(1, 0.1F, Rarity.COMMON, () -> new MobEffectInstance(MobEffects.CONFUSION, 100, 0)));
     public static final Item GANODERMA_APPLANATUM_PIECE = register("ganoderma_applanatum_piece", new FoodWithEffectItem(1, 0.1F, Rarity.COMMON, () -> new MobEffectInstance(MobEffects.HUNGER, 100, 0)));
@@ -819,18 +817,18 @@ public class AerialHellItems
     public static final Item PHANTOM_MEAT = register("phantom_meat", new FoodWithEffectItem(5, 0.8F, Rarity.UNCOMMON, () -> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 120, 0)));
     public static final Item VIBRANT_PHANTOM_MEAT = register("vibrant_phantom_meat", new FoodWithEffectItem(8, 0.8F, AerialHellRarities.VIBRANT, () -> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 400, 1)));
     public static final Item FROZEN_PHANTOM_MEAT = register("frozen_phantom_meat", new FoodWithEffectItem(6, 0.6F, AerialHellRarities.FROZEN, () -> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 800, 1)));
-    public static final Item COOKED_PHANTOM_MEAT = register("cooked_phantom_meat", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(10).saturationModifier(0.9F).build())));
+    public static final Item COOKED_PHANTOM_MEAT = register("cooked_phantom_meat", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(10).saturationMod(0.9F).build())));
     public static final Item TURTLE_MEAT = register("turtle_meat", new Item(new Item.Properties().food(Foods.BEEF)));
     public static final Item VIBRANT_TURTLE_MEAT = register("vibrant_turtle_meat", new FoodWithEffectItem(7, 0.7F, AerialHellRarities.VIBRANT, () -> new MobEffectInstance(MobEffects.SLOW_FALLING, 400, 0)));
     public static final Item FROZEN_TURTLE_MEAT = register("frozen_turtle_meat", new FoodWithEffectItem(6, 0.6F, AerialHellRarities.FROZEN, () -> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 400, 0)));
     public static final Item COOKED_TURTLE_MEAT = register("cooked_turtle_meat", new Item(new Item.Properties().food(Foods.COOKED_BEEF)));
     public static final Item GODS_VOLUCITE_AERIAL_BERRY = register("gods_volucite_aerial_berry", new GodsVoluciteBerryItem());
-    public static final Item COPPER_PINE_CONE = register("copper_pine_cone", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.4F).build())));
+    public static final Item COPPER_PINE_CONE = register("copper_pine_cone", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationMod(0.4F).build())));
     public static final Item AZURITE_COPPER_PINE_CONE = register("azurite_copper_pine_cone", new FoodWithEffectItem(4, 0.4F, Rarity.COMMON, () -> new MobEffectInstance(MobEffects.DIG_SPEED, 400, 0)));
     public static final Item PHOENIX_FEATHER = register("phoenix_feather", new FoodWithEffectItem(6, 0.8F, AerialHellRarities.LEGENDARY, () -> new MobEffectInstance(MobEffects.SLOW_FALLING, 1200, 0), () -> new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 1200, 0)));
-    public static final Item SKY_CACTUS_FIBER = register("sky_cactus_fiber", new Item(new Item.Properties().food(new FoodProperties.Builder().fast().nutrition(1).saturationModifier(0.1F).build())));
-    public static final Item VIBRANT_SKY_CACTUS_FIBER = register("vibrant_sky_cactus_fiber", new Item(new Item.Properties().rarity(AerialHellRarities.VIBRANT).food(new FoodProperties.Builder().fast().nutrition(4).saturationModifier(0.3F).build())));
-    public static final Item WHITE_SOLID_ETHER_FRAGMENT = register("white_solid_ether_fragment", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.1F).build())));
+    public static final Item SKY_CACTUS_FIBER = register("sky_cactus_fiber", new Item(new Item.Properties().food(new FoodProperties.Builder().fast().nutrition(1).saturationMod(0.1F).build())));
+    public static final Item VIBRANT_SKY_CACTUS_FIBER = register("vibrant_sky_cactus_fiber", new Item(new Item.Properties().rarity(AerialHellRarities.VIBRANT).food(new FoodProperties.Builder().fast().nutrition(4).saturationMod(0.3F).build())));
+    public static final Item WHITE_SOLID_ETHER_FRAGMENT = register("white_solid_ether_fragment", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(1).saturationMod(0.1F).build())));
     public static final Item BLUE_SOLID_ETHER_FRAGMENT = register("blue_solid_ether_fragment", new FoodWithEffectItem(1, 0.1F, Rarity.UNCOMMON, () -> new MobEffectInstance(AerialHellMobEffects.HEAD_IN_THE_CLOUDS, 90, 0)));
     public static final Item GOLDEN_SOLID_ETHER_FRAGMENT = register("golden_solid_ether_fragment", new FoodWithEffectItem(1, 0.1F, Rarity.UNCOMMON, () -> new MobEffectInstance(MobEffects.SLOW_FALLING, 110, 0)));
     public static final Item GREEN_SOLID_ETHER_FRAGMENT = register("green_solid_ether_fragment", new FoodWithEffectItem(1, 0.1F, Rarity.UNCOMMON, () -> new MobEffectInstance(MobEffects.JUMP, 90, 1)));
@@ -854,11 +852,11 @@ public class AerialHellItems
     public static final Item VOLUCITE_RESONATOR = register("volucite_resonator", new AerialHellItem(new AerialHellItem.Properties().stacksTo(1).durability(200).abilitySelector(AbilitySelector.of(AerialHellItemAbilities.VOLUCITE_RESONATOR)).enchantable(10).maxUseDuration(72000).useAnimation(UseAnim.BOW)));
 
     //music discs
-    public static final Item MUSIC_DISC_AERIAL_HELL_THEME_TOMMAUP = register("music_disc_aerial_hell_theme_tommaup", new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(AerialHellJukeboxSongs.AERIAL_HELL_THEME_TOMMAUP)));
-    public static final Item MUSIC_DISC_SWEDEN_ANDREAS_ZOELLER = register("music_disc_sweden_andreas_zoeller", new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(AerialHellJukeboxSongs.SWEDEN_ANDREAS_ZOELLER)));
-    public static final Item MUSIC_DISC_ENTHUSIAST_TOURS = register("music_disc_enthusiast_tours", new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(AerialHellJukeboxSongs.ENTHUSIAST_TOURS)));
-    public static final Item MUSIC_DISC_BMINOR_ARULO = register("music_disc_bminor_arulo", new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(AerialHellJukeboxSongs.BMINOR_ARULO)));
-    public static final Item MUSIC_DISC_RETRO_EXPLORATION_TOMMAUP = register("music_disc_retro_exploration_tommaup", new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(AerialHellJukeboxSongs.RETRO_EXPLORATION_TOMMAUP)));
+    public static final Item MUSIC_DISC_AERIAL_HELL_THEME_TOMMAUP = register("music_disc_aerial_hell_theme_tommaup", new RecordItem(1, AerialHellSoundEvents.MUSIC_DISC_AERIAL_HELL_THEME_TOMMAUP, new Item.Properties().stacksTo(1).rarity(Rarity.RARE), 143));
+    public static final Item MUSIC_DISC_SWEDEN_ANDREAS_ZOELLER = register("music_disc_sweden_andreas_zoeller", new RecordItem(1, AerialHellSoundEvents.MUSIC_DISC_SWEDEN_ANDREAS_ZOELLER, new Item.Properties().stacksTo(1).rarity(Rarity.RARE), 187));
+    public static final Item MUSIC_DISC_ENTHUSIAST_TOURS = register("music_disc_enthusiast_tours", new RecordItem(1, AerialHellSoundEvents.MUSIC_DISC_ENTHUSIAST_TOURS, new Item.Properties().stacksTo(1).rarity(Rarity.RARE), 169));
+    public static final Item MUSIC_DISC_BMINOR_ARULO = register("music_disc_bminor_arulo", new RecordItem(1, AerialHellSoundEvents.MUSIC_DISC_BMINOR_ARULO, new Item.Properties().stacksTo(1).rarity(Rarity.RARE), 108));
+    public static final Item MUSIC_DISC_RETRO_EXPLORATION_TOMMAUP = register("music_disc_retro_exploration_tommaup", new RecordItem(1, AerialHellSoundEvents.MUSIC_DISC_RETRO_EXPLORATION_TOMMAUP, new Item.Properties().stacksTo(1).rarity(Rarity.RARE), 162));
 
     //tools
     public static final Item SKY_WOOD_PICKAXE = register("sky_wood_pickaxe", new AerialHellPickaxeItem(new AerialHellItem.Properties().pickaxe(AerialHellToolMaterials.SKY_WOOD, 1.0F, -2.8F)));
@@ -899,7 +897,7 @@ public class AerialHellItems
     public static final Item HEAVY_AXE = register("heavy_axe", new AerialHellAxeItem(new AerialHellItem.Properties().axe(AerialHellToolMaterials.HEAVY, 6.0F, -3.5F, AttributeEntry.movementSpeed(-0.1F)).rarity(Rarity.EPIC).useInteraction(AerialHellItem.UseInteractionType.AXE)));
     public static final Item AXE_OF_LIGHT = register("axe_of_light", new AerialHellAxeItem(new AerialHellItem.Properties().axe(AerialHellToolMaterials.LUNATIC, 5.0F, -3.1F).rarity(AerialHellRarities.LEGENDARY).abilitySelector(AbilitySelector.of(AerialHellItemAbilities.SPREAD_LIGHT)).useInteraction(AerialHellItem.UseInteractionType.AXE)));
     public static final Item CURSED_AXE = register("cursed_axe", new AerialHellAxeItem(new AerialHellItem.Properties().axe(AerialHellToolMaterials.SHADOW, 2.0F, -3.2F).rarity(AerialHellRarities.CORRUPTED).abilitySelector(AbilitySelector.of(AerialHellItemAbilities.CURSED_TOOL)).useInteraction(AerialHellItem.UseInteractionType.AXE)));
-    public static final Item BERSERK_AXE = register("berserk_axe", new AerialHellAxeItem(new AerialHellItem.Properties().axe(AerialHellToolMaterials.ARSONIST, 4.0F, -2.5F).rarity(AerialHellRarities.MYTHICAL).useInteraction(AerialHellItem.UseInteractionType.AXE)));
+    public static final Item BERSERK_AXE = register("berserk_axe", new BerserkAxeItem(new AerialHellItem.Properties().axe(AerialHellToolMaterials.ARSONIST, 4.0F, -2.5F).rarity(AerialHellRarities.MYTHICAL).useInteraction(AerialHellItem.UseInteractionType.AXE)));
 
     public static final Item SKY_WOOD_HOE = register("sky_wood_hoe", new AerialHellHoeItem(new AerialHellItem.Properties().hoe(AerialHellToolMaterials.SKY_WOOD, 0.0F, -3.0F).useInteraction(AerialHellItem.UseInteractionType.HOE)));
     public static final Item STELLAR_STONE_HOE = register("stellar_stone_hoe", new AerialHellHoeItem(new AerialHellItem.Properties().hoe(AerialHellToolMaterials.STELLAR_STONE, 0.0F, -3.0F).useInteraction(AerialHellItem.UseInteractionType.HOE)));
@@ -911,7 +909,7 @@ public class AerialHellItems
     public static final Item LUNATIC_HOE = register("lunatic_hoe", new AerialHellHoeItem(new AerialHellItem.Properties().hoe(AerialHellToolMaterials.LUNATIC, 0.0F, -1.0F).rarity(AerialHellRarities.LEGENDARY).abilitySelector(AbilitySelector.of(AerialHellItemAbilities.LUNAR_TOOL)).useInteraction(AerialHellItem.UseInteractionType.HOE)));
     public static final Item ARSONIST_HOE = register("arsonist_hoe", new AerialHellHoeItem(new AerialHellItem.Properties().hoe(AerialHellToolMaterials.ARSONIST, 0.0F, -1.0F).fireResistant().rarity(AerialHellRarities.MYTHICAL).abilitySelector(AbilitySelector.of(AerialHellItemAbilities.ARSONIST_TOOL)).useInteraction(AerialHellItem.UseInteractionType.HOE)));
 
-    public static final Item REAPER_SCYTHE = register("reaper_scythe", new AerialHellHoeItem(new AerialHellItem.Properties().hoe(AerialHellToolMaterials.SHADOW, 1.5F, 4.0F, AttributeEntry.entityInteractionRange(2.0F)).rarity(AerialHellRarities.MYTHICAL).abilitySelector(AbilitySelector.of(AerialHellItemAbilities.REAPER_SCYTHE)).useInteraction(AerialHellItem.UseInteractionType.HOE)));
+    public static final Item REAPER_SCYTHE = register("reaper_scythe", new AerialHellHoeItem(new AerialHellItem.Properties().hoe(AerialHellToolMaterials.SHADOW, 1.5F, 4.0F).rarity(AerialHellRarities.MYTHICAL).abilitySelector(AbilitySelector.of(AerialHellItemAbilities.REAPER_SCYTHE)).useInteraction(AerialHellItem.UseInteractionType.HOE)));
 
     //weapons
     public static final Item SKY_WOOD_SWORD = register("sky_wood_sword", new AerialHellSwordItem(new AerialHellItem.Properties().sword(AerialHellToolMaterials.SKY_WOOD, 3, -2.4F)));
@@ -940,7 +938,7 @@ public class AerialHellItems
     public static final Item GLASS_CANON_SWORD = register("glass_canon_sword", new AerialHellSwordItem(new AerialHellItem.Properties().sword(AerialHellToolMaterials.ARSONIST, 7, -1.6F).fireResistant().rarity(AerialHellRarities.MYTHICAL).abilitySelector(AbilitySelector.of(AerialHellItemAbilities.GLASS_CANNON_ARMORED_GLASS).nextAbility(AerialHellItemAbilities.GLASS_CANNON_LIFTOFF))));
     public static final Item GOD_SWORD = register("god_sword", new AerialHellSwordItem(new AerialHellItem.Properties().sword(AerialHellToolMaterials.ARSONIST, 3, -2.4F).fireResistant().rarity(AerialHellRarities.MYTHICAL).abilitySelector(AbilitySelector.of(AerialHellItemAbilities.GOD))));
 
-    public static final Item FORGOTTEN_BATTLE_TRIDENT = register("forgotten_battle_trident", new AerialHellSwordItem(new AerialHellItem.Properties().sword(AerialHellToolMaterials.VOLUCITE, 3, -2.9F, new AttributeEntryList().add(AttributeEntry.movementSpeed(0.2F)).add(AttributeEntry.entityInteractionRange(2.0F))).durability(1000).rarity(AerialHellRarities.LEGENDARY).abilitySelector(AbilitySelector.of(AerialHellItemAbilities.FORGOTTEN_BATTLE_TRIDENT))));
+    public static final Item FORGOTTEN_BATTLE_TRIDENT = register("forgotten_battle_trident", new AerialHellSwordItem(new AerialHellItem.Properties().sword(AerialHellToolMaterials.VOLUCITE, 3, -2.9F, new AttributeEntryList().add(AttributeEntry.movementSpeed(0.2F))).durability(1000).rarity(AerialHellRarities.LEGENDARY).abilitySelector(AbilitySelector.of(AerialHellItemAbilities.FORGOTTEN_BATTLE_TRIDENT))));
 
     //armor
     public static final ArmorItem RUBY_HELMET = register("ruby_helmet", new AerialHellArmorItem(AerialHellArmorMaterials.RUBY, ArmorItem.Type.HELMET, new AerialHellItem.Properties()));
@@ -986,12 +984,12 @@ public class AerialHellItems
     //effect totems
     public static final Item REGENERATION_TOTEM = register("regeneration_totem", new AerialHellItem(new AerialHellItem.Properties().stacksTo(1).rarity(AerialHellRarities.LEGENDARY).abilitySelector(AbilitySelector.of(AerialHellItemAbilities.REGENERATION_TOTEM))));
     public static final Item SPEED_TOTEM = register("speed_totem", new AerialHellItem(new AerialHellItem.Properties().stacksTo(1).rarity(AerialHellRarities.LEGENDARY).abilitySelector(AbilitySelector.of(AerialHellItemAbilities.SPEED_TOTEM))));
-    public static final Item SPEED_II_TOTEM = register("speed_ii_totem", new AerialHellItem(new AerialHellItem.Properties().stacksTo(1).rarity(AerialHellRarities.MYTHICAL).component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true).abilitySelector(AbilitySelector.of(AerialHellItemAbilities.SPEED_II_TOTEM))));
+    public static final Item SPEED_II_TOTEM = register("speed_ii_totem", new AerialHellItem(new AerialHellItem.Properties().stacksTo(1).rarity(AerialHellRarities.MYTHICAL).foil(true).abilitySelector(AbilitySelector.of(AerialHellItemAbilities.SPEED_II_TOTEM))));
     public static final Item NIGHT_VISION_TOTEM = register("night_vision_totem", new AerialHellItem(new AerialHellItem.Properties().stacksTo(1).rarity(AerialHellRarities.LEGENDARY).abilitySelector(AbilitySelector.of(AerialHellItemAbilities.NIGHT_VISION_TOTEM))));
-    public static final Item AGILITY_TOTEM = register("agility_totem", new AerialHellItem(new AerialHellItem.Properties().stacksTo(1).rarity(AerialHellRarities.MYTHICAL).component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true).abilitySelector(AbilitySelector.of(AerialHellItemAbilities.AGILITY_TOTEM))));
+    public static final Item AGILITY_TOTEM = register("agility_totem", new AerialHellItem(new AerialHellItem.Properties().stacksTo(1).rarity(AerialHellRarities.MYTHICAL).foil(true).abilitySelector(AbilitySelector.of(AerialHellItemAbilities.AGILITY_TOTEM))));
     public static final Item HERO_TOTEM = register("hero_totem", new AerialHellItem(new AerialHellItem.Properties().stacksTo(1).rarity(AerialHellRarities.MYTHICAL).abilitySelector(AbilitySelector.of(AerialHellItemAbilities.HERO_TOTEM))));
     public static final Item HEAD_IN_THE_CLOUDS_TOTEM = register("head_in_the_clouds_totem", new AerialHellItem(new AerialHellItem.Properties().stacksTo(1).rarity(AerialHellRarities.VIBRANT).abilitySelector(AbilitySelector.of(AerialHellItemAbilities.HEAD_IN_THE_CLOUDS_TOTEM))));
-    public static final Item GOD_TOTEM = register("god_totem", new AerialHellItem(new AerialHellItem.Properties().stacksTo(1).rarity(AerialHellRarities.MYTHICAL).component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true).fireResistant().abilitySelector(AbilitySelector.of(AerialHellItemAbilities.GOD_TOTEM))));
+    public static final Item GOD_TOTEM = register("god_totem", new AerialHellItem(new AerialHellItem.Properties().stacksTo(1).rarity(AerialHellRarities.MYTHICAL).foil(true).fireResistant().abilitySelector(AbilitySelector.of(AerialHellItemAbilities.GOD_TOTEM))));
     public static final Item CURSED_TOTEM = register("cursed_totem", new AerialHellItem(new AerialHellItem.Properties().stacksTo(1).rarity(AerialHellRarities.MYTHICAL).abilitySelector(AbilitySelector.of(AerialHellItemAbilities.CURSED_TOTEM))));
     public static final Item SHADOW_TOTEM = register("shadow_totem", new AerialHellItem(new AerialHellItem.Properties().stacksTo(1).rarity(AerialHellRarities.CORRUPTED).abilitySelector(AbilitySelector.of(AerialHellItemAbilities.SHADOW_TOTEM))));
 
@@ -1048,16 +1046,16 @@ public class AerialHellItems
         System.out.println("registration");
         ItemProperties.register(
                 RUBY_RESONATOR,
-                ResourceLocation.fromNamespaceAndPath(MODID, "charge"),
+                new ResourceLocation(MODID, "charge"),
                 (stack, level, entity, seed) ->
                 {
                     if (entity == null) return 0.0F;
-                    return entity.getUseItem() != stack ? 0.0F : (stack.getUseDuration(entity) - entity.getUseItemRemainingTicks()) / AerialHellItemAbilities.RESONATOR_USE_TICKS;
+                    return entity.getUseItem() != stack ? 0.0F : (stack.getUseDuration() - entity.getUseItemRemainingTicks()) / AerialHellItemAbilities.RESONATOR_USE_TICKS;
                 });
 
         ItemProperties.register(
                 RUBY_RESONATOR,
-                ResourceLocation.fromNamespaceAndPath(MODID, "charging"),
+                new ResourceLocation(MODID, "charging"),
                 (stack, level, entity, seed) ->
                 {
                     return entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F;
@@ -1065,16 +1063,16 @@ public class AerialHellItems
 
         ItemProperties.register(
                 VOLUCITE_RESONATOR,
-                ResourceLocation.fromNamespaceAndPath(MODID, "charge"),
+                new ResourceLocation(MODID, "charge"),
                 (stack, level, entity, seed) ->
                 {
                     if (entity == null) return 0.0F;
-                    return entity.getUseItem() != stack ? 0.0F : (stack.getUseDuration(entity) - entity.getUseItemRemainingTicks()) / AerialHellItemAbilities.RESONATOR_USE_TICKS;
+                    return entity.getUseItem() != stack ? 0.0F : (stack.getUseDuration() - entity.getUseItemRemainingTicks()) / AerialHellItemAbilities.RESONATOR_USE_TICKS;
                 });
 
         ItemProperties.register(
                 VOLUCITE_RESONATOR,
-                ResourceLocation.fromNamespaceAndPath(MODID, "charging"),
+                new ResourceLocation(MODID, "charging"),
                 (stack, level, entity, seed) ->
                 {
                     return entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F;

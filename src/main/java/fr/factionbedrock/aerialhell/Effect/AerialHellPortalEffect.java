@@ -1,6 +1,7 @@
 package fr.factionbedrock.aerialhell.Effect;
 
 import fr.factionbedrock.aerialhell.Registry.AerialHellMobEffects;
+
 import fr.factionbedrock.aerialhell.Util.EntityHelper;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -11,16 +12,15 @@ public class AerialHellPortalEffect extends MobEffect
     public AerialHellPortalEffect(MobEffectCategory category, int liquidColor) {super(category, liquidColor);}
 
     @Override
-    public boolean applyEffectTick(LivingEntity livingIn, int amplifier)
+    public void applyEffectTick(LivingEntity livingIn, int amplifier)
     {
     	if (!EntityHelper.isLivingEntityInAerialHellPortal(livingIn) && !EntityHelper.isLivingEntityReadyToTeleport(livingIn))
         {
             livingIn.removeEffect(AerialHellMobEffects.AERIAL_HELL_PORTAL);
         }
-        return true;
     }
 
-    @Override public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {return true;}
+    @Override public boolean isDurationEffectTick(int duration, int amplifier) {return true;}
 
     @Override public boolean isInstantenous() {return false;}
 }

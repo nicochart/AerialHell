@@ -29,7 +29,7 @@ public interface BaseEntityInterface
     default void setXRot(float xRot) {this.getSelf().setXRot(xRot);}
     default void setYRot(float yRot) {this.getSelf().setYRot(yRot);}
 
-    default RandomSource getRandom() {return this.getSelf().getRandom();}
+    default RandomSource getRandom() {return this.getSelf().level().random;}
     default double getRandomX(double scale) {return this.getSelf().getRandomX(scale);}
     default double getRandomY() {return this.getSelf().getRandomY();}
     default double getRandomZ(double scale) {return this.getSelf().getRandomZ(scale);}

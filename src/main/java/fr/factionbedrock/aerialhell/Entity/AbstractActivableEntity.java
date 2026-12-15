@@ -40,12 +40,12 @@ public abstract class AbstractActivableEntity extends Monster implements Activab
 	/* -------------------------------------------------------------------- */
 	/* -------------------------------------------------------------------- */
 
-	@Override protected void defineSynchedData(SynchedEntityData.Builder builder)
+	@Override protected void defineSynchedData()
 	{
-		super.defineSynchedData(builder);
+		super.defineSynchedData();
 
 		/* -- ActivableEntity synched data -- */
-		builder.define(ACTIVE, false);
+		this.entityData.define(ACTIVE, false);
 		/* ---------------------------------- */
 	}
 

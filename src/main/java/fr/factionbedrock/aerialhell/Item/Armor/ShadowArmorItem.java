@@ -14,19 +14,19 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
 public class ShadowArmorItem extends AerialHellArmorItem
 {
-    public ShadowArmorItem(AerialHellArmorMaterial material, Type type, AerialHellItem.Properties properties) {super(material, type, new AttributeEntryList(), properties);}
+    public ShadowArmorItem(AerialHellArmorMaterial material, ArmorItem.Type type, AerialHellItem.Properties properties) {super(material, type, new AttributeEntryList(), properties);}
 
     @Override public void inventoryTick(ItemStack stack, Level level, Entity entity, int itemSlot, boolean isSelected)
     {
-        if (entity instanceof Player && this.type == Type.CHESTPLATE)
+        if (entity instanceof Player && this.type == ArmorItem.Type.CHESTPLATE)
         {
             Player playerEntity = (Player) entity;
 
@@ -40,7 +40,7 @@ public class ShadowArmorItem extends AerialHellArmorItem
         }
     }
 
-    @Override public void appendHoverText(ItemStack stack, TooltipContext tooltipContext, List<Component> components, TooltipFlag tooltipFlag)
+    @Override public void appendHoverText(ItemStack itemStack, @Nullable Level level, List<Component> components, TooltipFlag tooltipFlag)
     {
         if (LoadedConfigParams.ENABLE_SHADOW_BIND_TEXTURE_SHIFT)
         {

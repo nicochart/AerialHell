@@ -22,9 +22,9 @@ public class ShadowLeavesBlock extends ShiftableLeavesBlock implements ShadowSpr
 
 	@Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {super.createBlockStateDefinition(builder); builder.add(CAN_SPREAD);}
 
-	@Override protected boolean isRandomlyTicking(BlockState state) {return super.isRandomlyTicking(state) || state.getValue(CAN_SPREAD);}
+	@Override public boolean isRandomlyTicking(BlockState state) {return super.isRandomlyTicking(state) || state.getValue(CAN_SPREAD);}
 
-	@Override protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighborBlock, BlockPos neighborPos, boolean movedByPiston)
+	@Override public void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighborBlock, BlockPos neighborPos, boolean movedByPiston)
 	{
 		super.neighborChanged(state, level, pos, neighborBlock, neighborPos, movedByPiston);
 		if (BlockHelper.canBeCorrupted(level, neighborPos, BlockHelper.CorruptionType.ANY))

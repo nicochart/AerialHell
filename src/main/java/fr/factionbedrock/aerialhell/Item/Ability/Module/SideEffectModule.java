@@ -36,7 +36,7 @@ public class SideEffectModule extends AbilityModule
         {
             super((stack, itemOwner, equipmentSlot, usingItemInfo, damageInfo, miningInfo) ->
             {
-                if (equipmentSlot != null) {stack.hurtAndBreak(amount, itemOwner, equipmentSlot);}
+                if (equipmentSlot != null && itemOwner != null) {stack.hurtAndBreak(amount, itemOwner, (entity) -> entity.broadcastBreakEvent(equipmentSlot));}
             });
         }
 
@@ -52,7 +52,7 @@ public class SideEffectModule extends AbilityModule
             {
                 if (equipmentSlot != null)
                 {
-                    if (!(unlessCreative && EntityHelper.isCreativePlayer(itemOwner)) && !EntityHelper.hasEnchantment(itemOwner, Enchantments.INFINITY)) {stack.shrink(amount);}
+                    if (!(unlessCreative && EntityHelper.isCreativePlayer(itemOwner)) && !EntityHelper.hasEnchantment(itemOwner, Enchantments.INFINITY_ARROWS)) {stack.shrink(amount);}
                 }
             });
         }
@@ -82,7 +82,7 @@ public class SideEffectModule extends AbilityModule
         //the usedItem is the item (with the ability) that triggers the shrink
         private static void shrinkItem(ItemStack usedStack, LivingEntity itemOwner, Predicate<Item> itemPredicate, int amountToShrink, boolean unlessCreative)
         {
-            if ((unlessCreative && EntityHelper.isCreativePlayer(itemOwner)) || EntityHelper.hasEnchantment(itemOwner, Enchantments.INFINITY)) {return;}
+            if ((unlessCreative && EntityHelper.isCreativePlayer(itemOwner)) || EntityHelper.hasEnchantment(itemOwner, Enchantments.INFINITY_ARROWS)) {return;}
             int shrinkRemaining = amountToShrink;
             if (itemOwner instanceof Player player)
             {

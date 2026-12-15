@@ -1,5 +1,7 @@
 package fr.factionbedrock.aerialhell.Block.DungeonCores;
 
+import net.minecraft.world.InteractionHand;
+
 import fr.factionbedrock.aerialhell.Block.AerialHellChestBlock;
 import fr.factionbedrock.aerialhell.Registry.AerialHellBooleanProperties;
 import net.minecraft.core.BlockPos;
@@ -7,7 +9,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ChestBlock;
@@ -51,9 +52,9 @@ public class CoreProtectedChestBlock extends AerialHellChestBlock
 		return state;
 	}
 
-	@Override public InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit)
+	@Override public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand handIn, BlockHitResult hit)
 	{
-		return (isProtected(state) && !player.isCreative()) ? InteractionResult.SUCCESS : super.useWithoutItem(state, world, pos, player, hit);
+		return (isProtected(state) && !player.isCreative()) ? InteractionResult.SUCCESS : super.use(state, world, pos, player, handIn, hit);
 	}
 	
 	@Override
@@ -61,20 +62,5 @@ public class CoreProtectedChestBlock extends AerialHellChestBlock
 	{
 		super.createBlockStateDefinition(builder);
 		builder.add(CORE_PROTECTED);
-	}
-
-	@Override
-	public float getDestroyProgress(BlockState state, Player player, BlockGetter world, BlockPos pos)
-	{
-		float f = state.getDestroySpeed(world, pos);
-		if (f == -1.0F || isProtected(state))
-		{
-			return 0.0F;
-		}
-		else
-		{
-			int i = player.hasCorrectToolForDrops(state) ? 30 : 100;
-			return player.getDestroySpeed(state) / f / (float)i;
-		}
 	}
 }

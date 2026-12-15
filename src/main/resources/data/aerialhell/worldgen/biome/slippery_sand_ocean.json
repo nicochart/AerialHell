@@ -3,6 +3,7 @@
   "downfall": 0,
   "has_precipitation": false,
   "temperature_modifier": "none",
+  "category": "desert",
   "effects": {
     "sky_color": 6388367,
     "fog_color": 13950110,
@@ -39,7 +40,7 @@
         "maxCount": 4
       },
       {
-        "type": "aerialhell:mummy",
+        "type": "aerialhell:mud_soldier",
         "weight": 100,
         "minCount": 1,
         "maxCount": 2

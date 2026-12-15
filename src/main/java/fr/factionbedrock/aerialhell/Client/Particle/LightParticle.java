@@ -18,7 +18,7 @@ public class LightParticle extends PortalParticle
 	}
 	
 	@Override public int getLightColor(float partialTick) {return 255;}
-
+	
 	public static class Factory implements ParticleProvider<SimpleParticleType>
 	{
 		private final SpriteSet spriteSet;

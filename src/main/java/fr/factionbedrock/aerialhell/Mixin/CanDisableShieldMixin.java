@@ -16,7 +16,7 @@ public class CanDisableShieldMixin
     {
         if (callbackInfo.getReturnValue()) {return;}
 
-        ItemStack weaponStack = ((LivingEntity) (Object) this).getWeaponItem();
+        ItemStack weaponStack = ((LivingEntity) (Object) this).getMainHandItem();
         callbackInfo.setReturnValue(weaponStack.getItem() instanceof AerialHellItemInterface ahItem && ahItem.canDisableShield(weaponStack));
     }
 }

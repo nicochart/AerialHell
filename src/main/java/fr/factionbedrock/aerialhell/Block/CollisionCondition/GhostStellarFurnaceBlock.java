@@ -4,13 +4,13 @@ import fr.factionbedrock.aerialhell.Block.Furnaces.StellarFurnaceBlock;
 import fr.factionbedrock.aerialhell.Util.EntityHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -21,11 +21,11 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class GhostStellarFurnaceBlock extends StellarFurnaceBlock
 {
-    public GhostStellarFurnaceBlock(BlockBehaviour.Properties settings) {super(settings.isRedstoneConductor((state, blockGetter, pos) -> false).isSuffocating((state, blockGetter, pos) -> false).isViewBlocking((state, blockGetter, pos) -> true).isValidSpawn(Blocks::never));}
+    public GhostStellarFurnaceBlock(BlockBehaviour.Properties settings) {super(settings.isRedstoneConductor((state, blockGetter, pos) -> false).isSuffocating((state, blockGetter, pos) -> false).isViewBlocking((state, blockGetter, pos) -> true).isValidSpawn((state, blockGetter, blockPos, entityType) -> false));}
 
-    @Override public InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit)
+    @Override public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand handIn, BlockHitResult hit)
     {
-        return (!canEntityCollide(player) && !player.isCreative()) ? InteractionResult.SUCCESS : super.useWithoutItem(state, world, pos, player, hit);
+        return (!canEntityCollide(player) && !player.isCreative()) ? InteractionResult.SUCCESS : super.use(state, world, pos, player, handIn, hit);
     }
 
     @Override public void entityInside(BlockState state, Level world, BlockPos pos, Entity entity)
@@ -66,7 +66,7 @@ public class GhostStellarFurnaceBlock extends StellarFurnaceBlock
 
     @Override public VoxelShape getVisualShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {return Shapes.empty();}
 
-    @Override protected boolean skipRendering(BlockState state, BlockState adjacentBlockState, Direction direction)
+    @Override public boolean skipRendering(BlockState state, BlockState adjacentBlockState, Direction direction)
     {
         if (adjacentBlockState.is(this)) {return true;}
         else {return super.skipRendering(state, adjacentBlockState, direction);}

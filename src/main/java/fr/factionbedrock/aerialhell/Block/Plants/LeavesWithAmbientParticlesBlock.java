@@ -5,7 +5,6 @@ import fr.factionbedrock.aerialhell.BlockEntity.BiomeShifter;
 import fr.factionbedrock.aerialhell.Client.Event.Listeners.BlocksAndItemsColorHandler;
 import fr.factionbedrock.aerialhell.Client.Registry.AerialHellParticleTypes;
 import org.jetbrains.annotations.Nullable;
-
 import java.util.function.Supplier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.ParticleStatus;

@@ -1,5 +1,7 @@
 package fr.factionbedrock.aerialhell.Block.Mimics;
 
+import net.minecraft.world.InteractionHand;
+
 import fr.factionbedrock.aerialhell.Client.Registry.AerialHellParticleTypes;
 import fr.factionbedrock.aerialhell.Entity.Monster.BarrelMimic.AbstractBarrelMimicEntity;
 import fr.factionbedrock.aerialhell.Entity.Monster.BarrelMimic.ShadowPineBarrelMimicEntity;
@@ -24,7 +26,7 @@ public class BarrelMimicBlock extends RotatedPillarBlock
 	public BarrelMimicBlock(BlockBehaviour.Properties settings) {super(settings);}
 
 	@Override
-	public InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit)
+	public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand handIn, BlockHitResult hit)
 	{
 		if (world.isClientSide()) {addSpawnParticle(world, pos);}
 		else
@@ -62,11 +64,11 @@ public class BarrelMimicBlock extends RotatedPillarBlock
 
 	private ParticleOptions getMimicSpawnParticle()
 	{
-		/*if (this == AerialHellBlocksAndItems.SHADOW_PINE_BARREL_MIMIC.get())*/ {return AerialHellParticleTypes.SHADOW_PARTICLE;}
+		/*if (this == AerialHellBlocks.SHADOW_PINE_BARREL_MIMIC)*/ {return AerialHellParticleTypes.SHADOW_PARTICLE;}
 	}
 
 	private AbstractBarrelMimicEntity getNewBarrelMimicEntity(Level world)
 	{
-		/*if (this == AerialHellBlocksAndItems.SHADOW_PINE_BARREL_MIMIC.get())*/ {return new ShadowPineBarrelMimicEntity(AerialHellEntities.SHADOW_PINE_MIMIC, world);}
+		/*if (this == AerialHellBlocks.SHADOW_PINE_BARREL_MIMIC)*/ {return new ShadowPineBarrelMimicEntity(AerialHellEntities.SHADOW_PINE_MIMIC, world);}
 	}
 }

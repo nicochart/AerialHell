@@ -1,5 +1,7 @@
 package fr.factionbedrock.aerialhell.Block;
 
+import net.minecraft.world.InteractionHand;
+
 import fr.factionbedrock.aerialhell.Inventory.Menu.AerialHellCraftingMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -24,7 +26,7 @@ public class AerialHellCraftingTableBlock extends CraftingTableBlock
 		super(settings);
 	}
 
-	@Override protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit)
+	@Override public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit)
 	{
 		if (world.isClientSide) {return InteractionResult.SUCCESS;}
 		else
@@ -36,7 +38,7 @@ public class AerialHellCraftingTableBlock extends CraftingTableBlock
 	}
 
 	@Override
-	protected MenuProvider getMenuProvider(BlockState state, Level world, BlockPos pos)
+	public MenuProvider getMenuProvider(BlockState state, Level world, BlockPos pos)
 	{
 		return new SimpleMenuProvider((syncId, inventory, player) -> new AerialHellCraftingMenu(syncId, inventory, ContainerLevelAccess.create(world, pos), this), CONTAINER_NAME);
 	}

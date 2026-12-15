@@ -22,5 +22,5 @@ public class AerialHell implements ModInitializer, ClientModInitializer
 		AerialHellClientSetup.init();
 	}
 
-	public static ResourceLocation id(String path) {return ResourceLocation.fromNamespaceAndPath(MODID, path);}
+	public static ResourceLocation id(String path) {return new ResourceLocation(MODID, path);}
 }

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "aerialhell:ruby_ore"
+  },
+  "result": "aerialhell:overheated_ruby",
+  "experience": 0.4,
+  "cookingtime": 300
+}

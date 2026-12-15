@@ -17,6 +17,6 @@ public class AerialHellRarities
 
 	private static Rarity create(int index, String name, ChatFormatting formatting)
 	{
-		return RarityMixin.invokeConstructor(name, index, index, "aerial_hell_"+name, formatting);
+		return RarityMixin.invokeConstructor("aerial_hell_"+name, index, formatting);
 	}
 }

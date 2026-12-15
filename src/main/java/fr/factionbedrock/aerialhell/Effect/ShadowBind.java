@@ -14,7 +14,7 @@ public class ShadowBind extends AerialHellEffect
 {
     public ShadowBind(MobEffectCategory category, int liquidColor) {super(category, liquidColor);}
 
-    @Override public boolean applyEffectTick(LivingEntity livingEntity, int amplifier)
+    @Override public void applyEffectTick(LivingEntity livingEntity, int amplifier)
     {
         MobEffectInstance instance = livingEntity.getEffect(AerialHellMobEffects.SHADOW_BIND);
         if (instance != null)
@@ -37,7 +37,6 @@ public class ShadowBind extends AerialHellEffect
         //{
         //    EntityHelper.refreshChunkColors(serverPlayer, serverLevel, 100);
         //}
-        return true;
     }
 
     /*@Override public void fillEffectCures(Set<EffectCure> cures, MobEffectInstance effectInstance) {}TODO milk bukket now removes effect. Mixin finishUsing ?*/

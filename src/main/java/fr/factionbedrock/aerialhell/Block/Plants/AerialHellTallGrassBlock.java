@@ -44,20 +44,19 @@ public class AerialHellTallGrassBlock extends TallGrassBlock
 	    {
 	    	tall_plant = (DoublePlantBlock) AerialHellBlocks.STELLAR_TALL_GRASS;
 	    	placePlant(level, pos, tall_plant);
-	    }
-		else if (this == AerialHellBlocks.STELLAR_CLOVERS)
+	    }else if (this == AerialHellBlocks.STELLAR_CLOVERS)
 		{
 			findSpreadableNeighbourPos(level, pos, state).ifPresent((blockPos) -> level.setBlockAndUpdate(blockPos, this.defaultBlockState()));
 		}
 	}
 
-	@Override public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state)
+	@Override public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, boolean b)
 	{
 		if (this == AerialHellBlocks.STELLAR_CLOVERS)
 		{
 			return hasSpreadableNeighbourPos(level, pos, state);
 		}
-		return super.isValidBonemealTarget(level, pos, state);
+		return super.isValidBonemealTarget(level, pos, state, false);
 	}
 
 	protected void placePlant(ServerLevel world, BlockPos pos, DoublePlantBlock plantIn)

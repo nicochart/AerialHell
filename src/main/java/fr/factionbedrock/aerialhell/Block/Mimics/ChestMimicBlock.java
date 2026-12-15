@@ -1,5 +1,7 @@
 package fr.factionbedrock.aerialhell.Block.Mimics;
 
+import net.minecraft.world.InteractionHand;
+
 import fr.factionbedrock.aerialhell.BlockEntity.IntangibleTemporaryBlockEntity;
 import fr.factionbedrock.aerialhell.Client.Registry.AerialHellParticleTypes;
 import fr.factionbedrock.aerialhell.Entity.Monster.ChestMimic.*;
@@ -47,7 +49,7 @@ public class ChestMimicBlock extends ChestBlock
 		return state;
 	}
 
-	@Override public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit)
+	@Override public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand handIn, BlockHitResult hit)
 	{
 		if (!ChestBlock.isChestBlockedAt(level, pos))
 		{

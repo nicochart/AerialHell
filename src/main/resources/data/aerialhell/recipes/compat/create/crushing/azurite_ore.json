@@ -1,0 +1,32 @@
+{
+  "type": "create:crushing",
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": ["create"]
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "aerialhell:azurite_ore"
+    }
+  ],
+  "processingTime": 250,
+  "results": [
+    {
+      "item": "aerialhell:raw_azurite_crystal"
+    },
+    {
+      "chance": 0.75,
+      "item": "aerialhell:raw_azurite_crystal"
+    },
+    {
+      "chance": 0.75,
+      "item": "create:experience_nugget"
+    },
+    {
+      "chance": 0.125,
+      "item": "aerialhell:stellar_cobblestone"
+    }
+  ]
+}

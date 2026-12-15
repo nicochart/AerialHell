@@ -11,7 +11,7 @@ import java.util.function.Supplier;
 
 public class SingleIngredientCraftingRecipeDisplay extends SmeltingLikeRecipeDisplay
 {
-    private static final StationInfo CRAFTING_TABLE_STATION_INFO = new StationInfo(new TextureInfo(ResourceLocation.fromNamespaceAndPath(AerialHell.MODID, "textures/block/aerial_tree_crafting_table_top.png"), 16,16), "block.aerialhell.aerial_tree_crafting_table");
+    private static final StationInfo CRAFTING_TABLE_STATION_INFO = new StationInfo(new TextureInfo(new ResourceLocation(AerialHell.MODID, "textures/block/aerial_tree_crafting_table_top.png"), 16,16), "block.aerialhell.aerial_tree_crafting_table");
 
     public SingleIngredientCraftingRecipeDisplay(int lineIndex, Alignment alignment, float scale, Supplier<Item> ingredient, Supplier<ItemStack> result, boolean displayTooltip)
     {

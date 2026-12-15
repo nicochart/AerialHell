@@ -11,9 +11,9 @@ import org.jetbrains.annotations.NotNull;
 
 public class ReactorScreen extends AbstractContainerScreen<ReactorMenu>
 {
-    private static final ResourceLocation REACTOR_BACKGROUND = ResourceLocation.fromNamespaceAndPath(AerialHell.MODID, "textures/gui/container/reactor.png");
-    private static final ResourceLocation LIGHT_PROGRESS = ResourceLocation.fromNamespaceAndPath(AerialHell.MODID, "textures/gui/sprites/container/reactor/light_progress.png");
-    private static final ResourceLocation SHADOW_PROGRESS = ResourceLocation.fromNamespaceAndPath(AerialHell.MODID, "textures/gui/sprites/container/reactor/shadow_progress.png");
+    private static final ResourceLocation REACTOR_BACKGROUND = new ResourceLocation(AerialHell.MODID, "textures/gui/container/reactor.png");
+    private static final ResourceLocation LIGHT_PROGRESS = new ResourceLocation(AerialHell.MODID, "textures/gui/sprites/container/reactor/light_progress.png");
+    private static final ResourceLocation SHADOW_PROGRESS = new ResourceLocation(AerialHell.MODID, "textures/gui/sprites/container/reactor/shadow_progress.png");
 
     //progress zone
     private static final int CENTER_X = 88;
@@ -32,7 +32,7 @@ public class ReactorScreen extends AbstractContainerScreen<ReactorMenu>
 
     @Override protected void renderBg(@NotNull GuiGraphics pGuiGraphics, float pPartialTick, int pMouseX, int pMouseY)
     {
-        renderTransparentBackground(pGuiGraphics);
+        renderBackground(pGuiGraphics);
 
         int i = (this.width - this.imageWidth) / 2;
         int j = (this.height - this.imageHeight) / 2;

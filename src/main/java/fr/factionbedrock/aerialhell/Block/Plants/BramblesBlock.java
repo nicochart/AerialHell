@@ -43,7 +43,7 @@ public class BramblesBlock extends AerialHellTallGrassBlock
     	}
 	}
 
-	@Override public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {return hasSpreadableNeighbourPos(level, pos, state);}
+	@Override public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, boolean b) {return hasSpreadableNeighbourPos(level, pos, state);}
 
 	@Override public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state)
 	{

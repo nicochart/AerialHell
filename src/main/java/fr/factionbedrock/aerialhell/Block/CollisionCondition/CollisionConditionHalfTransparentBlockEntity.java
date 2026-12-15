@@ -26,7 +26,7 @@ public abstract class CollisionConditionHalfTransparentBlockEntity extends BaseE
         super(settings.isRedstoneConductor((state, blockGetter, pos) -> false).isSuffocating((state, blockGetter, pos) -> false).isViewBlocking((state, blockGetter, pos) -> true).isValidSpawn(Blocks::never));
     }
 
-    @Override protected RenderShape getRenderShape(BlockState pState) {return RenderShape.MODEL;}
+    @Override public RenderShape getRenderShape(BlockState pState) {return RenderShape.MODEL;}
 
     @Override public void entityInside(BlockState state, Level world, BlockPos pos, Entity entity)
     {
@@ -64,7 +64,7 @@ public abstract class CollisionConditionHalfTransparentBlockEntity extends BaseE
     }
 
     //copy from HalfTransparentBlock
-    @Override protected boolean skipRendering(BlockState state, BlockState adjacentBlockState, Direction side)
+    @Override public boolean skipRendering(BlockState state, BlockState adjacentBlockState, Direction side)
     {
         return adjacentBlockState.is(this) ? true : super.skipRendering(state, adjacentBlockState, side);
     }

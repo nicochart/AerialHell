@@ -16,8 +16,8 @@ import net.minecraft.world.entity.projectile.Fireball;
 
 public class FireballLikeProjectileRender<T extends Fireball> extends EntityRenderer<T>
 {
-    public static final ResourceLocation POISONBALL = ResourceLocation.fromNamespaceAndPath(AerialHell.MODID, "textures/entity/projectile/poisonball.png");
-    public static final ResourceLocation DIMENSION_SHATTERER_PROJECTILE = ResourceLocation.fromNamespaceAndPath(AerialHell.MODID, "textures/item/dimension_shatterer_projectile.png");
+    public static final ResourceLocation POISONBALL = new ResourceLocation(AerialHell.MODID, "textures/entity/projectile/poisonball.png");
+    public static final ResourceLocation DIMENSION_SHATTERER_PROJECTILE = new ResourceLocation(AerialHell.MODID, "textures/item/dimension_shatterer_projectile.png");
 
     public FireballLikeProjectileRender(EntityRendererProvider.Context context)
     {
@@ -48,8 +48,8 @@ public class FireballLikeProjectileRender<T extends Fireball> extends EntityRend
         else /*if (entity instanceof DimensionShattererProjectileEntity)*/ {return DIMENSION_SHATTERER_PROJECTILE;}
     }
 
-    private static void vertex(VertexConsumer vertexConsumer, PoseStack.Pose matrixStack, int packedLight, float x, int y, int u, int v)
+    private static void vertex(VertexConsumer vertexConsumer, PoseStack.Pose pose, int packedLight, float x, int y, int u, int v)
     {
-        vertexConsumer.addVertex(matrixStack, x - 0.5F, (float)y - 0.25F, 0.0F).setColor(-1).setUv((float)u, (float)v).setOverlay(OverlayTexture.NO_OVERLAY).setLight(packedLight).setNormal(matrixStack, 0.0F, 1.0F, 0.0F);
+        vertexConsumer.vertex(pose.pose(), x - 0.5F, (float)y - 0.25F, 0.0F).color(255, 255, 255, 255).uv((float)u, (float)v).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight).normal(pose.normal(), 0.0F, 1.0F, 0.0F).endVertex();
     }
 }

@@ -1,0 +1,19 @@
+{
+  "type": "create:haunting",
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": ["create"]
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "aerialhell:stellar_grass_ball"
+    }
+  ],
+  "results": [
+    {
+      "item": "aerialhell:shadow_grass_ball"
+    }
+  ]
+}

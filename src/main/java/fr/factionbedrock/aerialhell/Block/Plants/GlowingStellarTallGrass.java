@@ -3,6 +3,7 @@ package fr.factionbedrock.aerialhell.Block.Plants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -26,7 +27,7 @@ public class GlowingStellarTallGrass extends AerialHellTallGrassBlock
 		if (!world.isClientSide && !state.getValue(LIT)) {world.setBlock(pos, state.setValue(LIT, true), 3);}
 	}
 
-	@Override public InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hitResult)
+	@Override public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult)
 	{
 		if (player.getMainHandItem().isEmpty() && !state.getValue(LIT))
 		{
@@ -45,7 +46,7 @@ public class GlowingStellarTallGrass extends AerialHellTallGrassBlock
 
 	@Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> state) {state.add(LIT);}
 
-	@Override public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {return hasSpreadableNeighbourPos(level, pos, state);}
+	@Override public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, boolean b) {return hasSpreadableNeighbourPos(level, pos, state);}
 
 	@Override public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state)
 	{

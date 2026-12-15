@@ -50,10 +50,10 @@ public class SandySheepEntity extends AerialHellAnimalEntity
         return super.isFood(stack) || stack.getItem() == AerialHellItems.STELLAR_WHEAT;
     }
 
-    @Override protected void defineSynchedData(SynchedEntityData.Builder builder)
+    @Override protected void defineSynchedData()
     {
-        super.defineSynchedData(builder);
-        builder.define(SHEARED, false);
+        super.defineSynchedData();
+        this.entityData.define(SHEARED, false);
     }
 
     public static AttributeSupplier.Builder registerAttributes()

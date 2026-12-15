@@ -1,19 +1,16 @@
 package fr.factionbedrock.aerialhell.Client.Packet;
 
 import fr.factionbedrock.aerialhell.AerialHell;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.fabricmc.fabric.api.networking.v1.FabricPacket;
+import net.fabricmc.fabric.api.networking.v1.PacketType;
+import net.minecraft.network.FriendlyByteBuf;
 
-public record AerialHellData(String name, int age) implements CustomPacketPayload
+public record AerialHellData(String name, int age) implements FabricPacket
 {
-    public static final CustomPacketPayload.Type<AerialHellData> ID = new CustomPacketPayload.Type<>(AerialHell.id("data"));
+    public static final PacketType<AerialHellData> ID = PacketType.create(AerialHell.id("data"), AerialHellData::new);
 
-    public static final StreamCodec<RegistryFriendlyByteBuf, AerialHellData> CODEC = StreamCodec.composite(
-            ByteBufCodecs.STRING_UTF8, AerialHellData::name,
-            ByteBufCodecs.VAR_INT, AerialHellData::age,
-            AerialHellData::new);
+    public AerialHellData(FriendlyByteBuf buf) {this(buf.readUtf(), buf.readVarInt());}
 
-    @Override public Type<? extends CustomPacketPayload> type() {return ID;}
+    @Override public void write(FriendlyByteBuf buf) {buf.writeUtf(this.name); buf.writeVarInt(this.age);}
+    @Override public PacketType<?> getType() {return ID;}
 }

@@ -2,7 +2,6 @@ package fr.factionbedrock.aerialhell.Entity.Projectile;
 
 import fr.factionbedrock.aerialhell.Registry.Entities.AerialHellEntities;
 import fr.factionbedrock.aerialhell.Util.EntityHelper;
-import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -28,12 +27,12 @@ public class PoisonballEntity extends Fireball
 
 	public PoisonballEntity(Level level, double x, double y, double z, double accX, double accY, double accZ)
 	{
-		super(AerialHellEntities.POISONBALL, x, y, z, new Vec3(accX, accY, accZ), level);
+		super(AerialHellEntities.POISONBALL, x, y, z, accX, accY, accZ, level);
 	}
 
 	public PoisonballEntity(Level level, LivingEntity shooter, double accX, double accY, double accZ)
 	{
-		super(AerialHellEntities.POISONBALL, shooter, new Vec3(accX, accY, accZ), level);
+		super(AerialHellEntities.POISONBALL, shooter, accX, accY, accZ, level);
 	}
 
 	@Override public boolean fireImmune() {return true;}
@@ -55,10 +54,10 @@ public class PoisonballEntity extends Fireball
 				{
 					entity.setDeltaMovement(this.getDeltaMovement().x * 0.3, entity.getDeltaMovement().y + 0.1, this.getDeltaMovement().z * 0.3);
 				}
-				else //TODO
+				else
 				{
 					ItemStack activeItemStack = livingEntity.getUseItem();
-					//activeItemStack.hurtAndBreak(1, livingEntity, p -> p.broadcastBreakEvent(activeItemStack.getEquipmentSlot()));
+					activeItemStack.hurtAndBreak(1, livingEntity, p -> p.broadcastBreakEvent(livingEntity.getUsedItemHand()));
 					this.level().playSound((Player)null, entity.blockPosition(), SoundEvents.SHIELD_BREAK, SoundSource.PLAYERS, 1.0F, 0.8F + this.level().random.nextFloat() * 0.4F);
 				}
 				if (!this.level().isClientSide()) {livingEntity.addEffect(new MobEffectInstance(MobEffects.POISON, 160, 0));}
@@ -67,14 +66,14 @@ public class PoisonballEntity extends Fireball
 		this.discard();
 	}
 
-	@Override protected void defineSynchedData(SynchedEntityData.Builder builder) {super.defineSynchedData(builder);}
+	@Override protected void defineSynchedData() {super.defineSynchedData();}
 
 	@Override public void tick()
 	{
 		Entity entity = this.getOwner();
 		if (this.level().isClientSide() || (entity == null || !entity.isRemoved()) && this.level().hasChunkAt(this.blockPosition()))
 		{
-			HitResult hitResult = ProjectileUtil.getHitResultOnMoveVector(this, this::canHitEntity, this.getClipType());
+			HitResult hitResult = ProjectileUtil.getHitResultOnMoveVector(this, this::canHitEntity);
 			if (hitResult.getType() != HitResult.Type.MISS)
 			{
 				this.onHit(hitResult);
@@ -84,7 +83,7 @@ public class PoisonballEntity extends Fireball
 			double d0 = this.getX() + movement.x; double d1 = this.getY() + movement.y; double d2 = this.getZ() + movement.z;
 			ProjectileUtil.rotateTowardsMovement(this, 0.2F);
 
-			this.setDeltaMovement(this.getDeltaMovement().add(this.getDeltaMovement().normalize().scale(this.accelerationPower)).scale(this.getInertia()));
+			this.setDeltaMovement(movement.add(this.xPower, this.yPower, this.zPower));
 			this.setPos(d0, d1, d2);
 		}
 		else {this.discard(); return;}

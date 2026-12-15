@@ -1,6 +1,6 @@
 package fr.factionbedrock.aerialhell.Block.Plants.Bushes;
 
-import com.mojang.serialization.MapCodec;
+
 import fr.factionbedrock.aerialhell.Registry.AerialHellBlocks;
 import fr.factionbedrock.aerialhell.Registry.AerialHellItems;
 import net.minecraft.core.BlockPos;
@@ -10,7 +10,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -27,11 +26,9 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
-import org.jetbrains.annotations.NotNull;
 
 public class AerialBerryBushBlock extends BushBlock implements BonemealableBlock
 {
-    public static final MapCodec<AerialBerryBushBlock> CODEC = simpleCodec(AerialBerryBushBlock::new);
 	public static final IntegerProperty AGE = BlockStateProperties.AGE_3;
 	
 	public AerialBerryBushBlock(BlockBehaviour.Properties settings)
@@ -39,8 +36,6 @@ public class AerialBerryBushBlock extends BushBlock implements BonemealableBlock
         super(settings);
         this.registerDefaultState(this.stateDefinition.any().setValue(AGE, 0));
     }
-
-    @Override protected @NotNull MapCodec<? extends AerialBerryBushBlock> codec() {return CODEC;}
 
     @Override
     public void randomTick(BlockState state, ServerLevel world, BlockPos pos, RandomSource rand)
@@ -60,16 +55,11 @@ public class AerialBerryBushBlock extends BushBlock implements BonemealableBlock
         return floor.is(AerialHellBlocks.STELLAR_GRASS_BLOCK) || floor.is(AerialHellBlocks.CHISELED_STELLAR_GRASS_BLOCK);
     }
 
-    @Override protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit)
+    @Override public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit)
     {
         int age = state.getValue(AGE);
-        return age != 3 && stack.is(Items.BONE_MEAL) ? ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION : super.useItemOn(stack, state, world, pos, player, hand, hit);
-    }
-
-    @Override protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit)
-    {
-        int age = state.getValue(AGE);
-        if (age > 1)
+        if (age != 3 && player.getItemInHand(hand).is(Items.BONE_MEAL)) {return InteractionResult.PASS;}
+        else if (age > 1)
         {
             int j = 1 + world.random.nextInt(2);
             popResource(world, pos, new ItemStack(AerialHellItems.AERIAL_BERRY, j + (age == 3 ? 1 : 0)));
@@ -79,12 +69,12 @@ public class AerialBerryBushBlock extends BushBlock implements BonemealableBlock
             world.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, blockState));
             return InteractionResult.sidedSuccess(world.isClientSide);
         }
-        else {return super.useWithoutItem(state, world, pos, player, hit);}
+        else {return super.use(state, world, pos, player, hand, hit);}
     }
 
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {builder.add(AGE);}
 
-    @Override public boolean isValidBonemealTarget(LevelReader world, BlockPos pos, BlockState state) {return state.getValue(AGE) < 3;}
+    @Override public boolean isValidBonemealTarget(LevelReader world, BlockPos pos, BlockState state, boolean isClient) {return state.getValue(AGE) < 3;}
 
     @Override public boolean isBonemealSuccess(Level world, RandomSource random, BlockPos pos, BlockState state) {return true;}
 

@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.state.properties.WoodType;
 
 public class AerialHellStandingSignBlock extends StandingSignBlock
 {
-	public AerialHellStandingSignBlock(BlockBehaviour.Properties settings, WoodType woodType) {super(woodType, settings);}
+	public AerialHellStandingSignBlock(BlockBehaviour.Properties settings, WoodType woodType) {super(settings, woodType);}
 
 	@Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {return new AerialHellSignBlockEntity(pos, state);}
 }

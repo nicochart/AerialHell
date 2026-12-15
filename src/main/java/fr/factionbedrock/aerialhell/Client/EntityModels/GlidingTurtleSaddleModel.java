@@ -38,8 +38,9 @@ public class GlidingTurtleSaddleModel extends EntityModel<GlidingTurtleEntity>
 
 	}
 
-	@Override public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int tint)
+	@Override
+	public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha)
 	{
-		this.saddle.render(poseStack, vertexConsumer, packedLight, packedOverlay, tint);
+		this.saddle.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
 	}
 }

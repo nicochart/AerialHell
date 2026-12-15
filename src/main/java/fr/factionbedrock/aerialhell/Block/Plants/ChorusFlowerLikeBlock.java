@@ -53,7 +53,7 @@ public class ChorusFlowerLikeBlock extends ChorusFlowerBlock
         return state;
     }
 
-    @Override protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor world, BlockPos pos, BlockPos neighborPos)
+    @Override public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor world, BlockPos pos, BlockPos neighborPos)
     {
         BlockState newState = super.updateShape(state, direction, neighborState, world, pos, neighborPos);
         if (direction.getAxis().isHorizontal()) {newState = newState.setValue(PipeBlock.PROPERTY_BY_DIRECTION.get(direction), neighborState.is(this.plant));}

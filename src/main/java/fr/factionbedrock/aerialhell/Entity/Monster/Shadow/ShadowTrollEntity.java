@@ -155,10 +155,10 @@ public class ShadowTrollEntity extends Monster implements ShadowMisleadableEntit
         super.doPush(entityIn);
     }
     
-    @Override protected void defineSynchedData(SynchedEntityData.Builder builder)
+    @Override protected void defineSynchedData()
     {
-        super.defineSynchedData(builder);
-        builder.define(DISAPPEARING, false);
+        super.defineSynchedData();
+        this.entityData.define(DISAPPEARING, false);
     }
     
     @Override public void addAdditionalSaveData(CompoundTag valueOutput)

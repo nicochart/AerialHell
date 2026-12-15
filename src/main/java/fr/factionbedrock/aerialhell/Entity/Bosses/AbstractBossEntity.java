@@ -9,7 +9,6 @@ import fr.factionbedrock.aerialhell.Registry.AerialHellMobEffects;
 import fr.factionbedrock.aerialhell.Util.EntityHelper;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -121,7 +120,7 @@ public abstract class AbstractBossEntity extends AbstractActivableEntity impleme
 		Entity entity = damageSource.getEntity();
 		if (entity instanceof LivingEntity livingentity)
 		{
-			if (!damageSource.is(DamageTypeTags.NO_ANGER) && (!damageSource.is(DamageTypes.WIND_CHARGE) || !this.getType().is(EntityTypeTags.NO_ANGER_FROM_WIND_CHARGE))) {this.setLastHurtByMob(livingentity);}
+			if (!damageSource.is(DamageTypeTags.NO_ANGER)) {this.setLastHurtByMob(livingentity);}
 		}
 	}
 
@@ -229,7 +228,7 @@ public abstract class AbstractBossEntity extends AbstractActivableEntity impleme
 	public boolean tryApplyingKnockback(DamageSource damageSource)
 	{
 		Entity sourceEntity = damageSource.getEntity();
-		if (sourceEntity != null && !damageSource.is(DamageTypeTags.NO_KNOCKBACK))
+		if (sourceEntity != null && !damageSource.is(DamageTypeTags.IS_EXPLOSION))
 		{
 			double xKb = sourceEntity.getX() - this.getX();
 
@@ -245,12 +244,12 @@ public abstract class AbstractBossEntity extends AbstractActivableEntity impleme
 		return false;
 	}
 
-	@Override protected void defineSynchedData(SynchedEntityData.Builder builder)
+	@Override protected void defineSynchedData()
 	{
-		super.defineSynchedData(builder);
-		builder.define(BOSS_DIFFICULTY, 0);
-		builder.define(PHASE, 0);
-		builder.define(ATTACK_TARGET_ID, 0);
+		super.defineSynchedData();
+		this.entityData.define(BOSS_DIFFICULTY, 0);
+		this.entityData.define(PHASE, 0);
+		this.entityData.define(ATTACK_TARGET_ID, 0);
 	}
 
 	public void setDifficulty(int difficulty) {this.entityData.set(BOSS_DIFFICULTY, difficulty);}
@@ -404,7 +403,7 @@ public abstract class AbstractBossEntity extends AbstractActivableEntity impleme
 			if (level.getGameRules().getBoolean(GameRules.RULE_DOENTITYDROPS))
 			{
 				ItemStack itemstack = new ItemStack(boat.getDropItem());
-				itemstack.set(DataComponents.CUSTOM_NAME, this.getCustomName());
+				itemstack.setHoverName(this.getCustomName());
 				this.spawnAtLocation(itemstack);
 			}
 		}
@@ -564,7 +563,7 @@ public abstract class AbstractBossEntity extends AbstractActivableEntity impleme
 		}
 	}
 
-	@Override protected void dropCustomDeathLoot(ServerLevel level, DamageSource damageSource, boolean p_33576_)
+	@Override protected void dropCustomDeathLoot(DamageSource damageSource, int looting, boolean recentlyHit)
 	{
 		if (this.getTrophy() != null)
 		{
@@ -578,5 +577,5 @@ public abstract class AbstractBossEntity extends AbstractActivableEntity impleme
 	@Override public double getMinDistanceToActivate() {return 8;}
 	@Override public double getMinDistanceToDeactivate() {return 48;}
 	@Override public boolean removeWhenFarAway(double distanceToClosestPlayer) {return false;}
-	@Override public boolean canChangeDimensions(Level source, Level dest) {return false;}
+	@Override public boolean canChangeDimensions() {return false;}
 }

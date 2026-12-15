@@ -11,6 +11,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import org.jetbrains.annotations.Nullable;
+import static fr.factionbedrock.aerialhell.AerialHell.MODID;
 
 public class AerialHellCreativeModeTabs
 {

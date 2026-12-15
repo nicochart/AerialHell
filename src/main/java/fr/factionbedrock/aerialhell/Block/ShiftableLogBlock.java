@@ -37,8 +37,9 @@ public class ShiftableLogBlock extends RotatedPillarBlock
     {
         if (beforeState.getBlock() instanceof ShiftableLogBlock beforeLogBlock)
         {
-            if (beforeLogBlock.getShiftedVariant().get() instanceof ShiftableLogBlock nextLogBlock)
+            if (beforeLogBlock.getShiftedVariant().get() instanceof ShiftableLogBlock)
             {
+                ShiftableLogBlock nextLogBlock = (ShiftableLogBlock) beforeLogBlock.getShiftedVariant().get();
                 return nextLogBlock.defaultBlockState().setValue(AXIS, beforeState.getValue(AXIS));
             }
             return beforeLogBlock.getShiftedVariant().get().defaultBlockState();

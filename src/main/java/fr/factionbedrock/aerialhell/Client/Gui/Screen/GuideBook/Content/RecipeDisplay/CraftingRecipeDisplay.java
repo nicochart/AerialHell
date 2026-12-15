@@ -17,7 +17,7 @@ import java.util.function.Supplier;
 
 public record CraftingRecipeDisplay(int lineIndex, Alignment alignment, float scale, Ingredients ingredients, Supplier<ItemStack> result, boolean displayTooltip) implements PageElement
 {
-    private static final TextureInfo CRAFTING_GRID_TEXTURE = new TextureInfo(ResourceLocation.fromNamespaceAndPath(AerialHell.MODID, "textures/gui/guide_book/recipe/crafting_grid_display.png"), 82, 37);
+    private static final TextureInfo CRAFTING_GRID_TEXTURE = new TextureInfo(new ResourceLocation(AerialHell.MODID, "textures/gui/guide_book/recipe/crafting_grid_display.png"), 82, 37);
 
     @Override public void render(Font font, GuiGraphics graphics, float scale, List<Line> lines, int bookLeft, int bookTop, int mouseX, int mouseY)
     {

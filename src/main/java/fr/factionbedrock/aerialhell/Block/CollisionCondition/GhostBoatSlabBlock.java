@@ -9,7 +9,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -23,7 +22,7 @@ public class GhostBoatSlabBlock extends SlabBlock
 {
 	public GhostBoatSlabBlock(BlockBehaviour.Properties settings)
 	{
-		super(settings.isValidSpawn(Blocks::never));
+		super(settings.isValidSpawn((state, blockGetter, blockPos, entityType) -> false));
 		this.registerDefaultState(this.defaultBlockState());
 	}
 
@@ -65,7 +64,7 @@ public class GhostBoatSlabBlock extends SlabBlock
 
 	@Override public VoxelShape getVisualShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {return Shapes.empty();}
 
-	@Override protected boolean skipRendering(BlockState state, BlockState adjacentBlockState, Direction direction)
+	@Override public boolean skipRendering(BlockState state, BlockState adjacentBlockState, Direction direction)
 	{
 		if (!state.is(AerialHellBlocks.GHOST_BOAT_SLAB)) {return super.skipRendering(state, adjacentBlockState, direction);}
 

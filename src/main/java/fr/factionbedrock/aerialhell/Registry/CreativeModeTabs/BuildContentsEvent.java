@@ -3,6 +3,7 @@ package fr.factionbedrock.aerialhell.Registry.CreativeModeTabs;
 import fr.factionbedrock.aerialhell.Registry.AerialHellItems;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.*;
 
 public class BuildContentsEvent
 {

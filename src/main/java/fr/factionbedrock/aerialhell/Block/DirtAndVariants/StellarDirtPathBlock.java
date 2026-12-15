@@ -19,7 +19,7 @@ public class StellarDirtPathBlock extends DirtPathBlock
 		return !this.defaultBlockState().canSurvive(context.getLevel(), context.getClickedPos()) ? Block.pushEntitiesUp(this.defaultBlockState(), AerialHellBlocks.STELLAR_DIRT.defaultBlockState(), context.getLevel(), context.getClickedPos()) : super.getStateForPlacement(context);
 	}
 
-	@Override protected void tick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random)
+	@Override public void tick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random)
 	{
 		StellarFarmBlock.turnToStellarDirt(null, state, world, pos);
 	}

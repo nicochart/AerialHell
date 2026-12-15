@@ -50,7 +50,8 @@ public class GhostBoatFenceBlock extends FenceBlock
 	{
 		if (context instanceof EntityCollisionContext entityCollisionContext && entityCollisionContext.getEntity() != null && !canEntityCollide(entityCollisionContext.getEntity()))
 		{
-			return CollisionConditionHalfTransparentBlock.EMPTY_SHAPE;
+			Entity entity = ((EntityCollisionContext)context).getEntity();
+			if (canEntityCollide(entity)) {return super.getCollisionShape(state, blockGetter, pos, context);}
 		}
 		return super.getCollisionShape(state, blockGetter, pos, context);
 	}

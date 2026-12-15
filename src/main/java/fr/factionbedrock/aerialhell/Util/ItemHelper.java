@@ -1,5 +1,6 @@
 package fr.factionbedrock.aerialhell.Util;
 
+
 import com.google.common.collect.Maps;
 import fr.factionbedrock.aerialhell.AerialHell;
 import fr.factionbedrock.aerialhell.Item.AerialHellItem;
@@ -10,29 +11,22 @@ import fr.factionbedrock.aerialhell.Registry.AerialHellMobEffects;
 import fr.factionbedrock.aerialhell.Registry.Misc.AerialHellTags;
 import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
-import net.minecraft.core.Holder;
 import net.minecraft.core.RegistryAccess;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.alchemy.Potion;
-import net.minecraft.world.item.alchemy.PotionContents;
-import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.item.alchemy.PotionUtils;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.ItemEnchantments;
-import net.minecraft.world.level.block.Block;
+import net.minecraft.world.item.enchantment.EnchantmentCategory;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.item.enchantment.EnchantmentInstance;
 
 import java.util.List;
 import java.util.Map;
@@ -64,17 +58,7 @@ public class ItemHelper
 
     public static int getItemMiningLevel(Item item)
     {
-        if (item instanceof DiggerItem toolItem)
-        {
-            Tier toolMaterial = toolItem.getTier();
-            TagKey<Block> incorrectTag = toolMaterial.getIncorrectBlocksForDrops();
-            if (incorrectTag == BlockTags.INCORRECT_FOR_WOODEN_TOOL) {return 0;}
-            else if (incorrectTag == BlockTags.INCORRECT_FOR_STONE_TOOL) {return 1;}
-            else if (incorrectTag == BlockTags.INCORRECT_FOR_IRON_TOOL) {return 2;}
-            else if (incorrectTag == BlockTags.INCORRECT_FOR_DIAMOND_TOOL) {return 3;}
-            else if (incorrectTag == BlockTags.INCORRECT_FOR_NETHERITE_TOOL) {return 4;}
-        }
-        return 0;
+        return item instanceof DiggerItem ? ((DiggerItem)item).getTier().getLevel() : 0;
     }
 
     public static int countItemStacksMatching(Iterable<ItemStack> itemStackList, Predicate<ItemStack> condition)
@@ -214,19 +198,18 @@ public class ItemHelper
         return sb.toString().trim();
     }
 
-    public static ItemStack createPotionItemStack(Holder<Potion> potion)
+    public static ItemStack createPotionItemStack(Potion potion)
     {
-        ItemStack stack = new ItemStack(Items.POTION);
-        stack.set(DataComponents.POTION_CONTENTS, new PotionContents(potion));
-        return stack;
+        return PotionUtils.setPotion(new ItemStack(Items.POTION), potion);
     }
 
-    public static ItemStack createEnchantedBookItemStack(ResourceKey<Enchantment> enchantment, int amplifier, RegistryAccess registryAccess)
+    //1.21.1 puts resonators in the enchantable/bow tag
+    public static boolean isResonatorBowEnchantment(EnchantmentCategory category, ItemStack stack) {return category == EnchantmentCategory.BOW && stack.is(AerialHellTags.Items.RESONATORS);}
+
+    public static ItemStack createEnchantedBookItemStack(Enchantment enchantment, int level, RegistryAccess registryAccess)
     {
         ItemStack stack = new ItemStack(Items.ENCHANTED_BOOK);
-        ItemEnchantments.Mutable enchantments = new ItemEnchantments.Mutable(ItemEnchantments.EMPTY);
-        enchantments.set(registryAccess.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(enchantment), amplifier);
-        stack.set(DataComponents.STORED_ENCHANTMENTS, enchantments.toImmutable());
+        EnchantedBookItem.addEnchantment(stack, new EnchantmentInstance(enchantment, level));
         return stack;
     }
 }

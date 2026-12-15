@@ -19,21 +19,21 @@ public interface ExtraHoverTextItem
 {
     Item getSelf();
 
-    default void appendOptionalDescriptionsHoverText(Item.TooltipContext context, List<Component> tooltipAdder)
+    default void appendOptionalDescriptionsHoverText(List<Component> tooltipAdder)
     {
         this.getOptionalItemDescription(1).ifPresent(description -> tooltipAdder.add(description.withStyle(ChatFormatting.GRAY)));
         this.getOptionalItemDescription(2).ifPresent(description -> tooltipAdder.add(description.withStyle(ChatFormatting.GRAY)));
         this.getOptionalItemDescription(3).ifPresent(description -> tooltipAdder.add(description.withStyle(ChatFormatting.GRAY)));
     }
 
-    default void appendOptionalDescriptionHoverText(Item.TooltipContext context, List<Component> tooltipAdder, String key, ChatFormatting formatting)
+    default void appendOptionalDescriptionHoverText(List<Component> tooltipAdder, String key, ChatFormatting formatting)
     {
         this.getOptionalDescription(key).ifPresent(description -> tooltipAdder.add(description.withStyle(formatting)));
     }
 
-    default void appendAbilityDescriptionHoverText(Player player, Item.TooltipContext context, List<Component> tooltipAdder) {}
+    default void appendAbilityDescriptionHoverText(Player player, List<Component> tooltipAdder) {}
 
-    default void appendReactorMenuHoverText(Player player, Item.TooltipContext context, List<Component> tooltipAdder)
+    default void appendReactorMenuHoverText(Player player, List<Component> tooltipAdder)
     {
         if (player != null && player.containerMenu instanceof ReactorMenu reactorMenu)
         {
@@ -50,7 +50,7 @@ public interface ExtraHoverTextItem
         }
     }
 
-    default void appendOptionalItemHoverText(Player player, Item.TooltipContext context, List<Component> tooltipAdder, String suffix, Predicate<AbstractContainerMenu> condition)
+    default void appendOptionalItemHoverText(Player player, List<Component> tooltipAdder, String suffix, Predicate<AbstractContainerMenu> condition)
     {
         if (player != null && condition.test(player.containerMenu))
         {

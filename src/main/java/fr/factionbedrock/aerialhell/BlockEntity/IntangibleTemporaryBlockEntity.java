@@ -41,16 +41,16 @@ public class IntangibleTemporaryBlockEntity extends BlockEntity
     public void resetTickCount() {this.tickCount = 0;}
     public int getTickCount() {return tickCount;}
 
-    @Override protected void saveAdditional(CompoundTag nbt, HolderLookup.Provider registryLookup)
+    @Override protected void saveAdditional(CompoundTag nbt)
     {
-        super.saveAdditional(nbt, registryLookup);
+        super.saveAdditional(nbt);
         nbt.put("beforeState", NbtUtils.writeBlockState(beforeState == null ? Blocks.AIR.defaultBlockState() : beforeState));
         nbt.putInt("tickCount", tickCount);
     }
 
-    @Override protected void loadAdditional(CompoundTag nbt, HolderLookup.Provider registryLookup)
+    @Override public void load(CompoundTag nbt)
     {
-        super.loadAdditional(nbt, registryLookup);
+        super.load(nbt);
         HolderLookup<Block> blockGetter = this.getLevel() != null ? this.getLevel().holderLookup(Registries.BLOCK) : BuiltInRegistries.BLOCK.asLookup();
         this.beforeState = NbtUtils.readBlockState(blockGetter, nbt.getCompound("beforeState"));
         this.tickCount = nbt.getInt("tickCount");

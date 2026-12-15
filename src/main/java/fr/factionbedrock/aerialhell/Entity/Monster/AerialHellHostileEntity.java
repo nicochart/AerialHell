@@ -41,7 +41,7 @@ public abstract class AerialHellHostileEntity extends Monster
 
     public static boolean canHostileEntitySpawn(EntityType<? extends Monster> type, ServerLevelAccessor worldIn, MobSpawnType reason, BlockPos pos, RandomSource randomIn)
     {
-        if (MobSpawnType.isSpawner(reason))
+        if (reason == MobSpawnType.SPAWNER)
         {
             return checkSpawnerSpawnRules(type, worldIn, reason, pos, randomIn);
         }

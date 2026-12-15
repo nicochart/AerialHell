@@ -138,7 +138,7 @@ public class AerialHellItemAbilities
 
     private static final ActionModule LIFT_OFF = ActionModule.onItemOwner((itemOwner) -> itemOwner.setDeltaMovement(itemOwner.getDeltaMovement().add(0, 2.0F, 0)));
 
-    private static final ActionModule IGNITE_OTHER = ActionModule.onOther((otherEntity) -> otherEntity.igniteForSeconds(5));
+    private static final ActionModule IGNITE_OTHER = ActionModule.onOther((otherEntity) -> otherEntity.setSecondsOnFire(5));
 
     private static final SideEffectModule.Cooldown NETHERIAN_KING_SWORD_COOLDOWN = SideEffectModule.Cooldown.builder().of(((itemOwner) -> EntityHelper.hasFullArsonistStuff(itemOwner) ? 300 : 600));
 
@@ -181,7 +181,7 @@ public class AerialHellItemAbilities
     private static final ActionModule.Sound GENERIC_EAT_SOUND = new ActionModule.Sound((itemOwner) -> new PlaySoundHelper(SoundEvents.GENERIC_EAT, 1.0F, 0.5F + itemOwner.getRandom().nextFloat()));
     private static final ActionModule.Sound GENERIC_EXTINGUISH_FIRE_SOUND = new ActionModule.Sound((itemOwner) -> new PlaySoundHelper(SoundEvents.GENERIC_EXTINGUISH_FIRE, 1.0F, 0.5F + itemOwner.getRandom().nextFloat()));
     private static final ActionModule.Sound CREEPER_PRIMED_SOUND = new ActionModule.Sound((itemOwner) -> new PlaySoundHelper(SoundEvents.CREEPER_PRIMED, 1.0F, 0.2F + itemOwner.getRandom().nextFloat()));
-    private static final ActionModule.Sound GENERIC_EXPLODE_SOUND = new ActionModule.Sound((itemOwner) -> new PlaySoundHelper(SoundEvents.GENERIC_EXPLODE.value(), 1.0F, 0.5F + itemOwner.getRandom().nextFloat()));
+    private static final ActionModule.Sound GENERIC_EXPLODE_SOUND = new ActionModule.Sound((itemOwner) -> new PlaySoundHelper(SoundEvents.GENERIC_EXPLODE, 1.0F, 0.5F + itemOwner.getRandom().nextFloat()));
     private static final ActionModule.Sound GLASS_BREAK_SOUND = new ActionModule.Sound((itemOwner) -> new PlaySoundHelper(SoundEvents.GLASS_BREAK, 1.0F, 0.25F + 0.5F * itemOwner.getRandom().nextFloat()));
     private static final ActionModule.Sound PARROT_IMITATE_MAGMA_CUBE_SOUND = new ActionModule.Sound((itemOwner) -> new PlaySoundHelper(SoundEvents.PARROT_IMITATE_MAGMA_CUBE, 1.0F, 0.5F + itemOwner.getRandom().nextFloat()));
     private static final ActionModule.Sound SHURIKEN_SHOOT_SOUND = new ActionModule.Sound((itemOwner) -> new PlaySoundHelper(AerialHellSoundEvents.ENTITY_SHURIKEN_SHOOT, 1.0F, 1.0F / (itemOwner.getRandom().nextFloat() * 0.4F + 0.8F)));

@@ -21,7 +21,7 @@ public class BiomeShifterOreBlock extends BiomeShifterBlock
 
     //copy of net.minecraft.block.ExperienceDroppingBlock class
     @Override
-    protected void spawnAfterBreak(BlockState state, ServerLevel world, BlockPos pos, ItemStack tool, boolean dropExperience)
+    public void spawnAfterBreak(BlockState state, ServerLevel world, BlockPos pos, ItemStack tool, boolean dropExperience)
     {
         if (dropExperience)
         {

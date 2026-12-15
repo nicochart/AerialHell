@@ -40,5 +40,5 @@ public class ShadowBarsBlock extends IronBarsBlock
         return super.getShape(state, world, pos, context);
     }
 
-    @Override public boolean isPathfindable(BlockState state, PathComputationType type) {return true;}
+    @Override public boolean isPathfindable(BlockState state, BlockGetter worldIn, BlockPos pos, PathComputationType type) {return true;}
 }

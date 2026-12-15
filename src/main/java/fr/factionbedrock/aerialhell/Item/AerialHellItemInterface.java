@@ -7,12 +7,12 @@ import fr.factionbedrock.aerialhell.Item.Ability.*;
 import fr.factionbedrock.aerialhell.Item.Material.AerialHellToolMaterial;
 import fr.factionbedrock.aerialhell.Item.Material.AttributeEntry;
 import fr.factionbedrock.aerialhell.Item.Material.AttributeEntryList;
+import fr.factionbedrock.aerialhell.Util.EntityHelper;
 import net.minecraft.ChatFormatting;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.component.DataComponentType;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -93,14 +93,14 @@ public interface AerialHellItemInterface extends ExtraHoverTextItem
 	{
 		ItemStack heldItemStack = player.getItemInHand(hand);
 		boolean used = false;
-		if (this.abilitySelector() != null) {used = this.abilitySelector().tryUseAbility(new AbilityUseSituation.OnUse(heldItemStack, player, LivingEntity.getSlotForHand(hand)));}
+		if (this.abilitySelector() != null) {used = this.abilitySelector().tryUseAbility(new AbilityUseSituation.OnUse(heldItemStack, player, EntityHelper.getSlotForHand(hand)));}
 		if (used && this.maxUseDuration() != 0) {player.startUsingItem(hand);}
 		return used ? InteractionResultHolder.consume(heldItemStack) : superReference.use(level, player, hand);
 	}
 
-	default int ahGetUseDuration(ItemStack itemStack, LivingEntity user, SuperGetUseDurationReference superReference)
+	default int ahGetUseDuration(ItemStack itemStack, SuperGetUseDurationReference superReference)
 	{
-		int vanillaUseDuration = superReference.getUseDuration(itemStack, user);
+		int vanillaUseDuration = superReference.getUseDuration(itemStack);
 		return vanillaUseDuration > 0 ? vanillaUseDuration : this.maxUseDuration();
 	}
 
@@ -113,7 +113,7 @@ public interface AerialHellItemInterface extends ExtraHoverTextItem
 	//applying releaseUsing tool ability modules
 	default void ahReleaseUsing(ItemStack itemStack, Level level, LivingEntity itemOwner, int remainingTime)
 	{
-		int ticksUsed = this.getSelf().getUseDuration(itemStack, itemOwner) - remainingTime;
+		int ticksUsed = this.getSelf().getUseDuration(itemStack) - remainingTime;
 		boolean used = false;
 		if (this.abilitySelector() != null) {used = this.abilitySelector().tryUseAbility(new AbilityUseSituation.OnReleaseUsing(itemStack, itemOwner, new UsingItemUseSituationInfo(ticksUsed)));}
 	}
@@ -138,7 +138,7 @@ public interface AerialHellItemInterface extends ExtraHoverTextItem
 		if (this.abilitySelector() != null) {this.abilitySelector().tryUseAbility(new AbilityUseSituation.OnMining(itemStack, itemOwner, miningInfo));}
 	}
 
-	@Override default void appendAbilityDescriptionHoverText(Player player, Item.TooltipContext context, List<Component> tooltipAdder)
+	@Override default void appendAbilityDescriptionHoverText(Player player, List<Component> tooltipAdder)
 	{
 		if (!player.level().isClientSide() || this.abilitySelector() == null) {return;}
 
@@ -165,14 +165,14 @@ public interface AerialHellItemInterface extends ExtraHoverTextItem
 		for (String descId : descIds)
 		{
 			if (descId.isEmpty()) {continue;}
-			this.appendOptionalDescriptionHoverText(context, tooltipAdder, "ability.aerialhell."+descId+".desc", ChatFormatting.GRAY);
-			this.appendOptionalDescriptionHoverText(context, tooltipAdder, "ability.aerialhell."+descId+".desc_2", ChatFormatting.GRAY);
-			this.appendOptionalDescriptionHoverText(context, tooltipAdder, "ability.aerialhell."+descId+".desc_3", ChatFormatting.GRAY);
-			this.appendOptionalDescriptionHoverText(context, tooltipAdder, "ability.aerialhell."+descId+".desc_4", ChatFormatting.GRAY);
-			this.appendOptionalDescriptionHoverText(context, tooltipAdder, "ability.aerialhell."+descId+".desc_5", ChatFormatting.GRAY);
-			this.appendOptionalDescriptionHoverText(context, tooltipAdder, "ability.aerialhell."+descId+".desc_6", ChatFormatting.GRAY);
-			this.appendOptionalDescriptionHoverText(context, tooltipAdder, "ability.aerialhell."+descId+".condition.desc", ChatFormatting.GRAY);
-			this.appendOptionalDescriptionHoverText(context, tooltipAdder, "ability.aerialhell."+descId+".cooldown.desc", ChatFormatting.GRAY);
+			this.appendOptionalDescriptionHoverText(tooltipAdder, "ability.aerialhell."+descId+".desc", ChatFormatting.GRAY);
+			this.appendOptionalDescriptionHoverText(tooltipAdder, "ability.aerialhell."+descId+".desc_2", ChatFormatting.GRAY);
+			this.appendOptionalDescriptionHoverText(tooltipAdder, "ability.aerialhell."+descId+".desc_3", ChatFormatting.GRAY);
+			this.appendOptionalDescriptionHoverText(tooltipAdder, "ability.aerialhell."+descId+".desc_4", ChatFormatting.GRAY);
+			this.appendOptionalDescriptionHoverText(tooltipAdder, "ability.aerialhell."+descId+".desc_5", ChatFormatting.GRAY);
+			this.appendOptionalDescriptionHoverText(tooltipAdder, "ability.aerialhell."+descId+".desc_6", ChatFormatting.GRAY);
+			this.appendOptionalDescriptionHoverText(tooltipAdder, "ability.aerialhell."+descId+".condition.desc", ChatFormatting.GRAY);
+			this.appendOptionalDescriptionHoverText(tooltipAdder, "ability.aerialhell."+descId+".cooldown.desc", ChatFormatting.GRAY);
 		}
 	}
 
@@ -221,7 +221,7 @@ public interface AerialHellItemInterface extends ExtraHoverTextItem
 
 				level.setBlock(pos, newBlock.get(), 11);
 				level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, newBlock.get()));
-				if (player != null) {itemInHand.hurtAndBreak(1, player, LivingEntity.getSlotForHand(context.getHand()));}
+				if (player != null) {itemInHand.hurtAndBreak(1, player, (p) -> p.broadcastBreakEvent(context.getHand()));}
 
 				return InteractionResult.SUCCESS;
 			}
@@ -246,7 +246,7 @@ public interface AerialHellItemInterface extends ExtraHoverTextItem
 				if (!level.isClientSide())
 				{
 					action.accept(context);
-					if (player != null) {context.getItemInHand().hurtAndBreak(1, player, LivingEntity.getSlotForHand(context.getHand()));}
+					if (player != null) {context.getItemInHand().hurtAndBreak(1, player, (p) -> p.broadcastBreakEvent(context.getHand()));}
 				}
 
 				return InteractionResult.SUCCESS;
@@ -286,7 +286,7 @@ public interface AerialHellItemInterface extends ExtraHoverTextItem
 				{
 					level.setBlock(pos, updatedState, 11);
 					level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, updatedState));
-					if (player != null) {context.getItemInHand().hurtAndBreak(1, player, LivingEntity.getSlotForHand(context.getHand()));}
+					if (player != null) {context.getItemInHand().hurtAndBreak(1, player, (p) -> p.broadcastBreakEvent(context.getHand()));}
 				}
 
 				return InteractionResult.SUCCESS;
@@ -345,7 +345,7 @@ public interface AerialHellItemInterface extends ExtraHoverTextItem
 		return Optional.ofNullable(AxeItem.STRIPPABLES.get(state.getBlock())).map((block) -> (BlockState)block.defaultBlockState().setValue(RotatedPillarBlock.AXIS, (Direction.Axis)state.getValue(RotatedPillarBlock.AXIS)));
 	}
 
-	@FunctionalInterface interface SuperGetUseDurationReference{int getUseDuration(ItemStack stack, LivingEntity livingEntity);}
+	@FunctionalInterface interface SuperGetUseDurationReference{int getUseDuration(ItemStack stack);}
 	@FunctionalInterface interface SuperGetUseAnimationReference{UseAnim getUseAnimation(ItemStack stack);}
 	@FunctionalInterface interface SuperUseReference{InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand);}
 }

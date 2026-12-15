@@ -8,9 +8,9 @@ import fr.factionbedrock.aerialhell.Item.Ability.AbilityUseSituation;
 import fr.factionbedrock.aerialhell.Item.Ability.ModuleAction;
 import fr.factionbedrock.aerialhell.Util.EntityHelper;
 import fr.factionbedrock.aerialhell.Util.ToFloatFunc;
-import net.minecraft.core.Holder;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -62,7 +62,7 @@ public class ActionModule extends AbilityModule
                 {
                     @Nullable MobEffectInstance instance = template.createNewInstance(testEntity);
                     if (instance == null) {return;}
-                    Holder<net.minecraft.world.effect.MobEffect> effect = instance.getEffect();
+                    net.minecraft.world.effect.MobEffect effect = instance.getEffect();
                     MobEffectInstance currentEffect = targetEntity.getEffect(effect);
 
                     //verifying effect refresh condition
@@ -73,13 +73,13 @@ public class ActionModule extends AbilityModule
             });
         }
 
-        public static Builder toOwnerBuilder(Holder<net.minecraft.world.effect.MobEffect> effect) {return builder(effect, 0, EffectTarget.SELF);}
-        public static Builder toOtherBuilder(Holder<net.minecraft.world.effect.MobEffect> effect) {return builder(effect, 0, EffectTarget.OTHER);}
-        public static Builder builder(Holder<net.minecraft.world.effect.MobEffect> effect, int amplifier, EffectTarget effectTarget) {return new Builder(effect, amplifier, effectTarget);}
+        public static Builder toOwnerBuilder(net.minecraft.world.effect.MobEffect effect) {return builder(effect, 0, EffectTarget.SELF);}
+        public static Builder toOtherBuilder(net.minecraft.world.effect.MobEffect effect) {return builder(effect, 0, EffectTarget.OTHER);}
+        public static Builder builder(net.minecraft.world.effect.MobEffect effect, int amplifier, EffectTarget effectTarget) {return new Builder(effect, amplifier, effectTarget);}
 
         public static class Builder
         {
-            private final Holder<net.minecraft.world.effect.MobEffect> effect;
+            private final net.minecraft.world.effect.MobEffect effect;
             private final EffectTarget effectTarget;
             private final TestTarget defaultTestTarget;
             private int duration;
@@ -89,7 +89,7 @@ public class ActionModule extends AbilityModule
             private boolean showIcon;
             private int refreshThreshold;
 
-            private Builder(Holder<net.minecraft.world.effect.MobEffect> effect, int amplifier, EffectTarget effectTarget)
+            private Builder(net.minecraft.world.effect.MobEffect effect, int amplifier, EffectTarget effectTarget)
             {
                 this.effect = effect;
                 this.effectTarget = effectTarget;
@@ -102,12 +102,12 @@ public class ActionModule extends AbilityModule
                 this.refreshThreshold = 10;
             }
 
-            public MobEffect.Builder duration(int duration) {this.duration = duration; return this;}
-            public MobEffect.Builder amplifier(int amplifier) {this.amplifier = amplifier; return this;}
-            public MobEffect.Builder iconAlwaysVisible(boolean visible) {this.ambient = visible; return this;}
-            public MobEffect.Builder visible() {this.visible = false; this.showIcon = false; return this;}
-            public MobEffect.Builder invisible() {this.visible = true; this.showIcon = true; return this;}
-            public MobEffect.Builder refreshThreshold(int refreshThreshold) {this.refreshThreshold = refreshThreshold; return this;}
+            public Builder duration(int duration) {this.duration = duration; return this;}
+            public Builder amplifier(int amplifier) {this.amplifier = amplifier; return this;}
+            public Builder iconAlwaysVisible(boolean visible) {this.ambient = visible; return this;}
+            public Builder visible() {this.visible = false; this.showIcon = false; return this;}
+            public Builder invisible() {this.visible = true; this.showIcon = true; return this;}
+            public Builder refreshThreshold(int refreshThreshold) {this.refreshThreshold = refreshThreshold; return this;}
 
             public MobEffect build() {return new MobEffect(new MobEffectTemplate(this.effect, this.duration, this.amplifier, this.ambient, this.visible, this.showIcon), this.effectTarget, this.defaultTestTarget, this.refreshThreshold);}
             //override duration
@@ -190,9 +190,13 @@ public class ActionModule extends AbilityModule
                         projectile.setOwner(itemOwner);
                         if (projectile instanceof AbstractArrow arrow)
                         {
-                            arrow.pickup = EntityHelper.isCreativePlayer(itemOwner) || EntityHelper.hasEnchantment(itemOwner, stack, Enchantments.INFINITY) ? AbstractArrow.Pickup.CREATIVE_ONLY : AbstractArrow.Pickup.ALLOWED;
-                            arrow.firedFromWeapon = stack;
-                            if (itemOwner.level() instanceof ServerLevel serverLevel) {EnchantmentHelper.onProjectileSpawned(serverLevel, stack, arrow, item -> {});}
+                            arrow.pickup = EntityHelper.isCreativePlayer(itemOwner) || EntityHelper.hasEnchantment(itemOwner, stack, Enchantments.INFINITY_ARROWS) ? AbstractArrow.Pickup.CREATIVE_ONLY : AbstractArrow.Pickup.ALLOWED;
+
+                            int powerLevel = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.POWER_ARROWS, stack);
+                            if (powerLevel > 0) {arrow.setBaseDamage(arrow.getBaseDamage() + (double) powerLevel * 0.5D + 0.5D);}
+                            int punchLevel = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.PUNCH_ARROWS, stack);
+                            if (punchLevel > 0) {arrow.setKnockback(punchLevel);}
+                            if (EnchantmentHelper.getItemEnchantmentLevel(Enchantments.FLAMING_ARROWS, stack) > 0) {arrow.setSecondsOnFire(100);}
                         }
                         
                         int ticksUsed = usingItemInfo != null ? usingItemInfo.ticksUsed() : 0;
@@ -218,13 +222,13 @@ public class ActionModule extends AbilityModule
 
     public static class RemoveMobEffect extends ActionModule
     {
-        public RemoveMobEffect(Holder<net.minecraft.world.effect.MobEffect>... mobEffects)
+        public RemoveMobEffect(net.minecraft.world.effect.MobEffect... mobEffects)
         {
             super((stack, itemOwner, equipmentSlot, usingItemInfo, damageInfo, miningInfo) ->
             {
                 if (!itemOwner.level().isClientSide())
                 {
-                    for (Holder<net.minecraft.world.effect.MobEffect> mobEffect : mobEffects)
+                    for (net.minecraft.world.effect.MobEffect mobEffect : mobEffects)
                     {
                         if (itemOwner.hasEffect(mobEffect)) {itemOwner.removeEffect(mobEffect);}
                     }
@@ -238,7 +242,7 @@ public class ActionModule extends AbilityModule
         {
             private Builder() {}
 
-            @SafeVarargs public final RemoveMobEffect effects(Holder<net.minecraft.world.effect.MobEffect>... mobEffects) {return new RemoveMobEffect(mobEffects);}
+            @SafeVarargs public final RemoveMobEffect effects(net.minecraft.world.effect.MobEffect... mobEffects) {return new RemoveMobEffect(mobEffects);}
         }
     }
 

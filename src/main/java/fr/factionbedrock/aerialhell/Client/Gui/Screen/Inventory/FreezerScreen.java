@@ -16,6 +16,6 @@ public class FreezerScreen extends AbstractFurnaceScreen<FreezerMenu>
 
 	public FreezerScreen(FreezerMenu container, Inventory inventory, Component name)
 	{
-		super(container, new SmeltingRecipeBookComponent(), inventory, name, FREEZER_GUI_TEXTURES, LIT_PROGRESS_SPRITE, FREEZING_PROGRESS_SPRITE);
+		super(container, new SmeltingRecipeBookComponent(), inventory, name, FREEZER_GUI_TEXTURES);
 	}
 }

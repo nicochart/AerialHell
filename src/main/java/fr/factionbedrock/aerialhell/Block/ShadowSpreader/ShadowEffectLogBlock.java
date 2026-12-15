@@ -17,14 +17,13 @@ public class ShadowEffectLogBlock extends ShadowLogBlock
 {
     public ShadowEffectLogBlock(BlockBehaviour.Properties settings, Supplier<ShiftableLogBlock> shiftedVariant, BiomeShifter.ShiftType shiftType) {super(settings, shiftedVariant, shiftType);}
 
-    @Override
-    public BlockState playerWillDestroy(Level world, BlockPos pos, BlockState state, Player player)
+    @Override public void playerWillDestroy(Level world, BlockPos pos, BlockState state, Player player)
     {
         if (this == AerialHellBlocks.EYE_SHADOW_PINE_LOG && !EntityHelper.isLivingEntityShadowImmune(player) && !player.isCreative())
         {
             player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 60, 0));
             player.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 60, 1));
         }
-        return super.playerWillDestroy(world, pos, state, player);
+        super.playerWillDestroy(world, pos, state, player);
     }
 }

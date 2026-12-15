@@ -20,8 +20,7 @@ public class ShadowPlantBlock extends DeadBushBlock
 
 	@Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {builder.add(AerialHellGrassBlock.SHIFTED_RENDER);}
 
-	@Override
-	protected boolean mayPlaceOn(BlockState floor, BlockGetter world, BlockPos pos)
+	@Override protected boolean mayPlaceOn(BlockState floor, BlockGetter world, BlockPos pos)
 	{
 		Block block = floor.getBlock();
 	 	return block == AerialHellBlocks.SHADOW_GRASS_BLOCK;

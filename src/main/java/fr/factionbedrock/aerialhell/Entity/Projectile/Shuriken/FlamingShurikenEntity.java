@@ -16,7 +16,7 @@ public class FlamingShurikenEntity extends ShurikenEntity
 	{
 		if (result.getType() == HitResult.Type.ENTITY)
 		{
-			((EntityHitResult)result).getEntity().igniteForSeconds(5);
+			((EntityHitResult)result).getEntity().setSecondsOnFire(5);
 		}
 	}
 }

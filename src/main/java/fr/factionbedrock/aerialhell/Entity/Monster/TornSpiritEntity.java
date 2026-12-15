@@ -21,7 +21,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.SmallFireball;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.Vec3;
 
 import java.util.EnumSet;
 
@@ -177,12 +176,11 @@ public class TornSpiritEntity extends Monster
 	                        this.tornspirit.level().levelEvent((Player)null, 1018, this.tornspirit.blockPosition(), 0);
 	                     }
 	                     
-	                     int n = (int)(Math.random() * 2) + 1; //nombre al�atoire entre 1 et 3
+	                     int n = (int)(Math.random() * 2) + 1;
 	                    		 
 	                     for(int i = 0; i < n; ++i)
 	                     {
-							 Vec3 vec3 = new Vec3(Xdistance + 0.5 * this.tornspirit.getRandom().nextGaussian() * (double)halfDistanceToTarget, Ydistance, Zdistance + 0.5 * this.tornspirit.getRandom().nextGaussian() * (double)halfDistanceToTarget);
-							 SmallFireball smallfireball = new SmallFireball(this.tornspirit.level(), this.tornspirit, vec3.normalize());
+							 SmallFireball smallfireball = new SmallFireball(this.tornspirit.level(), this.tornspirit, Xdistance + 0.5 * this.tornspirit.getRandom().nextGaussian() * (double)halfDistanceToTarget, Ydistance, Zdistance + 0.5 * this.tornspirit.getRandom().nextGaussian() * (double)halfDistanceToTarget);
 							 smallfireball.setPos(smallfireball.getX(), this.tornspirit.getY(0.5D) + 0.5D, smallfireball.getZ());
 	                        this.tornspirit.level().addFreshEntity(smallfireball);
 	                     }

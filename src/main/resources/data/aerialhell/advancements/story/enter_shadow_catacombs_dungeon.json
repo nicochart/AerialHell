@@ -1,0 +1,29 @@
+{
+  "parent": "aerialhell:story/kill_mud_boss",
+  "display": {
+    "icon": {"item": "aerialhell:light_shadow_catacombs_bricks"},
+    "title": {"translate": "advancements.story.enter_shadow_catacombs_dungeon.title"},
+    "description": {"translate": "advancements.story.enter_shadow_catacombs_dungeon.desc"},
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "in_shadow_catacombs": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {"location": {"structure": "aerialhell:shadow_catacombs"}}
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [["in_shadow_catacombs"]],
+  "rewards": {"function": "aerialhell:advancement_story_sound"},
+  "sends_telemetry_event": false
+}

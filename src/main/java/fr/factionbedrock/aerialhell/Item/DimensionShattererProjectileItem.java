@@ -30,7 +30,7 @@ public class DimensionShattererProjectileItem extends EggItem
 
         user.getCooldowns().addCooldown(this, 40);
         user.awardStat(Stats.ITEM_USED.get(this));
-        itemstack.consume(1, user);
+        if (!user.getAbilities().instabuild) {itemstack.shrink(1);}
 
         return InteractionResultHolder.sidedSuccess(itemstack, world.isClientSide());
     }

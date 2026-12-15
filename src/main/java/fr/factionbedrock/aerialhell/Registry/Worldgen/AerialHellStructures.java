@@ -1,6 +1,6 @@
 package fr.factionbedrock.aerialhell.Registry.Worldgen;
 
-import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.Codec;
 import fr.factionbedrock.aerialhell.AerialHell;
 import fr.factionbedrock.aerialhell.World.Structure.*;
 import java.util.function.Supplier;
@@ -55,7 +55,7 @@ public class AerialHellStructures
 		}
 	}
 
-	public static <S extends Structure> StructureType<S> register(String name, MapCodec<S> codec)
+	public static <S extends Structure> StructureType<S> register(String name, Codec<S> codec)
 	{
 		return Registry.register(BuiltInRegistries.STRUCTURE_TYPE, AerialHell.id(name), () -> codec);
 	}

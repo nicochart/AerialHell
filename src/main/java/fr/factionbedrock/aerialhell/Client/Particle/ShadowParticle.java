@@ -15,7 +15,7 @@ public class ShadowParticle extends TextureSheetParticle
 		this.quadSize *= 1.5F;
 		this.lifetime =(int) (32.0F + 4.0F * Math.random());
 	}
-
+	
 	public static class Factory implements ParticleProvider<SimpleParticleType>
 	{
 		private final SpriteSet spriteSet;

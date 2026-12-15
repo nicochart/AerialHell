@@ -1,6 +1,5 @@
 {
-  "parent": "block/template_glass_pane_post",
-  "render_type": "minecraft:translucent",
+  "parent": "minecraft:block/template_glass_pane_post",
   "textures": {
     "pane": "aerialhell:block/slippery_sand_glass",
     "edge": "aerialhell:block/slippery_sand_glass_pane_top"

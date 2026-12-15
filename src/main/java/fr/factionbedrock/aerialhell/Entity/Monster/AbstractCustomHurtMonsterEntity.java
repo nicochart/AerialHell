@@ -7,7 +7,6 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -90,7 +89,7 @@ public abstract class AbstractCustomHurtMonsterEntity extends Monster
         Entity entity = damageSource.getEntity();
         if (entity instanceof LivingEntity livingentity)
         {
-            if (!damageSource.is(DamageTypeTags.NO_ANGER) && (!damageSource.is(DamageTypes.WIND_CHARGE) || !this.getType().is(EntityTypeTags.NO_ANGER_FROM_WIND_CHARGE))) {this.setLastHurtByMob(livingentity);}
+            if (!damageSource.is(DamageTypeTags.NO_ANGER)) {this.setLastHurtByMob(livingentity);}
         }
     }
 
@@ -148,7 +147,7 @@ public abstract class AbstractCustomHurtMonsterEntity extends Monster
     public boolean tryApplyingKnockback(DamageSource damageSource, float strength)
     {
         Entity sourceEntity = damageSource.getEntity();
-        if (sourceEntity != null && !damageSource.is(DamageTypeTags.NO_KNOCKBACK))
+        if (sourceEntity != null && !damageSource.is(DamageTypeTags.IS_EXPLOSION))
         {
             double xKb = sourceEntity.getX() - this.getX();
             double zKb;

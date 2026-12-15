@@ -6,11 +6,13 @@ import fr.factionbedrock.aerialhell.Item.AerialHellItem;
 import fr.factionbedrock.aerialhell.Item.AerialHellItemInterface;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
@@ -29,8 +31,9 @@ public class AerialHellShovelItem extends ShovelItem implements AerialHellItemIn
 
     public AerialHellShovelItem(AerialHellItem.Properties properties)
     {
-        super(Tiers.IRON /*tier behavior is overridden*/, properties);
-        this.components = properties.buildAndValidateComponents();
+        super(Tiers.IRON, 0, 0/*tier behavior is overridden*/, properties);
+        this.tier = properties.toolMaterial().vanillaMaterial();
+        this.defaultModifiers = properties.defaultAttributes();
         this.maxUseDuration = properties.maxUseDuration();
         this.enchantmentValue = properties.enchantmentValue();
         this.canDisableShield = properties.canDisableShield();
@@ -45,13 +48,12 @@ public class AerialHellShovelItem extends ShovelItem implements AerialHellItemIn
     @Override public int maxUseDuration() {return this.maxUseDuration;}
     @Override public List<AerialHellItem.UseInteractionType> useInteractionToolTypes() {return this.useInteractionToolTypes;}
     @Override public UseAnim itemUseAnimation() {return this.itemUseAnimation;}
-    @Override public boolean canDisableShield() {return this.canDisableShield;}
 
-    @Override public void appendHoverText(ItemStack stack, Item.TooltipContext tooltipContext, List<Component> components, TooltipFlag tooltipFlag)
+    @Override public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> components, TooltipFlag tooltipFlag)
     {
-        this.appendOptionalDescriptionsHoverText(tooltipContext, components);
-        this.appendAbilityDescriptionHoverText(ClientHelper.getLocalPlayer(), tooltipContext, components);
-        this.appendReactorMenuHoverText(ClientHelper.getLocalPlayer(), tooltipContext, components);
+        this.appendOptionalDescriptionsHoverText(components);
+        this.appendAbilityDescriptionHoverText(ClientHelper.getLocalPlayer(), components);
+        this.appendReactorMenuHoverText(ClientHelper.getLocalPlayer(), components);
     }
 
     //applying tick (passive) tool ability modules
@@ -60,7 +62,7 @@ public class AerialHellShovelItem extends ShovelItem implements AerialHellItemIn
     //applying use tool ability modules
     @Override public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {return this.ahUse(level, player, hand, super::use);}
 
-    @Override public int getUseDuration(ItemStack itemStack, LivingEntity user) {return this.ahGetUseDuration(itemStack, user, super::getUseDuration);}
+    @Override public int getUseDuration(ItemStack itemStack) {return this.ahGetUseDuration(itemStack, super::getUseDuration);}
 
     @Override public UseAnim getUseAnimation(ItemStack itemStack) {return this.ahGetUseAnimation(itemStack, super::getUseAnimation);}
 
@@ -71,5 +73,8 @@ public class AerialHellShovelItem extends ShovelItem implements AerialHellItemIn
 
     @Override public boolean isValidRepairItem(ItemStack toRepair, ItemStack repairIngredient) {return this.repairIngredient.test(repairIngredient) || super.isValidRepairItem(toRepair, repairIngredient);}
 
-    public boolean canDisableShield(ItemStack usedStack) {return this.canDisableShield;}
+    @Override public boolean canDisableShield() {return this.canDisableShield;}
+
+    @Override public InteractionResult useOn(UseOnContext context) {return this.ahUseOn(context);}
+
 }

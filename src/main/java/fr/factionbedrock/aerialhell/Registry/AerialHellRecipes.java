@@ -5,9 +5,9 @@ import fr.factionbedrock.aerialhell.Recipe.OscillatingRecipe;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.crafting.Recipe;
+import fr.factionbedrock.aerialhell.Recipe.FreezingRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
-import fr.factionbedrock.aerialhell.Recipe.FreezingRecipe;
 
 public class AerialHellRecipes
 {

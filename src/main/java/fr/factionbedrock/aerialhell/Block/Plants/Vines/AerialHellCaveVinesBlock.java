@@ -7,6 +7,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -38,7 +39,7 @@ public class AerialHellCaveVinesBlock extends CaveVinesBlock
         else /*if (this == AerialHellBlocks.BLOSSOMING_VINES)*/{return AerialHellItems.VINE_BLOSSOM;}
     }
 
-    @Override public InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit)
+    @Override public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit)
     {
         return tryPickBerries(player, state, world, pos, this.getBerryItem());
     }

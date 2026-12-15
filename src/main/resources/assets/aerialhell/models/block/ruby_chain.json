@@ -1,6 +1,5 @@
 {
     "parent": "block/block",
-    "render_type": "minecraft:cutout_mipped",
     "textures": {
         "particle": "aerialhell:block/ruby_chain",
         "all": "aerialhell:block/ruby_chain"

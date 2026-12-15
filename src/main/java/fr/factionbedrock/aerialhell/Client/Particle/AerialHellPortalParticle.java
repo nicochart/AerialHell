@@ -18,7 +18,7 @@ public class AerialHellPortalParticle extends PortalParticle
 		this.gravity = -1.0F;
 		this.quadSize *= 1.25F;
 	}
-
+	
 	public static class Factory implements ParticleProvider<SimpleParticleType>
 	{
 		private final SpriteSet spriteSet;

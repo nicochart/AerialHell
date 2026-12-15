@@ -1,70 +1,78 @@
 package fr.factionbedrock.aerialhell.Item.Material;
 
-import com.google.common.base.Suppliers;
+import com.google.common.collect.ImmutableMultimap;
 import fr.factionbedrock.aerialhell.AerialHell;
-import net.minecraft.core.Holder;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.Util;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
-import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.crafting.Ingredient;
 
 import java.util.EnumMap;
-import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import java.util.function.Supplier;
 
-public class AerialHellArmorMaterial extends ExtraAttributeModifiersMaterial
+public class AerialHellArmorMaterial extends ExtraAttributeModifiersMaterial implements ArmorMaterial
 {
-    public final int durability;
+    public final String name;
+    public final int durabilityMultiplier;
+    public final Map<ArmorItem.Type, Integer> defense;
+    public final int enchantmentValue;
+    public final SoundEvent equipSound;
+    public final float toughness;
+    public final float knockbackResistance;
+    public final Supplier<Ingredient> repairIngredient;
 
-    public final Holder<ArmorMaterial> vanillaMaterial;
-
-    public AerialHellArmorMaterial(String name, int durability, Map<ArmorItem.Type, Integer> defense, int enchantmentValue, Holder<SoundEvent> equipSound, float toughness, float knockbackResistance, Supplier<Ingredient> repairIngredient)
+    public AerialHellArmorMaterial(String name, int durabilityMultiplier, Map<ArmorItem.Type, Integer> defense, int enchantmentValue, SoundEvent equipSound, float toughness, float knockbackResistance, Supplier<Ingredient> repairIngredient)
     {
         super();
-        this.durability = durability;
-        this.vanillaMaterial = register(name, defense, enchantmentValue, equipSound, toughness, knockbackResistance, repairIngredient);
+        this.name = name;
+        this.durabilityMultiplier = durabilityMultiplier;
+        this.defense = defense;
+        this.enchantmentValue = enchantmentValue;
+        this.equipSound = equipSound;
+        this.toughness = toughness;
+        this.knockbackResistance = knockbackResistance;
+        this.repairIngredient = repairIngredient;
     }
 
-    @Override public AerialHellArmorMaterial addAttributeModifier(Holder<Attribute> attribute, float value, AttributeModifier.Operation operation) {return (AerialHellArmorMaterial) super.addAttributeModifier(attribute, value, operation);}
+    @Override public AerialHellArmorMaterial addAttributeModifier(Attribute attribute, float value, AttributeModifier.Operation operation) {return (AerialHellArmorMaterial) super.addAttributeModifier(attribute, value, operation);}
 
-    public Supplier<ItemAttributeModifiers> createAttributes(ArmorItem.Type type, AttributeEntryList additionalAttributes)
+    public ImmutableMultimap<Attribute, AttributeModifier> createAttributes(ArmorItem.Type type, AttributeEntryList additionalAttributes)
     {
         //vanilla copy of ArmorItem default attributes creation
-        return Suppliers.memoize(
-            () -> {
-                int defense = this.vanillaMaterial.value().getDefense(type);
-                float toughness = this.vanillaMaterial.value().toughness();
-                ItemAttributeModifiers.Builder modifiers = ItemAttributeModifiers.builder();
-                EquipmentSlotGroup equipmentslotgroup = EquipmentSlotGroup.bySlot(type.getSlot());
-                ResourceLocation resourcelocation = ResourceLocation.withDefaultNamespace("armor." + type.getName());
-                modifiers.add(Attributes.ARMOR, new AttributeModifier(resourcelocation, (double)defense, AttributeModifier.Operation.ADD_VALUE), equipmentslotgroup);
-                modifiers.add(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(resourcelocation, (double)toughness, AttributeModifier.Operation.ADD_VALUE), equipmentslotgroup);
-                float knockbackResistance = this.vanillaMaterial.value().knockbackResistance();
-                if (knockbackResistance > 0.0F) {modifiers.add(Attributes.KNOCKBACK_RESISTANCE, new AttributeModifier(resourcelocation, (double)knockbackResistance, AttributeModifier.Operation.ADD_VALUE), equipmentslotgroup);}
+        ImmutableMultimap.Builder<Attribute, AttributeModifier> modifiers = ImmutableMultimap.builder();
+        UUID uuid = ArmorItem.ARMOR_MODIFIER_UUID_PER_TYPE.get(type);
+        int defense = this.getDefenseForType(type);
+        float toughness = this.getToughness();
+        modifiers.put(Attributes.ARMOR, new AttributeModifier(uuid, "Armor modifier", defense, AttributeModifier.Operation.ADDITION));
+        modifiers.put(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(uuid, "Armor toughness", toughness, AttributeModifier.Operation.ADDITION));
+        float knockbackResistance = this.getKnockbackResistance();
+        if (knockbackResistance > 0) {modifiers.put(Attributes.KNOCKBACK_RESISTANCE, new AttributeModifier(uuid, "Armor knockback resistance", knockbackResistance, AttributeModifier.Operation.ADDITION));}
 
-                this.applyExtraAttributes(modifiers, additionalAttributes, EquipmentSlotGroup.bySlot(type.getSlot()), type.getName()+"_extra");
+        this.applyExtraAttributes(modifiers, additionalAttributes, type.getName()+"_extra");
 
-                return modifiers.build();
-            }
-        );
+        return modifiers.build();
     }
 
-    //copy of ArmorMaterials "register" method
-    private static Holder<ArmorMaterial> register(String id, Map<ArmorItem.Type, Integer> protectionMap, int enchantmentValue, Holder<SoundEvent> equipSound, float toughness, float knockbackReduction, Supplier<Ingredient> repairIngredient)
-    {
-        List<ArmorMaterial.Layer> layerList = List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(AerialHell.MODID, id)));
-        EnumMap<ArmorItem.Type, Integer> enummap = new EnumMap<>(ArmorItem.Type.class);
+    //copy of HEALTH_FUNCTION_FOR_TYPE from ArmorMaterials
+    private static final EnumMap<ArmorItem.Type, Integer> HEALTH_FUNCTION_FOR_TYPE = Util.make(new EnumMap<>(ArmorItem.Type.class), (map) -> {
+        map.put(ArmorItem.Type.BOOTS, 13);
+        map.put(ArmorItem.Type.LEGGINGS, 15);
+        map.put(ArmorItem.Type.CHESTPLATE, 16);
+        map.put(ArmorItem.Type.HELMET, 11);
+    });
 
-        for (ArmorItem.Type armoritem$type : ArmorItem.Type.values()) {enummap.put(armoritem$type, protectionMap.get(armoritem$type));}
-        return Registry.registerForHolder(BuiltInRegistries.ARMOR_MATERIAL, ResourceLocation.fromNamespaceAndPath(AerialHell.MODID, id), new ArmorMaterial(enummap, enchantmentValue, equipSound, repairIngredient, layerList, toughness, knockbackReduction));
-    }
+    @Override public int getDurabilityForType(ArmorItem.Type type) {return HEALTH_FUNCTION_FOR_TYPE.get(type) * this.durabilityMultiplier;}
+    @Override public int getDefenseForType(ArmorItem.Type type) {return this.defense.get(type);}
+    @Override public int getEnchantmentValue() {return this.enchantmentValue;}
+    @Override public SoundEvent getEquipSound() {return this.equipSound;}
+    @Override public Ingredient getRepairIngredient() {return this.repairIngredient.get();}
+    @Override public String getName() {return AerialHell.MODID + ":" + this.name;}
+    @Override public float getToughness() {return this.toughness;}
+    @Override public float getKnockbackResistance() {return this.knockbackResistance;}
 }

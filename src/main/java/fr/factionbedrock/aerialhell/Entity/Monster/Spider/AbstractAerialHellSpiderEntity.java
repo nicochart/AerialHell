@@ -1,5 +1,6 @@
 package fr.factionbedrock.aerialhell.Entity.Monster.Spider;
 
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -36,9 +37,9 @@ public abstract class AbstractAerialHellSpiderEntity extends Spider
 
     //vanilla Spider.finalizeSpawn can add a riding skeleton (spider jockey), not expected on aerial hell spiders
     //so we remove it
-    @Override @Nullable public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @Nullable SpawnGroupData groupData)
+    @Override @Nullable public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @Nullable SpawnGroupData groupData, @Nullable CompoundTag tag)
     {
-        SpawnGroupData spawnGroupData = super.finalizeSpawn(level, difficulty, spawnType, groupData);
+        SpawnGroupData spawnGroupData = super.finalizeSpawn(level, difficulty, spawnType, groupData, tag);
         this.removeSkeletonJockey();
         return spawnGroupData;
     }

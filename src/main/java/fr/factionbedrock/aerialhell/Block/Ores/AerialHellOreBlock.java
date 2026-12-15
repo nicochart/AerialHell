@@ -8,6 +8,6 @@ public class AerialHellOreBlock extends DropExperienceBlock
 {
 	public AerialHellOreBlock(int minExpDropped, int maxExpDropped, BlockBehaviour.Properties settings)
 	{
-		super(UniformInt.of(minExpDropped, maxExpDropped), settings);
+		super(settings, UniformInt.of(minExpDropped, maxExpDropped));
 	}
 }

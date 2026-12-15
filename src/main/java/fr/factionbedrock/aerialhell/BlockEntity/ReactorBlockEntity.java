@@ -12,13 +12,15 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
+import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -66,7 +68,7 @@ public class ReactorBlockEntity extends RandomizableContainerBlockEntity impleme
         this.activeTimer = 0;
     }
 
-    @Override public int getFieldSize() {return (int) (Math.clamp(this.getActiveTimerProportion() + 0.25F, 0.25F, 1.0F) * this.fieldSize);}
+    @Override public int getFieldSize() {return (int) (Mth.clamp(this.getActiveTimerProportion() + 0.25F, 0.25F, 1.0F) * this.fieldSize);}
     @Override public ShiftType getShiftType() {return this.shiftType;}
     @Override @Nullable public Supplier<Block> getShiftedOrBrokenVariant() {return this.shiftedOrBrokenVariant;}
     public int getActiveTimer() {return activeTimer;}
@@ -120,28 +122,70 @@ public class ReactorBlockEntity extends RandomizableContainerBlockEntity impleme
         return isActive;
     }
     
-    @Override protected void saveAdditional(CompoundTag nbt, HolderLookup.Provider registryLookup)
+    @Override protected void saveAdditional(CompoundTag nbt)
     {
-        super.saveAdditional(nbt, registryLookup);
-        ContainerHelper.saveAllItems(nbt, this.items, registryLookup);
+        super.saveAdditional(nbt);
+        ContainerHelper.saveAllItems(nbt, this.items);
         nbt.putInt("field_size", fieldSize);
         nbt.putInt("active_timer", activeTimer);
         boolean isShadow = this.shiftType == ShiftType.CORRUPT;
         nbt.putBoolean("is_shadow", isShadow);
     }
 
-    @Override protected void loadAdditional(CompoundTag nbt, HolderLookup.Provider registryLookup)
+    @Override public void load(CompoundTag nbt)
     {
-        super.loadAdditional(nbt, registryLookup);
+        super.load(nbt);
         this.items = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
-        ContainerHelper.loadAllItems(nbt, this.items, registryLookup);
+        ContainerHelper.loadAllItems(nbt, this.items);
         this.fieldSize = nbt.getInt("field_size");
         this.activeTimer = nbt.getInt("active_timer");
         boolean isShadow = nbt.getBoolean("is_shadow");
         this.shiftType = isShadow ? ShiftType.CORRUPT : ShiftType.UNCORRUPT;
     }
 
-    @Override public NonNullList<ItemStack> getItems() {return this.items;}
-    @Override protected void setItems(NonNullList<ItemStack> items) {this.items = items;}
+    public NonNullList<ItemStack> getItems() {return this.items;}
+    protected void setItems(NonNullList<ItemStack> items) {this.items = items;}
     @Override public int getContainerSize() {return this.items.size();}
+
+    @Override public boolean isEmpty()
+    {
+        for (ItemStack stack : this.getItems())
+        {
+            if (!stack.isEmpty()) {return false;}
+        }
+        return true;
+    }
+
+    @Override public ItemStack getItem(int slot)
+    {
+        return this.getItems().get(slot);
+    }
+
+    @Override public ItemStack removeItem(int slot, int amount)
+    {
+        ItemStack result = ContainerHelper.removeItem(this.getItems(), slot, amount);
+        if (!result.isEmpty())
+        {
+            this.setChanged();
+        }
+        return result;
+    }
+
+    @Override public ItemStack removeItemNoUpdate(int slot)
+    {
+        return ContainerHelper.takeItem(this.getItems(), slot);
+    }
+
+    @Override public void setItem(int slot, ItemStack stack)
+    {
+        this.getItems().set(slot, stack);
+        if (stack.getCount() > this.getMaxStackSize())
+        {
+            stack.setCount(this.getMaxStackSize());
+        }
+        this.setChanged();
+    }
+
+    @Override public boolean stillValid(Player player) {return Container.stillValidBlockEntity(this, player);}
+    @Override public void clearContent() {this.getItems().clear();}
 }

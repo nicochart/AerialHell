@@ -2,7 +2,6 @@ package fr.factionbedrock.aerialhell.Entity;
 
 import fr.factionbedrock.aerialhell.Entity.AI.ConditionalGoal;
 import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
@@ -18,7 +17,6 @@ import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -68,10 +66,7 @@ public abstract class AerialHellGolemEntity extends AbstractActivableEntity
             double kbScale = Math.max(0.0D, (double)1.0D - kbResistance);
 
             attackedEntity.setDeltaMovement(attackedEntity.getDeltaMovement().add(0.0D, (double)this.getYMotionOnAttack() * kbScale, 0.0D));
-            if (this.level() instanceof ServerLevel serverLevel)
-            {
-                EnchantmentHelper.doPostAttackEffects(serverLevel, attackedEntity, damagesource);
-            }
+            this.doEnchantDamageEffects(this, attackedEntity);
         }
 
         this.playSound(SoundEvents.IRON_GOLEM_ATTACK, 1.0F, 1.0F);

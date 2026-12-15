@@ -17,8 +17,8 @@ import net.minecraft.resources.ResourceLocation;
 //see net.minecraft.client.renderer.entity.DragonFireballRenderer
 public class LightProjectileRender<T extends AbstractLightProjectileEntity> extends EntityRenderer<T>
 {
-    public static final ResourceLocation LUNATIC_PROJECTILE = ResourceLocation.fromNamespaceAndPath(AerialHell.MODID, "textures/entity/projectile/lunatic_projectile.png");
-    public static final ResourceLocation SHADOW_PROJECTILE = ResourceLocation.fromNamespaceAndPath(AerialHell.MODID, "textures/entity/projectile/shadow_projectile.png");
+    public static final ResourceLocation LUNATIC_PROJECTILE = new ResourceLocation(AerialHell.MODID, "textures/entity/projectile/lunatic_projectile.png");
+    public static final ResourceLocation SHADOW_PROJECTILE = new ResourceLocation(AerialHell.MODID, "textures/entity/projectile/shadow_projectile.png");
 
     public LightProjectileRender(EntityRendererProvider.Context context)
     {
@@ -41,7 +41,7 @@ public class LightProjectileRender<T extends AbstractLightProjectileEntity> exte
         matrixStack.popPose();
         super.render(entity, entityYaw, partialTicks, matrixStack, buffer, packedLight);
     }
-
+    
     @Override
     protected int getBlockLightLevel(T entity, BlockPos partialTicks)
     {
@@ -58,8 +58,8 @@ public class LightProjectileRender<T extends AbstractLightProjectileEntity> exte
         else {return SHADOW_PROJECTILE;}
     }
 
-    private static void vertex(VertexConsumer vertexConsumer, PoseStack.Pose poseStack, int packedLight, float x, int y, int u, int v)
+    private static void vertex(VertexConsumer vertexConsumer, PoseStack.Pose pose, int packedLight, float x, int y, int u, int v)
     {
-        vertexConsumer.addVertex(poseStack, x - 0.5F, (float)y - 0.25F, 0.0F).setColor(-1).setUv((float)u, (float)v).setOverlay(OverlayTexture.NO_OVERLAY).setLight(packedLight).setNormal(poseStack, 0.0F, 1.0F, 0.0F);
+        vertexConsumer.vertex(pose.pose(), x - 0.5F, (float)y - 0.25F, 0.0F).color(255, 255, 255, 255).uv((float)u, (float)v).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight).normal(pose.normal(), 0.0F, 1.0F, 0.0F).endVertex();
     }
 }

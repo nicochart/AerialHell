@@ -23,7 +23,6 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.monster.Slime;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.gameevent.GameEvent;
@@ -106,7 +105,7 @@ public class CrystalSlimeEntity extends Mob implements LunarMisleadableEntity
 		super.tick();
 		if (this.onGround() && !this.wasOnGround)
 		{
-			float f = this.getDimensions(this.getPose()).width() * 2.0F;
+			float f = this.getBbWidth() * 2.0F;
 			float f1 = f / 2.0F;
 
 			for (int i = 0; (float)i < f * 16.0F; i++)
@@ -149,14 +148,14 @@ public class CrystalSlimeEntity extends Mob implements LunarMisleadableEntity
 			if (livingEntity.hurt(damagesource, this.getAttackDamage()))
 			{
 				this.playSound(SoundEvents.SLIME_ATTACK, 1.0F, (this.random.nextFloat() - this.random.nextFloat()) * 0.2F + 1.0F);
-				if (this.level() instanceof ServerLevel serverlevel) {EnchantmentHelper.doPostAttackEffects(serverlevel, livingEntity, damagesource);}
+				this.doEnchantDamageEffects(this, livingEntity);
 			}
 		}
 	}
 
-	@Override protected Vec3 getPassengerAttachmentPoint(Entity entity, EntityDimensions dimensions, float y)
+	@Override public double getPassengersRidingOffset()
 	{
-		return new Vec3(0.0, (double)dimensions.height() - 0.015625 * 2 * (double)y, 0.0);
+		return (double) this.getBbHeight() - 0.015625D * 2.0D * (double) this.getScale();
 	}
 
 	protected boolean isDealsDamage() {return this.isEffectiveAi();}
@@ -190,7 +189,7 @@ public class CrystalSlimeEntity extends Mob implements LunarMisleadableEntity
 	
 	public static boolean canSpawn(EntityType<CrystalSlimeEntity> type, ServerLevelAccessor worldIn, MobSpawnType reason, BlockPos pos, RandomSource randomIn)
     {
-        if (MobSpawnType.isSpawner(reason)) {return AerialHellHostileEntity.checkSpawnerSpawnRules(type, worldIn, reason, pos, randomIn);}
+        if (reason == MobSpawnType.SPAWNER) {return AerialHellHostileEntity.checkSpawnerSpawnRules(type, worldIn, reason, pos, randomIn);}
         return randomIn.nextInt(10) == 0 && worldIn.getLevel().isDay();
     }
 

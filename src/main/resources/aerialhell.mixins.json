@@ -1,9 +1,8 @@
 {
 	"required": true,
 	"package": "fr.factionbedrock.aerialhell.Mixin",
-	"compatibilityLevel": "JAVA_21",
+	"compatibilityLevel": "JAVA_17",
 	"mixins": [
-		"CustomBrewingRecipeMixin",
 		"OnBlockPlacedMixin",
 		"ExplosionBehaviorMixin",
 		"FurnaceFuelItemMixin",
@@ -11,8 +10,6 @@
 		"UpdateNeighborsAlwaysWorldMixin",
 		"UpdateNeighborsExceptMixin",
 		"LivingJumpMixin",
-		"LivingEntityFallFlyingMixin",
-		"LivingEntityGravityMixin",
 		"SleepFinishMixin",
 		"ImpactFromThrownEntityMixin",
 		"ImpactFromPersistentProjectileEntityMixin",
@@ -23,7 +20,8 @@
 		"RenderBlockOverlayMixin",
 		"RenderHudOverlayMixin",
 		"CanDisableShieldMixin",
-		"PistonIsPushableMixin"
+		"ResonatorEnchantMixin",
+		"ResonatorEnchantingTableMixin"
 	],
 	"client" : [
 		"UseItemFovModifierMixin",

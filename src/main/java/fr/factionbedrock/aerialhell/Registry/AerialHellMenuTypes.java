@@ -6,10 +6,10 @@ import fr.factionbedrock.aerialhell.Inventory.Menu.StellarFurnaceMenu;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.flag.FeatureFlagSet;
+import fr.factionbedrock.aerialhell.Inventory.Menu.FreezerMenu;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
-import fr.factionbedrock.aerialhell.Inventory.Menu.FreezerMenu;
 
 public class AerialHellMenuTypes
 {

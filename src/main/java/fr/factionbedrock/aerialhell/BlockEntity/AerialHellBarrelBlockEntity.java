@@ -3,7 +3,6 @@ package fr.factionbedrock.aerialhell.BlockEntity;
 import fr.factionbedrock.aerialhell.Registry.AerialHellBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.Vec3i;
 import net.minecraft.nbt.CompoundTag;
@@ -57,17 +56,17 @@ public class AerialHellBarrelBlockEntity extends RandomizableContainerBlockEntit
 
 	public AerialHellBarrelBlockEntity(BlockPos pos, BlockState state) {super(AerialHellBlockEntities.BARREL, pos, state);}
 
-	@Override protected void saveAdditional(CompoundTag nbt, HolderLookup.Provider registryLookup)
+	@Override protected void saveAdditional(CompoundTag nbt)
 	{
-		super.saveAdditional(nbt, registryLookup);
-		if (!this.trySaveLootTable(nbt)) {ContainerHelper.saveAllItems(nbt, this.inventory, registryLookup);}
+		super.saveAdditional(nbt);
+		if (!this.trySaveLootTable(nbt)) {ContainerHelper.saveAllItems(nbt, this.inventory);}
 	}
 
-	@Override protected void loadAdditional(CompoundTag nbt, HolderLookup.Provider registryLookup)
+	@Override public void load(CompoundTag nbt)
 	{
-		super.loadAdditional(nbt, registryLookup);
+		super.load(nbt);
 		this.inventory = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
-		if (!this.tryLoadLootTable(nbt)) {ContainerHelper.loadAllItems(nbt, this.inventory, registryLookup);}
+		if (!this.tryLoadLootTable(nbt)) {ContainerHelper.loadAllItems(nbt, this.inventory);}
 	}
 
 	@Override public int getContainerSize() {return 27;}

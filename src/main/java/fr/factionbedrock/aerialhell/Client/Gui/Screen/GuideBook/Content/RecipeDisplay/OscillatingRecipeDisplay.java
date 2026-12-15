@@ -11,7 +11,7 @@ import java.util.function.Supplier;
 
 public class OscillatingRecipeDisplay extends SmeltingLikeRecipeDisplay
 {
-    private static final StationInfo OSCILLATING_STATION_INFO = new StationInfo(new TextureInfo(ResourceLocation.fromNamespaceAndPath(AerialHell.MODID, "textures/block/oscillator_side_on.png"), 0.0F, 0.0F, 16, 16, 16,48), "block.aerialhell.oscillator");
+    private static final StationInfo OSCILLATING_STATION_INFO = new StationInfo(new TextureInfo(new ResourceLocation(AerialHell.MODID, "textures/block/oscillator_side_on.png"), 0.0F, 0.0F, 16, 16, 16,48), "block.aerialhell.oscillator");
 
     public OscillatingRecipeDisplay(int lineIndex, Alignment alignment, float scale, Supplier<Item> ingredient, Supplier<Item> result, boolean displayTooltip)
     {

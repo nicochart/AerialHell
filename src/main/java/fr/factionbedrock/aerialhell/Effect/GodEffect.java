@@ -9,17 +9,16 @@ public class GodEffect extends AerialHellEffect
     public GodEffect(MobEffectCategory category, int liquidColor) {super(category, liquidColor);}
 
     @Override
-    public boolean applyEffectTick(LivingEntity entityLivingBaseIn, int amplifier)
+    public void applyEffectTick(LivingEntity entityLivingBaseIn, int amplifier)
     {    	
 		if (entityLivingBaseIn.getHealth() < entityLivingBaseIn.getMaxHealth() && duration  % 20 == 0)
         {
             entityLivingBaseIn.heal(1.0F);
         }
-        return true;
     }
     
     @Override
-    public boolean shouldApplyEffectTickThisTick(int duration, int amplifier)
+    public boolean isDurationEffectTick(int duration, int amplifier)
     {
     	this.duration = duration;
     	return true;

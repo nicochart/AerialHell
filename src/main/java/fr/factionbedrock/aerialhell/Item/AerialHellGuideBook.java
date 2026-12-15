@@ -12,7 +12,7 @@ public class AerialHellGuideBook extends Item
 {
     public AerialHellGuideBook(Properties properties) {super(properties);}
 
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) //copied from ThrownEgg, replacing ThrownEgg with ThrownStellarEgg
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand)
     {
         if (level.isClientSide())
         {

@@ -10,13 +10,12 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
 public class ShadowGrassBlock extends AerialHellGrassBlock
 {
-	public ShadowGrassBlock(BlockBehaviour.Properties settings) {super(settings);}
+	public ShadowGrassBlock(Properties settings) {super(settings);}
 
 	@Override protected Optional<Holder.Reference<PlacedFeature>> getBonemealFeature(ServerLevel world)
 	{

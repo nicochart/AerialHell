@@ -1,5 +1,8 @@
 package fr.factionbedrock.aerialhell.Block.Plants.Vines;
 
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.InteractionHand;
+
 import fr.factionbedrock.aerialhell.Registry.AerialHellBlocks;
 import fr.factionbedrock.aerialhell.Registry.AerialHellItems;
 import fr.factionbedrock.aerialhell.Registry.Misc.AerialHellTags;
@@ -32,9 +35,9 @@ public class AerialHellCaveVinesPlantBlock extends CaveVinesPlantBlock
         else /*if (this == AerialHellBlocks.BLOSSOMING_VINES_PLANT)*/{return AerialHellItems.VINE_BLOSSOM;}
     }
 
-    @Override public ItemStack getCloneItemStack(LevelReader world, BlockPos pos, BlockState state) {return new ItemStack(this.getBerryItem());}
+    @Override public ItemStack getCloneItemStack(BlockGetter world, BlockPos pos, BlockState state) {return new ItemStack(this.getBerryItem());}
 
-    @Override public InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit)
+    @Override public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit)
     {
         return AerialHellCaveVinesBlock.tryPickBerries(player, state, world, pos, this.getBerryItem());
     }

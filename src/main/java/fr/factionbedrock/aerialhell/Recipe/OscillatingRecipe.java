@@ -3,6 +3,7 @@ package fr.factionbedrock.aerialhell.Recipe;
 import fr.factionbedrock.aerialhell.Registry.AerialHellBlocks;
 import fr.factionbedrock.aerialhell.Registry.AerialHellRecipes;
 import fr.factionbedrock.aerialhell.Registry.AerialHellRecipes.RecipeTypes;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.CookingBookCategory;
@@ -13,9 +14,9 @@ import net.minecraft.world.item.crafting.SimpleCookingSerializer;
 //vanilla copy : net.minecraft.world.item.crafting.SmeltingRecipe
 public class OscillatingRecipe extends AbstractCookingRecipe
 {
-	public OscillatingRecipe(String group, CookingBookCategory category, Ingredient ingredient, ItemStack result, float experience, int cookingTime)
+	public OscillatingRecipe(ResourceLocation id, String group, CookingBookCategory category, Ingredient ingredient, ItemStack result, float experience, int cookingTime)
 	{
-		super(RecipeTypes.OSCILLATING, group, category, ingredient, result, experience, cookingTime);
+		super(RecipeTypes.OSCILLATING, id, group, category, ingredient, result, experience, cookingTime);
 	}
 
 	@Override public ItemStack getToastSymbol() {return new ItemStack(AerialHellBlocks.OSCILLATOR);}

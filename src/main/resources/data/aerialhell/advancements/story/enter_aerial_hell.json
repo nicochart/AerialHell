@@ -1,0 +1,21 @@
+{
+  "display": {
+    "icon": {"item": "aerialhell:chiseled_stellar_grass_block"},
+    "title": {"translate": "advancements.story.enter_aerial_hell.title"},
+    "description": {"translate": "advancements.story.enter_aerial_hell.desc"},
+    "background": "aerialhell:textures/block/stellar_stone.png",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "entered_aerial_hell": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {"to": "aerialhell:aerial_hell"}
+    }
+  },
+  "requirements": [["entered_aerial_hell"]],
+  "rewards": {"function": "aerialhell:advancement_story_sound"},
+  "sends_telemetry_event": false
+}

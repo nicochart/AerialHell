@@ -31,11 +31,10 @@ public class DungeonCoreBlock extends Block
 		//setAreaProtected(worldIn, pos, true);
 	}
 	
-	@Override
-	public BlockState playerWillDestroy(Level world, BlockPos pos, BlockState state, Player player)
+	@Override public void playerWillDestroy(Level world, BlockPos pos, BlockState state, Player player)
 	{
 		setAreaProtected(world, pos, false);
-		return super.playerWillDestroy(world, pos, state, player);
+		super.playerWillDestroy(world, pos, state, player);
 	}
 
 	//triggered by onBreak (false) and by OnBlockPlacedMixin (true)

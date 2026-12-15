@@ -2,8 +2,6 @@ package fr.factionbedrock.aerialhell.BlockEntity;
 
 import fr.factionbedrock.aerialhell.Registry.AerialHellBlockEntities;
 import net.minecraft.core.BlockPos;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -16,6 +14,4 @@ public class AerialHellHangingSignBlockEntity extends SignBlockEntity
 
 	@Override public int getTextLineHeight() {return TEXT_LINE_HEIGHT;}
 	@Override public int getMaxTextLineWidth() {return MAX_TEXT_WIDTH;}
-
-	@Override public SoundEvent getSignInteractionFailedSoundEvent() {return SoundEvents.WAXED_HANGING_SIGN_INTERACT_FAIL;}
 }

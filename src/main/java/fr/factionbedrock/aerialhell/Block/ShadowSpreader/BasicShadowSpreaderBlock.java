@@ -20,9 +20,9 @@ public class BasicShadowSpreaderBlock extends Block implements ShadowSpreaderBlo
 
 	@Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {builder.add(CAN_SPREAD, AerialHellGrassBlock.SHIFTED_RENDER);}
 
-	@Override protected boolean isRandomlyTicking(BlockState state) {return state.getValue(CAN_SPREAD);}
+	@Override public boolean isRandomlyTicking(BlockState state) {return state.getValue(CAN_SPREAD);}
 
-	@Override protected void neighborChanged(BlockState state, Level world, BlockPos pos, Block neighborBlock, BlockPos neighborPos, boolean movedByPiston)
+	@Override public void neighborChanged(BlockState state, Level world, BlockPos pos, Block neighborBlock, BlockPos neighborPos, boolean movedByPiston)
 	{
 		super.neighborChanged(state, world, pos, neighborBlock, neighborPos, movedByPiston);
 		if (BlockHelper.canBeCorrupted(world, neighborPos, BlockHelper.CorruptionType.ANY))

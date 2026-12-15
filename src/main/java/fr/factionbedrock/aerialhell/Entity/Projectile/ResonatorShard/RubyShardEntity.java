@@ -12,5 +12,5 @@ public class RubyShardEntity extends AbstractResonatorShardEntity
 
     @Override protected float getShardDamage() {return 4.5F;}
 
-    @Override protected ItemStack getDefaultPickupItem() {return new ItemStack(AerialHellItems.RUBY_SHARD);}
+    @Override protected ItemStack getPickupItem() {return new ItemStack(AerialHellItems.RUBY_SHARD);}
 }

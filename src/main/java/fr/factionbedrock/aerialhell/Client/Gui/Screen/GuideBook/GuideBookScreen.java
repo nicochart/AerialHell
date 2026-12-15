@@ -47,19 +47,19 @@ public class GuideBookScreen extends Screen
     private static final int MAX_LINES_PER_VISUAL_PAGE = 17;
     private static final int MAX_LINES_PER_TECHNICAL_PAGE = MAX_LINES_PER_VISUAL_PAGE * 2;
 
-    private static final TextureInfo PAGE_TEXTURE = new TextureInfo(ResourceLocation.fromNamespaceAndPath(AerialHell.MODID, "textures/gui/guide_book/page.png"), BOOK_TEXTURE_WIDTH, BOOK_TEXTURE_HEIGHT);
-    private static final TextureInfo VERTICAL_SEPARATOR_8 = new TextureInfo(ResourceLocation.fromNamespaceAndPath(AerialHell.MODID, "textures/gui/guide_book/vertical_separator_8.png"), 10, 82);
-    private static final TextureInfo VERTICAL_SEPARATOR_9 = new TextureInfo(ResourceLocation.fromNamespaceAndPath(AerialHell.MODID, "textures/gui/guide_book/vertical_separator_9.png"), 10, 92);
-    private static final TextureInfo VERTICAL_SEPARATOR_16 = new TextureInfo(ResourceLocation.fromNamespaceAndPath(AerialHell.MODID, "textures/gui/guide_book/vertical_separator_16.png"), 8, 168);
-    private static final TextureInfo HORIZONTAL_SEPARATOR = new TextureInfo(ResourceLocation.fromNamespaceAndPath(AerialHell.MODID, "textures/gui/guide_book/horizontal_separator.png"), 166, 6);
-    private static final TextureInfo CROSSING_POINT = new TextureInfo(ResourceLocation.fromNamespaceAndPath(AerialHell.MODID, "textures/gui/guide_book/crossing_point.png"), 22, 22);
+    private static final TextureInfo PAGE_TEXTURE = new TextureInfo(new ResourceLocation(AerialHell.MODID, "textures/gui/guide_book/page.png"), BOOK_TEXTURE_WIDTH, BOOK_TEXTURE_HEIGHT);
+    private static final TextureInfo VERTICAL_SEPARATOR_8 = new TextureInfo(new ResourceLocation(AerialHell.MODID, "textures/gui/guide_book/vertical_separator_8.png"), 10, 82);
+    private static final TextureInfo VERTICAL_SEPARATOR_9 = new TextureInfo(new ResourceLocation(AerialHell.MODID, "textures/gui/guide_book/vertical_separator_9.png"), 10, 92);
+    private static final TextureInfo VERTICAL_SEPARATOR_16 = new TextureInfo(new ResourceLocation(AerialHell.MODID, "textures/gui/guide_book/vertical_separator_16.png"), 8, 168);
+    private static final TextureInfo HORIZONTAL_SEPARATOR = new TextureInfo(new ResourceLocation(AerialHell.MODID, "textures/gui/guide_book/horizontal_separator.png"), 166, 6);
+    private static final TextureInfo CROSSING_POINT = new TextureInfo(new ResourceLocation(AerialHell.MODID, "textures/gui/guide_book/crossing_point.png"), 22, 22);
 
-    private static final TextureInfo NAVIGATION_ARROW_PREVIOUS_PAGE = new TextureInfo(ResourceLocation.fromNamespaceAndPath(AerialHell.MODID, "textures/gui/guide_book/navigation_arrow_previous_page.png"), NAVIGATION_BUTTON_SIZE, NAVIGATION_BUTTON_SIZE);
-    private static final TextureInfo NAVIGATION_ARROW_PREVIOUS_PAGE_HOVERED = new TextureInfo(ResourceLocation.fromNamespaceAndPath(AerialHell.MODID, "textures/gui/guide_book/navigation_arrow_previous_page_hovered.png"), NAVIGATION_BUTTON_SIZE, NAVIGATION_BUTTON_SIZE);
-    private static final TextureInfo NAVIGATION_ARROW_NEXT_PAGE = new TextureInfo(ResourceLocation.fromNamespaceAndPath(AerialHell.MODID, "textures/gui/guide_book/navigation_arrow_next_page.png"), NAVIGATION_BUTTON_SIZE, NAVIGATION_BUTTON_SIZE);
-    private static final TextureInfo NAVIGATION_ARROW_NEXT_PAGE_HOVERED = new TextureInfo(ResourceLocation.fromNamespaceAndPath(AerialHell.MODID, "textures/gui/guide_book/navigation_arrow_next_page_hovered.png"), NAVIGATION_BUTTON_SIZE, NAVIGATION_BUTTON_SIZE);
-    private static final TextureInfo NAVIGATION_BUTTON_HOME_PAGE = new TextureInfo(ResourceLocation.fromNamespaceAndPath(AerialHell.MODID, "textures/gui/guide_book/navigation_button_home_page.png"), NAVIGATION_BUTTON_SIZE, NAVIGATION_BUTTON_SIZE);
-    private static final TextureInfo NAVIGATION_BUTTON_HOME_PAGE_HOVERED = new TextureInfo(ResourceLocation.fromNamespaceAndPath(AerialHell.MODID, "textures/gui/guide_book/navigation_button_home_page_hovered.png"), NAVIGATION_BUTTON_SIZE, NAVIGATION_BUTTON_SIZE);
+    private static final TextureInfo NAVIGATION_ARROW_PREVIOUS_PAGE = new TextureInfo(new ResourceLocation(AerialHell.MODID, "textures/gui/guide_book/navigation_arrow_previous_page.png"), NAVIGATION_BUTTON_SIZE, NAVIGATION_BUTTON_SIZE);
+    private static final TextureInfo NAVIGATION_ARROW_PREVIOUS_PAGE_HOVERED = new TextureInfo(new ResourceLocation(AerialHell.MODID, "textures/gui/guide_book/navigation_arrow_previous_page_hovered.png"), NAVIGATION_BUTTON_SIZE, NAVIGATION_BUTTON_SIZE);
+    private static final TextureInfo NAVIGATION_ARROW_NEXT_PAGE = new TextureInfo(new ResourceLocation(AerialHell.MODID, "textures/gui/guide_book/navigation_arrow_next_page.png"), NAVIGATION_BUTTON_SIZE, NAVIGATION_BUTTON_SIZE);
+    private static final TextureInfo NAVIGATION_ARROW_NEXT_PAGE_HOVERED = new TextureInfo(new ResourceLocation(AerialHell.MODID, "textures/gui/guide_book/navigation_arrow_next_page_hovered.png"), NAVIGATION_BUTTON_SIZE, NAVIGATION_BUTTON_SIZE);
+    private static final TextureInfo NAVIGATION_BUTTON_HOME_PAGE = new TextureInfo(new ResourceLocation(AerialHell.MODID, "textures/gui/guide_book/navigation_button_home_page.png"), NAVIGATION_BUTTON_SIZE, NAVIGATION_BUTTON_SIZE);
+    private static final TextureInfo NAVIGATION_BUTTON_HOME_PAGE_HOVERED = new TextureInfo(new ResourceLocation(AerialHell.MODID, "textures/gui/guide_book/navigation_button_home_page_hovered.png"), NAVIGATION_BUTTON_SIZE, NAVIGATION_BUTTON_SIZE);
 
     private float textScale;
 
@@ -637,7 +637,7 @@ public class GuideBookScreen extends Screen
                     .addTextureDisplay(alignedToRight(17).build(), 1.0F, "mob_effect/traitor", 25, 25, "effect.aerialhell.traitor")
                     .addParagraph(20, MAX_LINES_PER_TECHNICAL_PAGE - 1, (int)(LINE_WIDTH_NO_MARGIN * 0.14F), (int)(LINE_WIDTH_NO_MARGIN * 0.86F), Alignment.LEFT, "traitor_desc")
                     .addItemTexture(alignedToLeft(21).centerVerticallyOnLine().build(), 1.0F, () -> AerialHellItems.DISLOYAL_SWORD, false)
-                    .addItemStackTexture(alignedToLeft(24).build(), 1.0F, () -> ItemHelper.createPotionItemStack(Potions.INFESTED), false),
+                    .addItemStackTexture(alignedToLeft(24).build(), 1.0F, () -> ItemHelper.createPotionItemStack(Potions.WEAKNESS), false),
             new Page("enchantments_1", PAGE_TEXTURE, 25)
                     .addSimpleText(16, MAX_LINES_PER_TECHNICAL_PAGE - 1, LINE_WIDTH_NO_MARGIN, Alignment.LEFT, "51")
                     .addSimpleText(33, MAX_LINES_PER_TECHNICAL_PAGE - 1, LINE_WIDTH_NO_MARGIN, Alignment.RIGHT, "52")
@@ -1567,7 +1567,7 @@ public class GuideBookScreen extends Screen
 
         if (this.isHoveringHomeButton(mouseX, mouseY))
         {
-            this.navigateToPage(ALL_PAGES.getFirst());
+            this.navigateToPage(ALL_PAGES.get(0));
             return true;
         }
 
@@ -1606,9 +1606,10 @@ public class GuideBookScreen extends Screen
         return mouseX >= this.homePageNavigationButtonLeft && mouseX <= this.homePageNavigationButtonRight && mouseY >= this.navigationButtonTop && mouseY <= this.navigationButtonBottom;
     }
 
-    @Override public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
     {
-        super.renderBackground(graphics, mouseX, mouseY, partialTick);
+        super.render(graphics, mouseX, mouseY, partialTick);
+        //this.renderBackground(graphics);
 
         for (Tab tab : leftTabs.getTabs()) {tab.render(graphics, this.font, mouseX, mouseY, this.currentPage);}
         for (Tab tab : rightTabs.getTabs()) {tab.render(graphics, this.font, mouseX, mouseY, this.currentPage);}

@@ -32,9 +32,9 @@ public class VerticalGrowingPlantBlock extends Block
         this.registerDefaultState(this.stateDefinition.any().setValue(AGE, 0).setValue(TOP, true));
     }
 
-    @Override protected VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {return SHAPE;}
+    @Override public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {return SHAPE;}
 
-    @Override protected void tick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random)
+    @Override public void tick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random)
     {
         if (!state.canSurvive(world, pos)) {world.destroyBlock(pos, true);}
     }
@@ -86,7 +86,7 @@ public class VerticalGrowingPlantBlock extends Block
         return super.updateShape(state1, direction, state2, worldAccess, pos1, pos2);
     }
 
-    @Override protected boolean canSurvive(BlockState state, LevelReader world, BlockPos pos)
+    @Override public boolean canSurvive(BlockState state, LevelReader world, BlockPos pos)
     {
         BlockState blockState = world.getBlockState(pos.below());
         return blockState.is(this) || blockState.is(BlockTags.DIRT);

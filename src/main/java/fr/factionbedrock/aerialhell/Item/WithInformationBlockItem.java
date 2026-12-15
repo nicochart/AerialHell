@@ -7,17 +7,19 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import org.jetbrains.annotations.Nullable;
 
 public class WithInformationBlockItem extends BlockItem implements ExtraHoverTextItem
 {
 	public WithInformationBlockItem(Block block, Properties prop) {super(block, prop);}
 
-	@Override public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipAdder, TooltipFlag flag)
+	@Override public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltipAdder, TooltipFlag flag)
 	{
-		this.appendOptionalDescriptionsHoverText(context, tooltipAdder);
-		this.appendAbilityDescriptionHoverText(ClientHelper.getLocalPlayer(), context, tooltipAdder);
-		this.appendReactorMenuHoverText(ClientHelper.getLocalPlayer(), context, tooltipAdder);
+		this.appendOptionalDescriptionsHoverText(tooltipAdder);
+		this.appendAbilityDescriptionHoverText(ClientHelper.getLocalPlayer(), tooltipAdder);
+		this.appendReactorMenuHoverText(ClientHelper.getLocalPlayer(), tooltipAdder);
 	}
 
 	@Override public Item getSelf() {return this;}

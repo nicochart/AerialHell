@@ -22,9 +22,9 @@ public class ShadowLogBlock extends ShiftableLogBlock implements ShadowSpreaderB
 
 	@Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {super.createBlockStateDefinition(builder); builder.add(CAN_SPREAD);}
 
-	@Override protected boolean isRandomlyTicking(BlockState state) {return state.getValue(CAN_SPREAD);}
+	@Override public boolean isRandomlyTicking(BlockState state) {return state.getValue(CAN_SPREAD);}
 
-	@Override protected void neighborChanged(BlockState state, Level world, BlockPos pos, Block neighborBlock, BlockPos neighborPos, boolean movedByPiston)
+	@Override public void neighborChanged(BlockState state, Level world, BlockPos pos, Block neighborBlock, BlockPos neighborPos, boolean movedByPiston)
 	{
 		super.neighborChanged(state, world, pos, neighborBlock, neighborPos, movedByPiston);
 		if (BlockHelper.canBeCorrupted(world, neighborPos, BlockHelper.CorruptionType.ANY))

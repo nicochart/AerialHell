@@ -72,7 +72,7 @@ public class RubyWaterBucketItem extends Item
         BlockState blockstate = world.getBlockState(pos);
         Block block = blockstate.getBlock();
         boolean flag = blockstate.canBeReplaced(Fluids.WATER);
-        boolean flag1 = blockstate.isAir() || flag || block instanceof LiquidBlockContainer fluidFillableBlock && fluidFillableBlock.canPlaceLiquid(player, world, pos, blockstate, Fluids.WATER);
+        boolean flag1 = blockstate.isAir() || flag || block instanceof LiquidBlockContainer fluidFillableBlock && fluidFillableBlock.canPlaceLiquid(world, pos, blockstate, Fluids.WATER);
         if (!flag1)
         {
             return rayTrace != null && this.tryPlaceContainedLiquid(player, world, rayTrace.getBlockPos().relative(rayTrace.getDirection()), (BlockHitResult)null);
@@ -91,7 +91,7 @@ public class RubyWaterBucketItem extends Item
 
             return true;
         }
-        else if (block instanceof LiquidBlockContainer fluidFillableBlock && fluidFillableBlock.canPlaceLiquid(player, world,pos,blockstate, Fluids.WATER))
+        else if (block instanceof LiquidBlockContainer fluidFillableBlock && fluidFillableBlock.canPlaceLiquid(world,pos,blockstate, Fluids.WATER))
         {
             fluidFillableBlock.placeLiquid(world, pos, blockstate, Fluids.WATER.getSource(false));
             this.playEmptySound(player, world, pos);
@@ -118,7 +118,7 @@ public class RubyWaterBucketItem extends Item
 
     private boolean canBlockContainFluid(Level world, BlockPos posIn, BlockState blockstate)
     {
-        return blockstate.getBlock() instanceof LiquidBlockContainer fluidFillableBlock && fluidFillableBlock.canPlaceLiquid(null, world, posIn, blockstate, Fluids.WATER);
+        return blockstate.getBlock() instanceof LiquidBlockContainer fluidFillableBlock && fluidFillableBlock.canPlaceLiquid(world, posIn, blockstate, Fluids.WATER);
     }
 
     protected void playEmptySound(@Nullable Player player, LevelAccessor world, BlockPos pos)

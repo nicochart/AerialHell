@@ -244,6 +244,10 @@
       "aerialhell:mob/volucite_golem/ambient_mad"
     ]
   },
+  "entity.volucite_golem.shoot": {
+    "subtitle": "subtitles.aerialhell.entity.volucite_golem.shoot",
+    "sounds": ["aerialhell:mob/volucite_golem/shoot"]
+  },
   "entity.keeper_of_volucite_keys.ambient": {
     "subtitle": "subtitles.aerialhell.entity.keeper_of_volucite_keys.ambient",
     "sounds": [
@@ -567,5 +571,14 @@
        "aerialhell:portal/portal4",
        "aerialhell:portal/portal5"
     ]
+  },
+  "block.backport_heavy_core.hit": {
+    "sounds": [
+      "aerialhell:block/backport_heavy_core/step1",
+      "aerialhell:block/backport_heavy_core/step2",
+      "aerialhell:block/backport_heavy_core/step3",
+      "aerialhell:block/backport_heavy_core/step4"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
   }
 }

@@ -1,9 +1,10 @@
 package fr.factionbedrock.aerialhell.Block.DungeonCores;
 
+import net.minecraft.world.InteractionHand;
+
 import fr.factionbedrock.aerialhell.Block.GlyphBlock;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -27,10 +28,10 @@ public class CoreProtectedGlyphBlock extends GlyphBlock
 		return state.getValue(CORE_PROTECTED);
 	}
 
-	@Override public InteractionResult useWithoutItem(BlockState state, Level world, net.minecraft.core.BlockPos pos, Player player, BlockHitResult hit)
+	@Override public InteractionResult use(BlockState state, Level world, net.minecraft.core.BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit)
 	{
 		if (!player.isCreative() && this.isProtected(state)) {return InteractionResult.PASS;}
-		else {return super.useWithoutItem(state, world, pos, player, hit);}
+		else {return super.use(state, world, pos, player, hand, hit);}
 	}
 	
 	@Override
@@ -38,20 +39,5 @@ public class CoreProtectedGlyphBlock extends GlyphBlock
 	{
 		builder.add(CORE_PROTECTED);
 		super.createBlockStateDefinition(builder);
-	}
-
-	@Override
-	public float getDestroyProgress(BlockState state, Player player, BlockGetter world, net.minecraft.core.BlockPos pos)
-	{
-		float f = state.getDestroySpeed(world, pos);
-		if (f == -1.0F || isProtected(state))
-		{
-			return 0.0F;
-		}
-		else
-		{
-			int i = player.hasCorrectToolForDrops(state) ? 30 : 100;
-			return player.getDestroySpeed(state) / f / (float)i;
-		}
 	}
 }

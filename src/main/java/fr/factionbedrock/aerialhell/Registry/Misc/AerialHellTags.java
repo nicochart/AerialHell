@@ -1,6 +1,7 @@
 package fr.factionbedrock.aerialhell.Registry.Misc;
 
 import fr.factionbedrock.aerialhell.AerialHell;
+import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -9,6 +10,7 @@ import net.minecraft.world.entity.decoration.PaintingVariant;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.material.Fluid;
 
@@ -104,9 +106,11 @@ public class AerialHellTags
 
 		public static final TagKey<Block> LANTERN = tag("lantern");
 
-		public static final TagKey<Block> FEATURE_CAN_REPLACE = tag("feature_can_replace");
+		public static final TagKey<Block> AERIALHELL_LANTERN = tag("aerialhell_lantern");
 
 		public static final TagKey<Block> SLIPPERY_SAND = tag("slippery_sand");
+
+		public static final TagKey<Block> FEATURE_CAN_REPLACE = tag("feature_can_replace");
 
 		public static final TagKey<Block> SLIPPERY_SAND_GLASS = tag("slippery_sand_glass");
 
@@ -153,6 +157,8 @@ public class AerialHellTags
 		public static final TagKey<Item> CHESTS = tag("chests");
 
 		public static final TagKey<Item> RESONATOR_SHARDS = tag("resonator_shards");
+
+		public static final TagKey<Item> RESONATORS = tag("resonators");
 
 		public static final TagKey<Item> AERIALHELL_PLANKS = tag("aerialhell_planks");
 
@@ -210,9 +216,11 @@ public class AerialHellTags
 
 		public static final TagKey<EntityType<?>> SKY_CACTUS_COLLISION_IMMUNE = tag("sky_cactus_collision_immune");
 
+		public static final TagKey<EntityType<?>> SENSITIVE_TO_VULNERABILITY = tag("sensitive_to_vulnerability_enchantment");
+
 		public static final TagKey<EntityType<?>> CHAINED_GOD_DRAG_IMMUNE = tag("chained_god_drag_immune");
 
-		private static TagKey<EntityType<?>> tag(String name) {return TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(AerialHell.MODID, name));}
+		private static TagKey<EntityType<?>> tag(String name) {return TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation(AerialHell.MODID, name));}
 	}
 
 	public static class Fluids
@@ -234,6 +242,16 @@ public class AerialHellTags
 		private static TagKey<Structure> tag(String name)
 		{
 			return TagKey.create(Registries.STRUCTURE, AerialHell.id( name));
+		}
+	}
+
+	public static class ConfiguredFeatures
+	{
+		public static final TagKey<ConfiguredFeature<?, ?>> CANT_PLACE_IN_DUNGEONS = tag("cant_place_in_dungeons");
+
+		private static TagKey<ConfiguredFeature<?, ?>> tag(String name)
+		{
+			return TagKey.create(Registries.CONFIGURED_FEATURE, AerialHell.id(name));
 		}
 	}
 

@@ -1,32 +1,35 @@
 package fr.factionbedrock.aerialhell.Registry.Worldgen;
 
-import java.util.Optional;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.level.block.grower.TreeGrower;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.grower.AbstractMegaTreeGrower;
+import net.minecraft.world.level.block.grower.AbstractTreeGrower;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 
 public class AerialHellTreeGrowers
 {
-    public static final TreeGrower AERIAL_TREE = createSimpleTreeGrower("aerial_tree", Optional.of(AerialHellConfiguredFeatures.AERIAL_TREE));
-    public static final TreeGrower COPPER_PINE = createSimpleTreeGrower("copper_pine", Optional.of(AerialHellConfiguredFeatures.COPPER_PINE));
-    public static final TreeGrower GOLDEN_BEECH = createSimpleTreeGrower("golden_beech", Optional.of(AerialHellConfiguredFeatures.GOLDEN_BEECH));
-    public static final TreeGrower LAPIS_ROBINIA = createSimpleTreeGrower("lapis_robinia", Optional.of(AerialHellConfiguredFeatures.LAPIS_ROBINIA));
-    public static final TreeGrower PURPLE_SHADOW_PINE = createSimpleMegaTreeGrower("purple_shadow_pine", Optional.of(AerialHellConfiguredFeatures.MEGA_PURPLE_SHADOW_PINE), Optional.of(AerialHellConfiguredFeatures.PURPLE_SHADOW_PINE));
-    public static final TreeGrower SHADOW_PINE = createSimpleMegaTreeGrower("shadow_pine", Optional.of(AerialHellConfiguredFeatures.MEGA_SHADOW_PINE), Optional.of(AerialHellConfiguredFeatures.SHADOW_PINE));
-    public static final TreeGrower STELLAR_JUNGLE_TREE = createSimpleMegaTreeGrower("stellar_jungle_tree", Optional.of(AerialHellConfiguredFeatures.MEGA_STELLAR_JUNGLE_TREE), Optional.of(AerialHellConfiguredFeatures.STELLAR_JUNGLE_TREE));
+    public static final AbstractTreeGrower AERIAL_TREE = createSimpleTreeGrower(AerialHellConfiguredFeatures.AERIAL_TREE);
+    public static final AbstractTreeGrower COPPER_PINE = createSimpleTreeGrower(AerialHellConfiguredFeatures.COPPER_PINE);
+    public static final AbstractTreeGrower GOLDEN_BEECH = createSimpleTreeGrower(AerialHellConfiguredFeatures.GOLDEN_BEECH);
+    public static final AbstractTreeGrower LAPIS_ROBINIA = createSimpleTreeGrower(AerialHellConfiguredFeatures.LAPIS_ROBINIA);
+    public static final AbstractTreeGrower PURPLE_SHADOW_PINE = createSimpleMegaTreeGrower(AerialHellConfiguredFeatures.MEGA_PURPLE_SHADOW_PINE, AerialHellConfiguredFeatures.PURPLE_SHADOW_PINE);
+    public static final AbstractTreeGrower SHADOW_PINE = createSimpleMegaTreeGrower(AerialHellConfiguredFeatures.MEGA_SHADOW_PINE, AerialHellConfiguredFeatures.SHADOW_PINE);
+    public static final AbstractTreeGrower STELLAR_JUNGLE_TREE = createSimpleMegaTreeGrower(AerialHellConfiguredFeatures.MEGA_STELLAR_JUNGLE_TREE, AerialHellConfiguredFeatures.STELLAR_JUNGLE_TREE);
 
-    private static TreeGrower createSimpleTreeGrower(String name, Optional<ResourceKey<ConfiguredFeature<?, ?>>> tree)
+    private static AbstractTreeGrower createSimpleTreeGrower(ResourceKey<ConfiguredFeature<?, ?>> tree)
     {
-        return createSimpleMegaTreeGrower(name, Optional.empty(), tree);
+        return new AbstractTreeGrower()
+        {
+            @Override protected ResourceKey<ConfiguredFeature<?, ?>> getConfiguredFeature(RandomSource random, boolean hasFlowers) {return tree;}
+        };
     }
 
-    private static TreeGrower createSimpleMegaTreeGrower(String name, Optional<ResourceKey<ConfiguredFeature<?, ?>>> megaTree, Optional<ResourceKey<ConfiguredFeature<?, ?>>> tree)
+    private static AbstractTreeGrower createSimpleMegaTreeGrower(ResourceKey<ConfiguredFeature<?, ?>> megaTree, ResourceKey<ConfiguredFeature<?, ?>> tree)
     {
-        return createTreeGrower(name, 0.0F, megaTree,Optional.empty(), tree, Optional.empty(), Optional.empty(), Optional.empty());
-    }
-
-    private static TreeGrower createTreeGrower(String name, float secondaryChance, Optional<ResourceKey<ConfiguredFeature<?, ?>>> megaTree, Optional<ResourceKey<ConfiguredFeature<?, ?>>> secondaryMegaTree, Optional<ResourceKey<ConfiguredFeature<?, ?>>> tree, Optional<ResourceKey<ConfiguredFeature<?, ?>>> secondaryTree, Optional<ResourceKey<ConfiguredFeature<?, ?>>> flowers, Optional<ResourceKey<ConfiguredFeature<?, ?>>> secondaryFlowers)
-    {
-        return new TreeGrower(name, secondaryChance, megaTree, secondaryMegaTree, tree, secondaryTree, flowers, secondaryFlowers);
+        return new AbstractMegaTreeGrower()
+        {
+            @Override protected ResourceKey<ConfiguredFeature<?, ?>> getConfiguredFeature(RandomSource random, boolean hasFlowers) {return tree;}
+            @Override protected ResourceKey<ConfiguredFeature<?, ?>> getConfiguredMegaFeature(RandomSource random) {return megaTree;}
+        };
     }
 }

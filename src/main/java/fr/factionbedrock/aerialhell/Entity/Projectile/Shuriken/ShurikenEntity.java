@@ -3,7 +3,6 @@ package fr.factionbedrock.aerialhell.Entity.Projectile.Shuriken;
 import fr.factionbedrock.aerialhell.Registry.AerialHellDamageTypes;
 import fr.factionbedrock.aerialhell.Registry.AerialHellSoundEvents;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -56,9 +55,9 @@ public class ShurikenEntity extends ThrowableProjectile
 		this.discard();
 	}
 
-	@Override protected void defineSynchedData(SynchedEntityData.Builder builder) {}
+	@Override protected void defineSynchedData() {}
 
-	@Override protected double getDefaultGravity() {return 0.04F;}
+	@Override protected float getGravity() {return 0.04F;}
 	protected SoundEvent getShootSound() {return AerialHellSoundEvents.ENTITY_SHURIKEN_SHOOT;}
 
 	protected void applyEntityImpactEffect(HitResult result) {} //override this is you want specific impact effect

@@ -28,7 +28,7 @@ public class Tab
     public Tab(String name, ToIntFunction<Boolean> width, ToIntFunction<Boolean> height, Supplier<Integer> bookLeft, Supplier<Integer> bookTop, ToIntFunction<Boolean> relativeXPos, ToIntFunction<Boolean> relativeYPos, ToFloatFunc<Boolean> blitU, ToFloatFunc<Boolean> blitV, int startPageIndex, int endPageIndex)
     {
         this.key = "aerialhell.guide_book.tab." + name;
-        this.texture = ResourceLocation.fromNamespaceAndPath(AerialHell.MODID, "textures/gui/guide_book/tab/"+name+".png");
+        this.texture = new ResourceLocation(AerialHell.MODID, "textures/gui/guide_book/tab/"+name+".png");
         this.bookLeft = bookLeft;
         this.bookTop = bookTop;
         this.width = width;

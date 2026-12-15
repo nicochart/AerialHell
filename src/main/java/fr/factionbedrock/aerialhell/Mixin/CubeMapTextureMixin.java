@@ -18,7 +18,7 @@ public class CubeMapTextureMixin
         {
             if (LoadedConfigParams.USE_CUSTOM_MAIN_MENU_BACKGROUND)
             {
-                return ResourceLocation.fromNamespaceAndPath(AerialHell.MODID, "textures/gui/title/background/panorama");
+                return new ResourceLocation(AerialHell.MODID, "textures/gui/title/background/panorama");
             }
         }
         return originalLocation;

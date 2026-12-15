@@ -11,7 +11,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -24,7 +23,7 @@ public class SolidEtherBlock extends CollisionConditionHalfTransparentBlock
 	
 	public SolidEtherBlock(BlockBehaviour.Properties settings)
 	{
-		super(settings.isValidSpawn(Blocks::never));
+		super(settings.isValidSpawn((state, blockGetter, blockPos, entityType) -> false));
 	}
 
 	@Override public void livingEntityInside(BlockState state, Level world, BlockPos pos, LivingEntity entity)

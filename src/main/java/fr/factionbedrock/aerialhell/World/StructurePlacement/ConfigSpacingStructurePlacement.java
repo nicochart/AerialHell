@@ -2,10 +2,10 @@ package fr.factionbedrock.aerialhell.World.StructurePlacement;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
-import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import fr.factionbedrock.aerialhell.Config.LoadedConfigParams;
 import net.minecraft.core.Vec3i;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadType;
 
@@ -14,19 +14,21 @@ import java.util.Optional;
 //RandomSpreadStructurePlacement but with spacing from config instead of structure set json file
 public class ConfigSpacingStructurePlacement extends RandomSpreadStructurePlacement
 {
-    public static final MapCodec<ConfigSpacingStructurePlacement> CODEC = RecordCodecBuilder.<ConfigSpacingStructurePlacement>mapCodec(
-                    configPlacementInstance -> placementCodec(configPlacementInstance)
+    public static final Codec<ConfigSpacingStructurePlacement> CODEC = ExtraCodecs.validate(
+            RecordCodecBuilder.mapCodec(
+                    instance -> placementCodec(instance)
                             .and(
-                                    configPlacementInstance.group(
+                                    instance.group(
                                             Codec.intRange(0, 4096).fieldOf("separation").forGetter(ConfigSpacingStructurePlacement::separation),
                                             RandomSpreadType.CODEC
                                                     .optionalFieldOf("spread_type", RandomSpreadType.LINEAR)
                                                     .forGetter(ConfigSpacingStructurePlacement::spreadType)
                                     )
                             )
-                            .apply(configPlacementInstance, ConfigSpacingStructurePlacement::new)
-            )
-            .validate(ConfigSpacingStructurePlacement::validate);
+                            .apply(instance, ConfigSpacingStructurePlacement::new)
+            ),
+            ConfigSpacingStructurePlacement::validate
+    ).codec();
 
     private static DataResult<ConfigSpacingStructurePlacement> validate(ConfigSpacingStructurePlacement placement) {return placement.spacing() <= placement.separation() ? DataResult.error(() -> "Spacing has to be larger than separation") : DataResult.success(placement);}
 

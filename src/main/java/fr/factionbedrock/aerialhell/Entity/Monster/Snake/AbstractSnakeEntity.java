@@ -122,7 +122,7 @@ public abstract class AbstractSnakeEntity extends AbstractCustomHurtMonsterEntit
         while (nextBodyPart != null)
         {
             count++;
-            if (nextBodyPart.onGround() || nextBodyPart.isInLiquid()) {fallingCount = 0;}
+            if (nextBodyPart.onGround() || nextBodyPart.isInWaterOrBubble() || nextBodyPart.isInLava()) {fallingCount = 0;}
             else {fallingCount++;}
             nextBodyPart = nextBodyPart.nextBodyPart;
         }
@@ -149,15 +149,14 @@ public abstract class AbstractSnakeEntity extends AbstractCustomHurtMonsterEntit
 
     @Override public boolean isPersistenceRequired() {return !this.isHead();}
 
-    @Override protected void triggerOnDeathMobEffects(RemovalReason reason)
+    @Override public void remove(Entity.RemovalReason reason)
     {
-        //super.triggerOnDeathMobEffects is called in sendRemove
-        AbstractSnakeEntity head = this.isHead() ? this : this.getHead(); //head = this (should be) because other body parts are persistent
+        AbstractSnakeEntity head = this.isHead() ? this : this.getHead();
         if (head != null)
         {
             head.sendRemove(reason, this, SendDirection.BACKWARD);
         }
-        super.triggerOnDeathMobEffects(reason);
+        super.remove(reason);
     }
 
     @Override public void tick()
@@ -290,7 +289,7 @@ public abstract class AbstractSnakeEntity extends AbstractCustomHurtMonsterEntit
     }
 
     @Override @Nullable
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficultyIn, MobSpawnType reason, @Nullable SpawnGroupData spawnDataIn)
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficultyIn, MobSpawnType reason, @Nullable SpawnGroupData spawnDataIn, @Nullable CompoundTag compoundTag)
     {
         if (this.isHead()) {this.head = this;}
         if (this.getBodyPartId() < this.length && !this.isCut() && this.getNextBodyPart() == null)
@@ -298,7 +297,7 @@ public abstract class AbstractSnakeEntity extends AbstractCustomHurtMonsterEntit
             this.nextBodyPart = this.summonNextBodyPart();
             if (this.nextBodyPart != null)
             {
-                this.nextBodyPart.finalizeSpawn(level, difficultyIn, reason, spawnDataIn);
+                this.nextBodyPart.finalizeSpawn(level, difficultyIn, reason, spawnDataIn, compoundTag);
             }
         }
         return spawnDataIn;
@@ -397,7 +396,7 @@ public abstract class AbstractSnakeEntity extends AbstractCustomHurtMonsterEntit
         if (!this.isRemoved())
         {
             this.setRemoved(reason);
-            super.triggerOnDeathMobEffects(reason); //do not call this.triggerOnDeathMobEffects here. Will infinite loop : this.triggerOnDeathMobEffects -> sendRemove -> this.triggerOnDeathMobEffects -> sendRemove -> ...
+            super.remove(reason); //do not call this.remove here. Will infinite loop : this.triggerOnDeathMobEffects -> sendRemove -> this.triggerOnDeathMobEffects -> sendRemove -> ...
         }
     }
 
@@ -489,11 +488,11 @@ public abstract class AbstractSnakeEntity extends AbstractCustomHurtMonsterEntit
         return next;
     }
 
-    @Override protected void defineSynchedData(SynchedEntityData.Builder builder)
+    @Override protected void defineSynchedData()
     {
-        super.defineSynchedData(builder);
-        builder.define(BODY_PART_ID, 0);
-        builder.define(IS_CUT, false);
+        super.defineSynchedData();
+        this.entityData.define(BODY_PART_ID, 0);
+        this.entityData.define(IS_CUT, false);
     }
 
     @Override public void addAdditionalSaveData(CompoundTag valueOutput)
@@ -519,8 +518,8 @@ public abstract class AbstractSnakeEntity extends AbstractCustomHurtMonsterEntit
         }
     }
 
-    @Override public boolean canChangeDimensions(Level source, Level dest) {return false;}
-    @Override protected void dropExperience(Entity entity) {if (this.isHead()) {super.dropExperience(entity);}}
+    @Override public boolean canChangeDimensions() {return false;}
+    @Override protected void dropExperience() {if (this.isHead()) {super.dropExperience();}}
     @Override public EntityType<AbstractSnakeEntity> getType() {return (EntityType<AbstractSnakeEntity>) super.getType();}
     @Override public boolean causeFallDamage(float distance, float damageMultiplier, DamageSource source)
     {

@@ -33,7 +33,6 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -208,10 +207,7 @@ public class LunaticPriestEntity extends AbstractBossEntity implements GoalCondi
 		if (flag)
 		{
 			attackedEntity.setDeltaMovement(attackedEntity.getDeltaMovement().x, (double)0.4F, attackedEntity.getDeltaMovement().z);
-			if (this.level() instanceof ServerLevel serverLevel)
-			{
-				EnchantmentHelper.doPostAttackEffects(serverLevel, attackedEntity, damagesource);
-			}
+			this.doEnchantDamageEffects(this, attackedEntity);
 		}
 
 		this.playSound(SoundEvents.IRON_GOLEM_ATTACK, 1.0F, 1.0F);

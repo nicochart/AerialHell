@@ -1,5 +1,10 @@
 package fr.factionbedrock.aerialhell.Block;
 
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
+
 import fr.factionbedrock.aerialhell.BlockEntity.AerialHellBarrelBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -35,7 +40,7 @@ public class AerialHellBarrelBlock extends BarrelBlock
 	}
 
 	@Override
-	public InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit)
+	public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand handIn, BlockHitResult hit)
 	{
 		if (world.isClientSide())
 		{
@@ -66,7 +71,7 @@ public class AerialHellBarrelBlock extends BarrelBlock
 
 	@Override public RenderShape getRenderShape(BlockState state) {return RenderShape.MODEL;}
 
-	/*@Override TODO where is set the custom name ?
+	@Override
 	public void setPlacedBy(Level world, BlockPos pos, BlockState state, @Nullable LivingEntity placer,	ItemStack stack)
 	{
 		if (stack.hasCustomHoverName())
@@ -77,5 +82,5 @@ public class AerialHellBarrelBlock extends BarrelBlock
 				((AerialHellBarrelBlockEntity) blockEntity).setCustomName(stack.getHoverName());
 			}
 		}
-	}*/
+	}
 }

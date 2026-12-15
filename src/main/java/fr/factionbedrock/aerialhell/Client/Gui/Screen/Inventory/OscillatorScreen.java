@@ -16,6 +16,6 @@ public class OscillatorScreen extends AbstractFurnaceScreen<OscillatorMenu>
 
 	public OscillatorScreen(OscillatorMenu container, Inventory inventory, Component name)
 	{
-		super(container, new SmeltingRecipeBookComponent(), inventory, name, OSCILLATOR_GUI_TEXTURES, LIT_PROGRESS_SPRITE, OSCILLATING_PROGRESS_SPRITE);
+		super(container, new SmeltingRecipeBookComponent(), inventory, name, OSCILLATOR_GUI_TEXTURES);
 	}
 }

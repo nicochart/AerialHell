@@ -10,7 +10,7 @@ public interface RarityMixin
 {
     //enums have two invisible parameters (name and index in the enum) to add in the invoker
     @Invoker("<init>")
-    static Rarity invokeConstructor(String enumName, int enumIndex, int rarityIndex, String rarityName, ChatFormatting formatting)
+    static Rarity invokeConstructor(String enumName, int enumIndex, ChatFormatting formatting)
     {
         throw new AssertionError();
     }

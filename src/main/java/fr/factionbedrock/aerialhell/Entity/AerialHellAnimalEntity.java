@@ -1,5 +1,6 @@
 package fr.factionbedrock.aerialhell.Entity;
 
+
 import fr.factionbedrock.aerialhell.Registry.AerialHellBlocks;
 import fr.factionbedrock.aerialhell.Registry.AerialHellItems;
 import net.minecraft.core.BlockPos;
@@ -26,7 +27,7 @@ public abstract class AerialHellAnimalEntity extends Animal
 		this.goalSelector.addGoal(0, new FloatGoal(this));
 		this.goalSelector.addGoal(1, new PanicGoal(this, 1.25));
 		this.goalSelector.addGoal(2, new BreedGoal(this, 1.0));
-		this.goalSelector.addGoal(3, new TemptGoal(this, 1.1, this::isFood, false));
+		this.goalSelector.addGoal(3, new fr.factionbedrock.aerialhell.Entity.AI.TemptGoal(this, 1.1, this::isFood, false));
 		this.goalSelector.addGoal(4, new FollowParentGoal(this, 1.1));
 		this.goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 1.0));
 		this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 6.0F));

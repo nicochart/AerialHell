@@ -1,5 +1,7 @@
 package fr.factionbedrock.aerialhell.Util;
 
+import net.minecraft.server.level.ServerPlayer;
+
 import fr.factionbedrock.aerialhell.Client.Registry.AerialHellParticleTypes;
 import fr.factionbedrock.aerialhell.Entity.AerialHellAnimalEntity;
 import fr.factionbedrock.aerialhell.Entity.Bosses.ChainedGodEntity;
@@ -31,23 +33,17 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 import java.util.function.BiFunction;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
-
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundChunksBiomesPacket;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.animal.Chicken;
@@ -156,31 +152,16 @@ public class EntityHelper
     public static boolean hasSolidEtherWalkerEnchantment(LivingEntity entity)
     {
         return hasEnchantment(entity, AerialHellEnchantments.SOLID_ETHER_WALKER);
-        /*for (ItemStack equipmentItem : entity.getAllSlots())
-        {
-            return EnchantmentHelper.getTagEnchantmentLevel(enchantment.get(), equipmentItem) > 0;
-        }*/
     }
 
-    public static boolean hasEnchantment(LivingEntity entity, ResourceKey<Enchantment> enchantmentKey)
+    public static boolean hasEnchantment(LivingEntity entity, Enchantment enchantment)
     {
-        Optional<Holder.Reference<Enchantment>> enchantment = entity.registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolder(enchantmentKey);
-        if (enchantment.isPresent())
-        {
-            return EnchantmentHelper.getEnchantmentLevel(enchantment.get(), entity) > 0;
-        }
-        return false;
+        return EnchantmentHelper.getEnchantmentLevel(enchantment, entity) > 0;
     }
 
-    public static boolean hasEnchantment(LivingEntity entity, ItemStack stack, ResourceKey<Enchantment> enchantmentKey)
+    public static boolean hasEnchantment(LivingEntity entity, ItemStack stack, Enchantment enchantment)
     {
-        Optional<Holder.Reference<Enchantment>> enchantment = entity.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).get(enchantmentKey);
-        if (enchantment.isPresent())
-        {
-            return EnchantmentHelper.getItemEnchantmentLevel(enchantment.get(), stack) > 0;
-
-        }
-        return false;
+        return EnchantmentHelper.getItemEnchantmentLevel(enchantment, stack) > 0;
     }
 
     public static void applyTraitorEffectTo(LivingEntity livingEntity)
@@ -226,6 +207,8 @@ public class EntityHelper
             entity.level().addParticle(AerialHellParticleTypes.SHADOW_TROLL_BAT, entity.getX() + rand.nextFloat() - 0.5, entity.getY() + 2 * rand.nextFloat(), entity.getZ() + rand.nextFloat() - 0.5, 2 * (rand.nextFloat()) - 0.5, -0.3D, 2 * (rand.nextFloat() - 0.5));
         }
     }
+
+    public static EquipmentSlot getSlotForHand(InteractionHand hand) {return hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND;}
 
     public static boolean isLivingEntityMisleadingLunar(LivingEntity entity)
     {

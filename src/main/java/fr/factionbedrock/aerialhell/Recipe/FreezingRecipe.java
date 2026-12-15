@@ -3,6 +3,7 @@ package fr.factionbedrock.aerialhell.Recipe;
 import fr.factionbedrock.aerialhell.Registry.AerialHellBlocks;
 import fr.factionbedrock.aerialhell.Registry.AerialHellRecipes;
 import fr.factionbedrock.aerialhell.Registry.AerialHellRecipes.RecipeTypes;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.CookingBookCategory;
@@ -12,9 +13,9 @@ import net.minecraft.world.item.crafting.SimpleCookingSerializer;
 
 public class FreezingRecipe extends AbstractCookingRecipe
 {
-	public FreezingRecipe(String group, CookingBookCategory category, Ingredient ingredient, ItemStack result, float experience, int cookingTime)
+	public FreezingRecipe(ResourceLocation id, String group, CookingBookCategory category, Ingredient ingredient, ItemStack result, float experience, int cookingTime)
 	{
-		super(RecipeTypes.FREEZING, group, category, ingredient, result, experience, cookingTime);
+		super(RecipeTypes.FREEZING, id, group, category, ingredient, result, experience, cookingTime);
 	}
 
 	@Override public ItemStack getToastSymbol() {return new ItemStack(AerialHellBlocks.FREEZER);}

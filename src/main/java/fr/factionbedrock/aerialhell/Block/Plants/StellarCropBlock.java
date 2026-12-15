@@ -21,7 +21,7 @@ public class StellarCropBlock extends CropBlock
 
     @Override protected ItemLike getBaseSeedId() {return this == AerialHellBlocks.STELLAR_WHEAT ? AerialHellItems.STELLAR_WHEAT_SEEDS : AerialHellItems.BLUE_MEANIE_SPORES;}
 
-    @Override protected void randomTick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random)
+    @Override public void randomTick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random)
     {
         if (world.getRawBrightness(pos, 0) >= 9)
         {

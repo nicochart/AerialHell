@@ -1,5 +1,7 @@
 package fr.factionbedrock.aerialhell.Config;
 
+import net.minecraft.util.Mth;
+
 public class LoadedConfigParams
 {
     public static float SHADOW_SPREAD_SPEED_MULTIPLIER;
@@ -16,6 +18,6 @@ public class LoadedConfigParams
         ENABLE_SHADOW_BIND_TEXTURE_SHIFT = config.enableShadowBindTextureShift;
         DO_BOSS_GRIEFING = config.doBossGriefing;
         USE_CUSTOM_MAIN_MENU_BACKGROUND = config.useCustomMainMenuBackground;
-        OVERWORLD_ABANDONNED_PORTAL_SPACING_OVERRIDE = Math.clamp(config.overworldAbandonnedPortalSpacingOverride, 9, 4096);
+        OVERWORLD_ABANDONNED_PORTAL_SPACING_OVERRIDE = Mth.clamp(config.overworldAbandonnedPortalSpacingOverride, 9, 4096);
     }
 }

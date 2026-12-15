@@ -18,7 +18,7 @@ import java.awt.*;
 public class GlidingTurtleSaddleLayer extends RenderLayer<GlidingTurtleEntity, GlidingTurtleModel>
 {
    private final GlidingTurtleSaddleModel saddleModel;
-   private static final ResourceLocation GLIDING_TURTLE_SADDLE = ResourceLocation.fromNamespaceAndPath(AerialHell.MODID, "textures/entity/gliding_turtle/gliding_turtle_saddle.png");
+   private static final ResourceLocation GLIDING_TURTLE_SADDLE = new ResourceLocation(AerialHell.MODID, "textures/entity/gliding_turtle/gliding_turtle_saddle.png");
 
    public GlidingTurtleSaddleLayer(RenderLayerParent<GlidingTurtleEntity, GlidingTurtleModel> layerParent, GlidingTurtleSaddleModel saddleModel)
    {
@@ -36,7 +36,7 @@ public class GlidingTurtleSaddleLayer extends RenderLayer<GlidingTurtleEntity, G
 
          VertexConsumer vertexConsumer = buffer.getBuffer(RenderType.entityCutout(GLIDING_TURTLE_SADDLE));
 
-         this.saddleModel.renderToBuffer(poseStack, vertexConsumer, packedLight, LivingEntityRenderer.getOverlayCoords(entity, 0.0F), new Color(1.0F, 1.0F, 1.0F, 1.0F).getRGB());
+         this.saddleModel.renderToBuffer(poseStack, vertexConsumer, packedLight, LivingEntityRenderer.getOverlayCoords(entity, 0.0F), 1.0F, 1.0F, 1.0F, 1.0F);
       }
    }
 }

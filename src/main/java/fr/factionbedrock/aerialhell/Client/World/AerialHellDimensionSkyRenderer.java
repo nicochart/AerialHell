@@ -5,7 +5,6 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.BufferUploader;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.MeshData;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexBuffer;
@@ -27,7 +26,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.material.FogType;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
-import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 public class AerialHellDimensionSkyRenderer
@@ -41,17 +39,21 @@ public class AerialHellDimensionSkyRenderer
 	// Copy from net.minecraft.client.renderer.LevelRenderer
 	private static void generateStars()
 	{
+		Tesselator tesselator = Tesselator.getInstance();
+		BufferBuilder bufferbuilder = tesselator.getBuilder();
+		RenderSystem.setShader(GameRenderer::getPositionShader);
 		if (starBuffer != null) {starBuffer.close();}
 
 		starBuffer = new VertexBuffer(VertexBuffer.Usage.STATIC);
+		BufferBuilder.RenderedBuffer renderedBuffer = renderStars(bufferbuilder);
 		starBuffer.bind();
-		starBuffer.upload(renderStars(Tesselator.getInstance()));
+		starBuffer.upload(renderedBuffer);
 		VertexBuffer.unbind();
 	}
 
-	// Copy from net.minecraft.client.renderer.WorldRenderer renderSky(PoseStack matrixStackIn, float partialTicks) function, only overworld part
+	// Copy from net.minecraft.client.renderer.LevelRenderer renderSky(PoseStack matrixStackIn, float partialTicks) function, only overworld part
 	@SuppressWarnings("deprecation")
-	public static boolean render(ClientLevel world, Matrix4f projectionMatrix, Matrix4f modelViewMatrix, float partialTicks, Camera camera, boolean isFoggy, Runnable setupFog)
+	public static boolean render(ClientLevel world, PoseStack matrixstack, Matrix4f projectionMatrix, float partialTicks, Camera camera, boolean isFoggy, Runnable setupFog)
 	{
 		LevelRenderer worldRenderer = Minecraft.getInstance().levelRenderer;
 		setupFog.run();
@@ -60,53 +62,20 @@ public class AerialHellDimensionSkyRenderer
 			FogType fogtype = camera.getFluidInCamera();
 			if (fogtype != FogType.POWDER_SNOW && fogtype != FogType.LAVA && !doesMobEffectBlockSky(camera))
 			{
-				PoseStack matrixstack = new PoseStack();
-				matrixstack.mulPose(projectionMatrix);
-
 				Vec3 vec3 = world.getSkyColor(camera.getPosition(), partialTicks);
 				float f = (float)vec3.x;
 				float f1 = (float)vec3.y;
 				float f2 = (float)vec3.z;
 				FogRenderer.levelFogColor();
-				Tesselator tesselator = Tesselator.getInstance();
+				BufferBuilder bufferbuilder = Tesselator.getInstance().getBuilder();
 				RenderSystem.depthMask(false);
 				RenderSystem.setShaderColor(f, f1, f2, 1.0F);
 				ShaderInstance shaderProgram = RenderSystem.getShader();
 				worldRenderer.skyBuffer.bind();
-				worldRenderer.skyBuffer.drawWithShader(matrixstack.last().pose(), modelViewMatrix, shaderProgram);
+				worldRenderer.skyBuffer.drawWithShader(matrixstack.last().pose(), projectionMatrix, shaderProgram);
 				VertexBuffer.unbind();
 				RenderSystem.enableBlend();
-				//sunrise and sunset
-	    		/* No sunrise / sunset effect in sky (don't know how to remove fog effect yet)
-				float[] afloat = level.effects().getSunriseColor(level.getTimeOfDay(partialTicks), partialTicks);
-				if (afloat != null) {
-					RenderSystem.setShader(GameRenderer::getPositionColorShader);
-					RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-					posestack.push();
-					posestack.multiplyPositionMatrix(RotationAxis.POSITIVE_X.rotationDegrees(90.0F));
-					float f3 = MathHelper.sin(level.getSunAngle(partialTicks)) < 0.0F ? 180.0F : 0.0F;
-					posestack.multiplyPositionMatrix(RotationAxis.POSITIVE_Z.rotationDegrees(f3));
-					posestack.multiplyPositionMatrix(RotationAxis.POSITIVE_Z.rotationDegrees(90.0F));
-					float f4 = afloat[0];
-					float f5 = afloat[1];
-					float f6 = afloat[2];
-					Matrix4f matrix4f = posestack.peek().getPositionMatrix();
-					BufferBuilder bufferbuilder = tesselator.begin(VertexFormat.Mode.TRIANGLE_FAN, DefaultVertexFormat.POSITION_COLOR);
-					bufferbuilder.addVertex(matrix4f, 0.0F, 100.0F, 0.0F).setColor(f4, f5, f6, afloat[3]);
-					int i = 16;
-
-					for (int j = 0; j <= 16; j++) {
-						float f7 = (float)j * (float) (Math.PI * 2) / 16.0F;
-						float f8 = MathHelper.sin(f7);
-						float f9 = MathHelper.cos(f7);
-						bufferbuilder.addVertex(matrix4f, f8 * 120.0F, f9 * 120.0F, -f9 * 40.0F * afloat[3])
-								.setColor(afloat[0], afloat[1], afloat[2], 0.0F);
-					}
-
-					BufferRenderer.drawWithGlobalProgram(bufferbuilder.buildOrThrow());
-					posestack.popPose();
-				}
-	    		*/
+				//no sunrise / sunset effect in sky (don't know how to remove fog effect yet)
 				RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE, GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO);
 				matrixstack.pushPose();
 				//float rainReduction = 1.0F - level.getRainLevel(partialTicks); No rain effect on shader color
@@ -122,12 +91,12 @@ public class AerialHellDimensionSkyRenderer
 				float f12 = 30.0F;
 				RenderSystem.setShader(GameRenderer::getPositionTexShader);
 				RenderSystem.setShaderTexture(0, AERIAL_HELL_SUN_LOCATION);
-				BufferBuilder bufferbuilder1 = tesselator.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
-				bufferbuilder1.addVertex(matrix4f1, -f12, 100.0F, -f12).setUv(0.0F, 0.0F);
-				bufferbuilder1.addVertex(matrix4f1, f12, 100.0F, -f12).setUv(1.0F, 0.0F);
-				bufferbuilder1.addVertex(matrix4f1, f12, 100.0F, f12).setUv(1.0F, 1.0F);
-				bufferbuilder1.addVertex(matrix4f1, -f12, 100.0F, f12).setUv(0.0F, 1.0F);
-				BufferUploader.drawWithShader(bufferbuilder1.buildOrThrow());
+				bufferbuilder.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
+				bufferbuilder.vertex(matrix4f1, -f12, 100.0F, -f12).uv(0.0F, 0.0F).endVertex();
+				bufferbuilder.vertex(matrix4f1, f12, 100.0F, -f12).uv(1.0F, 0.0F).endVertex();
+				bufferbuilder.vertex(matrix4f1, f12, 100.0F, f12).uv(1.0F, 1.0F).endVertex();
+				bufferbuilder.vertex(matrix4f1, -f12, 100.0F, f12).uv(0.0F, 1.0F).endVertex();
+				BufferUploader.drawWithShader(bufferbuilder.end());
 				RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, moonBrightness); //Moon is visible only at night
 				f12 = 20.0F;
 				RenderSystem.setShaderTexture(0, AERIAL_HELL_MOON_PHASES_LOCATION);
@@ -138,12 +107,12 @@ public class AerialHellDimensionSkyRenderer
 				float f14 = (float)(i1 + 0) / 2.0F;
 				float f15 = (float)(l + 1) / 4.0F;
 				float f16 = (float)(i1 + 1) / 2.0F;
-				bufferbuilder1 = tesselator.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
-				bufferbuilder1.addVertex(matrix4f1, -f12, -100.0F, f12).setUv(f15, f16);
-				bufferbuilder1.addVertex(matrix4f1, f12, -100.0F, f12).setUv(f13, f16);
-				bufferbuilder1.addVertex(matrix4f1, f12, -100.0F, -f12).setUv(f13, f14);
-				bufferbuilder1.addVertex(matrix4f1, -f12, -100.0F, -f12).setUv(f15, f14);
-				BufferUploader.drawWithShader(bufferbuilder1.buildOrThrow());
+				bufferbuilder.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
+				bufferbuilder.vertex(matrix4f1, -f12, -100.0F, f12).uv(f15, f16).endVertex();
+				bufferbuilder.vertex(matrix4f1, f12, -100.0F, f12).uv(f13, f16).endVertex();
+				bufferbuilder.vertex(matrix4f1, f12, -100.0F, -f12).uv(f13, f14).endVertex();
+				bufferbuilder.vertex(matrix4f1, -f12, -100.0F, -f12).uv(f15, f14).endVertex();
+				BufferUploader.drawWithShader(bufferbuilder.end());
 
 				//stars
 				float starBrightness = world.getStarBrightness(partialTicks); //* rainReduction; no Rain effect
@@ -154,7 +123,7 @@ public class AerialHellDimensionSkyRenderer
 					FogRenderer.setupNoFog();
 					if (starBuffer == null) {generateStars();}
 					starBuffer.bind();
-					starBuffer.drawWithShader(matrixstack.last().pose(), modelViewMatrix, GameRenderer.getPositionShader());
+					starBuffer.drawWithShader(matrixstack.last().pose(), projectionMatrix, GameRenderer.getPositionShader());
 					VertexBuffer.unbind();
 					setupFog.run();
 				}
@@ -164,17 +133,7 @@ public class AerialHellDimensionSkyRenderer
 				RenderSystem.defaultBlendFunc();
 				matrixstack.popPose();
 				RenderSystem.setShaderColor(0.0F, 0.0F, 0.0F, 1.0F);
-				/* No fog change when y < sea level
-				double d0 = camera.getEntity().getEyePosition(partialTicks).y - level.getLevelData().getHorizonHeight(level);
-				if (d0 < 0.0) {
-					posestack.push();
-					posestack.translate(0.0F, 12.0F, 0.0F);
-					levelRenderer.darkBuffer.bind();
-					levelRenderer.darkBuffer.drawWithShader(posestack.peek().getPositionMatrix(), modelViewMatrix, shaderinstance);
-					VertexBuffer.unbind();
-					posestack.popPose();
-				}
-				*/
+				//no fog change when y < sea level
 				RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
 				RenderSystem.depthMask(true);
 			}
@@ -186,25 +145,23 @@ public class AerialHellDimensionSkyRenderer
 	{
 		return !(camera.getEntity() instanceof LivingEntity livingentity) ? false : livingentity.hasEffect(MobEffects.BLINDNESS) || livingentity.hasEffect(MobEffects.DARKNESS);
 	}
-	
-	// Copy from net.minecraft.client.renderer.WorldRenderer renderStars(BufferBuilder bufferBuilderIn) but with more stars
-	@SuppressWarnings("unused")
-	private static MeshData renderStars(Tesselator tesselator)
+
+	// Copy from net.minecraft.client.renderer.LevelRenderer drawStars(BufferBuilder bufferBuilderIn) but with more stars
+	private static BufferBuilder.RenderedBuffer renderStars(BufferBuilder buffer)
 	{
 		RandomSource rand = RandomSource.create(10842L);
-		BufferBuilder bufferbuilder = tesselator.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION);
+		buffer.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION);
 
 		//vecx & vecz are angular coordinates, vecy is distance - lens effect (0.0 looks like the cluster is closer, bigger. 1.0 or -1.0 is far away, smaller)
 		//vecx is horizontal angle and vecz vertical angle. vecx = 0 -> vertically aligned with the moon
-		renderStarCluster(bufferbuilder, 500, new Vector3f(0.3F, -0.7F, 0.25F), new Vector3f(0.5F, 0.5F, 0.8F), 0.1F, 0.6F, rand);
-		renderStarCluster(bufferbuilder, 600, new Vector3f(-0.3F, -0.6F, -0.7F), new Vector3f(0.5F, 0.5F, 0.6F), 0.2F, 0.5F, rand);
-		renderStarCluster(bufferbuilder, 400, new Vector3f(0.2F, 0.2F, -0.7F), new Vector3f(0.5F, 0.3F, 0.5F), 0.1F, 0.4F, rand);
-		renderStarCluster(bufferbuilder, 600, new Vector3f(0.65F, 0.7F, 0.45F), new Vector3f(0.7F, 0.6F, 0.7F), 0.3F, 0.6F, rand);
-		renderStarCluster(bufferbuilder, 700, new Vector3f(-0.8F, 0.1F, -0.5F), new Vector3f(0.8F, 0.7F, 0.7F), 0.1F, 0.6F, rand);
-		renderStarCluster(bufferbuilder, 500, new Vector3f(0.7F, 0.75F, -0.4F), new Vector3f(0.6F, 0.5F, 0.6F), 0.15F, 0.4F, rand);
-		renderScatteredStars(bufferbuilder, 2000, 0.01F, 0.4F, rand);
-
-		return bufferbuilder.buildOrThrow();
+		renderStarCluster(buffer, 500, new Vector3f(0.3F, -0.7F, 0.25F), new Vector3f(0.5F, 0.5F, 0.8F), 0.1F, 0.6F, rand);
+		renderStarCluster(buffer, 600, new Vector3f(-0.3F, -0.6F, -0.7F), new Vector3f(0.5F, 0.5F, 0.6F), 0.2F, 0.5F, rand);
+		renderStarCluster(buffer, 400, new Vector3f(0.2F, 0.2F, -0.7F), new Vector3f(0.5F, 0.3F, 0.5F), 0.1F, 0.4F, rand);
+		renderStarCluster(buffer, 600, new Vector3f(0.65F, 0.7F, 0.45F), new Vector3f(0.7F, 0.6F, 0.7F), 0.3F, 0.6F, rand);
+		renderStarCluster(buffer, 700, new Vector3f(-0.8F, 0.1F, -0.5F), new Vector3f(0.8F, 0.7F, 0.7F), 0.1F, 0.6F, rand);
+		renderStarCluster(buffer, 500, new Vector3f(0.7F, 0.75F, -0.4F), new Vector3f(0.6F, 0.5F, 0.6F), 0.15F, 0.4F, rand);
+		renderScatteredStars(buffer, 2000, 0.01F, 0.4F, rand);
+		return buffer.end();
 	}
 
 	private static void renderScatteredStars(BufferBuilder builder, int starNumber, float bigChance, float bigSizeBonus, RandomSource rand)
@@ -215,10 +172,12 @@ public class AerialHellDimensionSkyRenderer
 			float starSize = 0.15F + rand.nextFloat() * 0.1F;
 			if (rand.nextFloat() < bigChance) {starSize += rand.nextFloat() * bigSizeBonus;}
 
-			double squaredMagnitude = Mth.lengthSquared(starVec.x, starVec.y, starVec.z);
-			if (squaredMagnitude > 0.010000001F && squaredMagnitude < 1.0F)
+			double lengthSquared = Mth.lengthSquared(starVec.x, starVec.y, starVec.z);
+			if (lengthSquared < 1.0D && lengthSquared > 0.01D)
 			{
-				generateStar(builder, starVec.normalize(100.0F), starSize);
+				lengthSquared = 1.0D / Math.sqrt(lengthSquared);
+				starVec.mul((float) lengthSquared);
+				generateStar(builder, starVec, starSize, rand);
 			}
 		}
 	}
@@ -231,32 +190,58 @@ public class AerialHellDimensionSkyRenderer
 			float starSize = 0.15F + rand.nextFloat() * 0.1F;
 			if (rand.nextFloat() < bigChance) {starSize += rand.nextFloat() * bigSizeBonus;}
 
-			double squaredMagnitude = Mth.lengthSquared(starVec.x, starVec.y, starVec.z);
-			if (squaredMagnitude > 0.010000001F && squaredMagnitude < 1.0F)
+			double lengthSquared = Mth.lengthSquared(starVec.x, starVec.y, starVec.z);
+			if (lengthSquared < 1.0D && lengthSquared > 0.01D)
 			{
+				lengthSquared = 1.0D / Math.sqrt(lengthSquared);
+				starVec.mul((float) lengthSquared);
 				if (isStarInsideCluster(origin, starVec, new Vector3f(size).mul(0.70F)))
 				{
-					generateStar(builder, starVec.normalize(100.0F), starSize);
+					generateStar(builder, starVec, starSize, rand);
 				}
 				else if (isStarInsideCluster(origin, starVec, size))
 				{
-					if (rand.nextFloat() < 0.6F) {generateStar(builder, starVec.normalize(100.0F), starSize);}
+					if (rand.nextFloat() < 0.6F) {generateStar(builder, starVec, starSize, rand);}
 				}
 				else if (isStarInsideCluster(origin, starVec, new Vector3f(size).mul(1.15F)))
 				{
-					if (rand.nextFloat() < 0.2F) {generateStar(builder, starVec.normalize(100.0F), starSize);}
+					if (rand.nextFloat() < 0.2F) {generateStar(builder, starVec, starSize, rand);}
 				}
 			}
 		}
 	}
 
-	private static void generateStar(BufferBuilder builder, Vector3f normalizedStarVec, float starSize)
+	private static void generateStar(BufferBuilder buffer, Vector3f starVec, float starSize, RandomSource rand)
 	{
-		Quaternionf quaternionf = new Quaternionf().rotateTo(new Vector3f(0.0F, 0.0F, -1.0F), normalizedStarVec);
-		builder.addVertex(normalizedStarVec.add(new Vector3f(starSize, -starSize, 0.0F).rotate(quaternionf)));
-		builder.addVertex(normalizedStarVec.add(new Vector3f(starSize, starSize, 0.0F).rotate(quaternionf)));
-		builder.addVertex(normalizedStarVec.add(new Vector3f(-starSize, starSize, 0.0F).rotate(quaternionf)));
-		builder.addVertex(normalizedStarVec.add(new Vector3f(-starSize, -starSize, 0.0F).rotate(quaternionf)));
+		double f1 = starVec.x;
+		double f2 = starVec.y;
+		double f3 = starVec.z;
+		starVec.mul(100.0F);
+		double d5 = starVec.x;
+		double d6 = starVec.y;
+		double d7 = starVec.z;
+		double d8 = Math.atan2(f1, f3);
+		double d9 = Math.sin(d8);
+		double d10 = Math.cos(d8);
+		double d11 = Math.atan2(Math.sqrt(f1 * f1 + f3 * f3), f2);
+		double d12 = Math.sin(d11);
+		double d13 = Math.cos(d11);
+		double d14 = rand.nextDouble() * Math.PI * 2.0D;
+		double d15 = Math.sin(d14);
+		double d16 = Math.cos(d14);
+
+		for(int j = 0; j < 4; ++j)
+		{
+			double d18 = (double)((j & 2) - 1) * starSize;
+			double d19 = (double)((j + 1 & 2) - 1) * starSize;
+			double d21 = d18 * d16 - d19 * d15;
+			double d22 = d19 * d16 + d18 * d15;
+			double d23 = d21 * d12 + 0.0D * d13;
+			double d24 = 0.0D * d12 - d21 * d13;
+			double d25 = d24 * d9 - d22 * d10;
+			double d26 = d22 * d9 + d24 * d10;
+			buffer.vertex(d5 + d25, d6 + d23, d7 + d26).endVertex();
+		}
 	}
 
 	private static Vector3f createRandomStar(Vector3f origin, Vector3f size, RandomSource rand)

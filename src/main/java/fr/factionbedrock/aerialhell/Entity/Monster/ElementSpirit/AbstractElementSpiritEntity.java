@@ -86,10 +86,10 @@ public abstract class AbstractElementSpiritEntity extends AerialHellHostileEntit
     public abstract void applyEffect(Entity entity);
     public abstract SimpleParticleType getParticleToSpawn();
 
-    @Override protected void defineSynchedData(SynchedEntityData.Builder builder)
+    @Override protected void defineSynchedData()
     {
-        super.defineSynchedData(builder);
-        builder.define(ATTACKING, false);
+        super.defineSynchedData();
+        this.entityData.define(ATTACKING, false);
     }
 
     @Override public void addAdditionalSaveData(CompoundTag valueOutput)

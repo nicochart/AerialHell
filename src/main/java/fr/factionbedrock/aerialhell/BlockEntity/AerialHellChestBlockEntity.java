@@ -4,15 +4,18 @@ import fr.factionbedrock.aerialhell.Block.DungeonCores.CoreProtectedBlock;
 import fr.factionbedrock.aerialhell.Registry.AerialHellBlockEntities;
 import fr.factionbedrock.aerialhell.Util.BlockHelper;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.Container;
+import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.Nullable;
 
-public class AerialHellChestBlockEntity extends ChestBlockEntity
+public class AerialHellChestBlockEntity extends ChestBlockEntity implements WorldlyContainer
 {
 	private Block chest = Blocks.AIR;
 
@@ -35,13 +38,39 @@ public class AerialHellChestBlockEntity extends ChestBlockEntity
 		return !chest.defaultBlockState().isAir();
 	}
 
+	private boolean isCoreProtected()
+	{
+		return this.getBlockState().getOptionalValue(CoreProtectedBlock.CORE_PROTECTED).orElse(false);
+	}
+
+	@Override public int[] getSlotsForFace(Direction side)
+	{
+		if (this.isCoreProtected())
+		{
+			return new int[0]; //No inventory accessible
+		}
+		int[] slots = new int[this.getContainerSize()];
+		for (int i = 0; i < slots.length; i++)
+		{
+			slots[i] = i;
+		}
+		return slots;
+	}
+
+	@Override public boolean canPlaceItemThroughFace(int slot, ItemStack stack, @Nullable Direction direction) {return this.canPlaceItem(slot, stack);}
+
 	@Override public boolean canPlaceItem(int slot, ItemStack itemStack)
 	{
-		return !this.getBlockState().getOptionalValue(CoreProtectedBlock.CORE_PROTECTED).orElse(false) && super.canPlaceItem(slot, itemStack);
+		return !this.isCoreProtected() && super.canPlaceItem(slot, itemStack);
+	}
+
+	@Override public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction direction)
+	{
+		return !this.isCoreProtected();
 	}
 
 	@Override public boolean canTakeItem(Container into, int slot, ItemStack itemStack)
 	{
-		return !this.getBlockState().getOptionalValue(CoreProtectedBlock.CORE_PROTECTED).orElse(false) && super.canTakeItem(into, slot, itemStack);
+		return !this.isCoreProtected() && super.canTakeItem(into, slot, itemStack);
 	}
 }

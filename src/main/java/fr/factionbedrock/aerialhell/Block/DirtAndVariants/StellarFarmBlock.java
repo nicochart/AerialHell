@@ -29,7 +29,7 @@ public class StellarFarmBlock extends FarmBlock
         return !this.defaultBlockState().canSurvive(context.getLevel(), context.getClickedPos()) ? AerialHellBlocks.STELLAR_DIRT.defaultBlockState() : super.getStateForPlacement(context);
     }
 
-    @Override protected void tick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random)
+    @Override public void tick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random)
     {
         if (!state.canSurvive(world, pos)) {turnToStellarDirt(null, state, world, pos);}
     }

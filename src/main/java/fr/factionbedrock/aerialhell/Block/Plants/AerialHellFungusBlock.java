@@ -17,7 +17,7 @@ import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 
 public class AerialHellFungusBlock extends FungusBlock
 {
-	public AerialHellFungusBlock(ResourceKey<ConfiguredFeature<?, ?>> fungusFeature, Block floorBlock, Properties properties) {super(fungusFeature, floorBlock, properties);}
+	public AerialHellFungusBlock(ResourceKey<ConfiguredFeature<?, ?>> fungusFeature, Block floorBlock, Properties properties) {super(properties, fungusFeature, floorBlock);}
 
 	@Override protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos)
 	{

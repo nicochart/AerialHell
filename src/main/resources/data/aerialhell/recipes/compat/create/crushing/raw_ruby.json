@@ -1,0 +1,24 @@
+{
+  "type": "create:crushing",
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": ["create"]
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "aerialhell:raw_ruby"
+    }
+  ],
+  "processingTime": 400,
+  "results": [
+    {
+      "item": "aerialhell:overheated_ruby"
+    },
+    {
+      "chance": 0.75,
+      "item": "create:experience_nugget"
+    }
+  ]
+}

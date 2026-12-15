@@ -16,7 +16,7 @@ import net.minecraft.resources.ResourceLocation;
 public class FatPhantomRender extends MobRenderer<FatPhantomEntity, PhantomModel<FatPhantomEntity>>
 {
 	private static String name = "fat_phantom";
-	private static final ResourceLocation FAT_PHANTOM_TEXTURE = ResourceLocation.fromNamespaceAndPath(AerialHell.MODID, "textures/entity/" + name + "/" + name + ".png");
+	private static final ResourceLocation FAT_PHANTOM_TEXTURE = new ResourceLocation(AerialHell.MODID, "textures/entity/" + name + "/" + name + ".png");
 
 	public FatPhantomRender(EntityRendererProvider.Context context)
 	{
@@ -36,9 +36,9 @@ public class FatPhantomRender extends MobRenderer<FatPhantomEntity, PhantomModel
         matrixStackIn.translate(0.0D, 1.3125D, 0.1875D);
     }
 
-    @Override protected void setupRotations(FatPhantomEntity entity, PoseStack poseStack, float animationProgress, float bodyYaw, float tickDelta, float scale)
+    @Override protected void setupRotations(FatPhantomEntity entity, PoseStack poseStack, float animationProgress, float bodyYaw, float tickDelta)
     {
-        super.setupRotations(entity, poseStack, animationProgress, bodyYaw, tickDelta, scale);
+        super.setupRotations(entity, poseStack, animationProgress, bodyYaw, tickDelta);
         poseStack.mulPose(Axis.XP.rotationDegrees(entity.getXRot()));
     }
 }

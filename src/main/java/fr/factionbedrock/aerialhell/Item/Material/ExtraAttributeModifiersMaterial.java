@@ -1,12 +1,12 @@
 package fr.factionbedrock.aerialhell.Item.Material;
 
+import com.google.common.collect.ImmutableMultimap;
 import fr.factionbedrock.aerialhell.AerialHell;
-import net.minecraft.core.Holder;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.item.component.ItemAttributeModifiers;
+
+import java.nio.charset.StandardCharsets;
+import java.util.UUID;
 
 public abstract class ExtraAttributeModifiersMaterial
 {
@@ -14,21 +14,25 @@ public abstract class ExtraAttributeModifiersMaterial
 
     public ExtraAttributeModifiersMaterial() {this.extraAttributes = new AttributeEntryList();}
 
-    public ExtraAttributeModifiersMaterial addAttributeModifier(Holder<Attribute> attribute, float value, AttributeModifier.Operation operation)
+    public ExtraAttributeModifiersMaterial addAttributeModifier(Attribute attribute, float value, AttributeModifier.Operation operation)
     {
         this.extraAttributes.add(attribute, value, operation);
         return this;
     }
 
-    public ItemAttributeModifiers applyExtraAttributes(ItemAttributeModifiers.Builder modifiersBuilder, AttributeEntryList additionalAttributes, EquipmentSlotGroup slotGroup, String nameSuffix)
+    public ImmutableMultimap<Attribute, AttributeModifier> applyExtraAttributes(ImmutableMultimap.Builder<Attribute, AttributeModifier> modifiersBuilder, AttributeEntryList additionalAttributes, String nameSuffix)
     {
         ExtraAttributeModifiers attributesToApply = new ExtraAttributeModifiers();
         attributesToApply.addAttributeModifiers(this.extraAttributes);
         attributesToApply.addAttributeModifiers(additionalAttributes);
 
-        ResourceLocation modifierId = this.getModifierId(nameSuffix);
-        return attributesToApply.applyAll(modifiersBuilder, modifierId, slotGroup);
+        UUID modifierId = this.getModifierId(nameSuffix);
+        return attributesToApply.applyAll(modifiersBuilder, modifierId);
     }
 
-    public ResourceLocation getModifierId(String nameSuffix) {return ResourceLocation.fromNamespaceAndPath(AerialHell.MODID, "item."+nameSuffix);}
+    public UUID getModifierId(String nameSuffix)
+    {
+        String key = AerialHell.MODID + ".item." + nameSuffix;
+        return UUID.nameUUIDFromBytes(key.getBytes(StandardCharsets.UTF_8));
+    }
 }

@@ -1,0 +1,34 @@
+{
+  "type": "create:crushing",
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": ["create"]
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "aerialhell:iron_stellar_ore"
+    }
+  ],
+  "processingTime": 250,
+  "results": [
+    {
+      "count": 27,
+      "item": "minecraft:iron_nugget"
+    },
+    {
+      "chance": 0.75,
+      "count": 3,
+      "item": "minecraft:iron_nugget"
+    },
+    {
+      "chance": 0.75,
+      "item": "create:experience_nugget"
+    },
+    {
+      "chance": 0.125,
+      "item": "aerialhell:stellar_cobblestone"
+    }
+  ]
+}

@@ -7,7 +7,6 @@ import fr.factionbedrock.aerialhell.Registry.Entities.AerialHellEntities;
 import fr.factionbedrock.aerialhell.Util.BlockHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -28,12 +27,12 @@ public class DimensionShattererProjectileEntity extends Fireball
 
 	public DimensionShattererProjectileEntity(Level level, double x, double y, double z, double accX, double accY, double accZ)
 	{
-		super(AerialHellEntities.DIMENSION_SHATTERER_PROJECTILE, x, y, z, new Vec3(accX, accY, accZ), level);
+		super(AerialHellEntities.DIMENSION_SHATTERER_PROJECTILE, x, y, z, accX, accY, accZ, level);
 	}
 
 	public DimensionShattererProjectileEntity(Level worldIn, LivingEntity shooter, double accX, double accY, double accZ)
 	{
-		super(AerialHellEntities.DIMENSION_SHATTERER_PROJECTILE, shooter, new Vec3(accX, accY, accZ), worldIn);
+		super(AerialHellEntities.DIMENSION_SHATTERER_PROJECTILE, shooter, accX, accY, accZ, worldIn);
 	}
 
 	@Override public boolean fireImmune() {return true;}
@@ -42,7 +41,7 @@ public class DimensionShattererProjectileEntity extends Fireball
 
 	@Override protected void onHit(HitResult result) {}
 
-	@Override protected void defineSynchedData(SynchedEntityData.Builder builder) {super.defineSynchedData(builder);}
+	@Override protected void defineSynchedData() {super.defineSynchedData();}
 
 	@Override public void tick()
 	{

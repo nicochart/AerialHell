@@ -4,7 +4,6 @@ import fr.factionbedrock.aerialhell.Registry.AerialHellBlockEntities;
 import org.jetbrains.annotations.Nullable;
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -34,17 +33,17 @@ public class BiomeShifterBlockEntity extends BlockEntity implements BiomeShifter
         BiomeShifter.transformRandomBlocks(world, pos, state, blockEntity);
     }
 
-    @Override protected void saveAdditional(CompoundTag nbt, HolderLookup.Provider registryLookup)
+    @Override protected void saveAdditional(CompoundTag nbt)
     {
-        super.saveAdditional(nbt, registryLookup);
+        super.saveAdditional(nbt);
         nbt.putInt("field_size", fieldSize);
         boolean isShadow = this.shiftType == ShiftType.CORRUPT;
         nbt.putBoolean("is_shadow", isShadow);
     }
 
-    @Override protected void loadAdditional(CompoundTag nbt, HolderLookup.Provider registryLookup)
+    @Override public void load(CompoundTag nbt)
     {
-        super.loadAdditional(nbt, registryLookup);
+        super.load(nbt);
         this.fieldSize = nbt.getInt("field_size");
         boolean isShadow = nbt.getBoolean("is_shadow");
         this.shiftType = isShadow ? ShiftType.CORRUPT : ShiftType.UNCORRUPT;

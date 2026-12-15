@@ -44,7 +44,7 @@ public class ReactorMenu extends AbstractContainerMenu
 			@Override public boolean mayPlace(ItemStack stack)
 			{
 				return stack.is(AerialHellItems.FLUORITE) || stack.is(AerialHellItems.FLUORITE_BLOCK)
-					|| stack.is(AerialHellItems.SHADOW_CRYSTAL) || stack.is(AerialHellItems.SHADOW_SHARD) || stack.is(AerialHellItems.CURSED_CRYSTAL) || stack.is(AerialHellItems.CURSED_CRYSTAL_BLOCK);
+					|| stack.is(AerialHellItems.SHADOW_CRYSTAL) || stack.is(AerialHellItems.SHADOW_CRYSTAL_BLOCK) || stack.is(AerialHellItems.SHADOW_SHARD) || stack.is(AerialHellItems.CURSED_CRYSTAL) || stack.is(AerialHellItems.CURSED_CRYSTAL_BLOCK);
 			}
 		});
 	}

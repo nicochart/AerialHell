@@ -34,12 +34,16 @@ public class RubyMilkBucketItem extends Item
         if (user instanceof Player playerEntity) {return ItemUtils.createFilledResult(stack, playerEntity, new ItemStack(AerialHellItems.RUBY_BUCKET), false);}
         else
         {
-            stack.consume(1, user);
+            stack.shrink(1);
             return stack;
         }
     }
 
-    @Override public int getUseDuration(ItemStack stack, LivingEntity livingEntity) {return 32;}
+    @Override
+    public int getUseDuration(ItemStack stack)
+    {
+        return 32;
+    }
 
     @Override
     public UseAnim getUseAnimation(ItemStack stack) {return UseAnim.DRINK;}

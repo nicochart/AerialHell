@@ -10,21 +10,19 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
 public class StellarGrassBlock extends AerialHellGrassBlock
 {
-	public StellarGrassBlock(BlockBehaviour.Properties settings) {super(settings);}
+	public StellarGrassBlock(Properties settings) {super(settings);}
 
 	@Override protected Optional<Holder.Reference<PlacedFeature>> getBonemealFeature(ServerLevel world)
 	{
 		return world.registryAccess().registryOrThrow(Registries.PLACED_FEATURE).getHolder(AerialHellPlacedFeatures.STELLAR_GRASS_BONEMEAL);
 	}
 
-	@Override
-	public void randomTick(BlockState state, ServerLevel world, BlockPos pos, RandomSource rand)
+	@Override public void randomTick(BlockState state, ServerLevel world, BlockPos pos, RandomSource rand)
 	{
 		if (!BlockHelper.canBeGrass(state, world, pos))
 		{

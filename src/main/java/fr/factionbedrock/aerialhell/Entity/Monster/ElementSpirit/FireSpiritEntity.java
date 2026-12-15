@@ -9,7 +9,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
@@ -21,7 +20,7 @@ public class FireSpiritEntity extends AbstractElementSpiritEntity
 
     @Override public void applyEffect(Entity entityIn)
     {
-    	((LivingEntity) entityIn).igniteForSeconds(6);
+    	entityIn.setSecondsOnFire(6);
     }
 
     @Override public SimpleParticleType getParticleToSpawn()

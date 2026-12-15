@@ -29,7 +29,7 @@ public class StellarEggItem extends EggItem
         }
 
         user.awardStat(Stats.ITEM_USED.get(this));
-        itemstack.consume(1, user);
+        if (!user.getAbilities().instabuild) {itemstack.shrink(1);}
 
         return InteractionResultHolder.sidedSuccess(itemstack, world.isClientSide());
     }

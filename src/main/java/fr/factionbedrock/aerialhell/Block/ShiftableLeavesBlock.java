@@ -38,8 +38,9 @@ public class ShiftableLeavesBlock extends LeavesBlock
     {
         if (beforeState.getBlock() instanceof ShiftableLeavesBlock beforeLeavesBlock)
         {
-            if (beforeLeavesBlock.getShiftedVariant().get() instanceof ShiftableLeavesBlock nextLeavesBlock)
+            if (beforeLeavesBlock.getShiftedVariant().get() instanceof ShiftableLeavesBlock)
             {
+                ShiftableLeavesBlock nextLeavesBlock = (ShiftableLeavesBlock) beforeLeavesBlock.getShiftedVariant().get();
                 return nextLeavesBlock.defaultBlockState().setValue(DISTANCE, beforeState.getValue(DISTANCE)).setValue(PERSISTENT, beforeState.getValue(PERSISTENT)).setValue(WATERLOGGED, beforeState.getValue(WATERLOGGED));
             }
             return beforeLeavesBlock.getShiftedVariant().get().defaultBlockState();

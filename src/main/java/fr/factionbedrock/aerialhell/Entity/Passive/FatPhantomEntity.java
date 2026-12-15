@@ -38,6 +38,7 @@ import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.List;
 
+
 public class FatPhantomEntity extends Phantom implements Enemy
 {
    public List<Player> attackingPlayers = Lists.newArrayList();
@@ -129,10 +130,10 @@ public class FatPhantomEntity extends Phantom implements Enemy
    }
    
    @Override
-   protected void defineSynchedData(SynchedEntityData.Builder builder)
+   protected void defineSynchedData()
    {
-      super.defineSynchedData(builder);
-      builder.define(DISAPPEARING, false);
+      super.defineSynchedData();
+      this.entityData.define(DISAPPEARING, false);
    }
    
    public int getDefaultFatPhantomSize()
@@ -212,9 +213,9 @@ public class FatPhantomEntity extends Phantom implements Enemy
    
    public void setDisappearing(boolean flag) {this.entityData.set(DISAPPEARING, flag);}
    
-   @Override public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, MobSpawnType reason, @Nullable SpawnGroupData spawnDataIn)
+   @Override public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, MobSpawnType reason, @Nullable SpawnGroupData spawnDataIn, CompoundTag compoundTag)
    {
-      SpawnGroupData data = super.finalizeSpawn(worldIn, difficultyIn, reason, spawnDataIn);
+      SpawnGroupData data = super.finalizeSpawn(worldIn, difficultyIn, reason, spawnDataIn, compoundTag);
       this.orbitPosition = this.blockPosition().above(6);
       this.setPhantomSize(10 + random.nextInt(6));
       if (worldIn.getBlockState(this.blockPosition().above()).getBlock() == Blocks.AIR)
@@ -247,11 +248,10 @@ public class FatPhantomEntity extends Phantom implements Enemy
       compound.putBoolean("Disappearing", this.isDisappearing());
    }
 
-   @Override
-   public EntityDimensions getDefaultDimensions(Pose poseIn)
+   @Override public EntityDimensions getDimensions(Pose poseIn)
    {
       int i = this.getPhantomSize();
-      EntityDimensions entitydimensions = super.getDefaultDimensions(poseIn);
+      EntityDimensions entitydimensions = super.getDimensions(poseIn);
       return entitydimensions.scale(1.0F + 0.15F * (float)i);
    }
 

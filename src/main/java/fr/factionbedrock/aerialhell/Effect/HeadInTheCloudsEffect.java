@@ -1,6 +1,8 @@
 package fr.factionbedrock.aerialhell.Effect;
 
+import fr.factionbedrock.aerialhell.Util.EntityHelper;
 import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 
 public class HeadInTheCloudsEffect extends AerialHellEffect
@@ -8,13 +10,11 @@ public class HeadInTheCloudsEffect extends AerialHellEffect
     public HeadInTheCloudsEffect(MobEffectCategory category, int liquidColor) {super(category, liquidColor);}
 
     @Override
-    public boolean applyEffectTick(LivingEntity entityLivingBaseIn, int amplifier)
+    public void applyEffectTick(LivingEntity entityLivingBaseIn, int amplifier)
     {
-        // 1.21.1 - Backported
-        // 1.21.4 - Movement effects are now applied in LivingEntityFallFlyingMixin and LivingEntityGravityMixin
-        //          because applying player delta movement modifications here doesn't work : delta movement is edited somewhere else just after mob effect tick and before any movement.
-        //          so any movement modification here is ignored for players
-        /*
+        entityLivingBaseIn.resetFallDistance();
+        if (entityLivingBaseIn.isInWater() || entityLivingBaseIn.isInLava() || EntityHelper.isSpectatorPlayer(entityLivingBaseIn) || EntityHelper.isFlyingCreativePlayer(entityLivingBaseIn)) {return;}
+
         double x=entityLivingBaseIn.getDeltaMovement().x, y=entityLivingBaseIn.getDeltaMovement().y, z=entityLivingBaseIn.getDeltaMovement().z;
         double xNew = x, yNew = y, zNew = z;
         if (!entityLivingBaseIn.onGround())
@@ -24,13 +24,11 @@ public class HeadInTheCloudsEffect extends AerialHellEffect
             if (horizontalSpeed < maxHorizontalSpeed) {xNew = x*1.1; zNew = z*1.1;} //maximize horizontal speed if speed is not already too high
         }
 
-        double yMin = Math.min(-0.2 + 0.05 * amplifier, 0.0); //amplifier=0 : -0.2  ;  amplifier=1 : -0.15  ; amplifier=2 : -0.1  ;  amplifier=3 : -0.05  ;  amplifier=4+ : 0.0
-		if (entityLivingBaseIn.isShiftKeyDown()) {xNew /= 1.2; zNew /= 1.2; if (yNew > -2) {yNew -= 0.02;}} //slow down horizontal speed, faster vertical speed if player is crouching
+        int verticalAmplifier = entityLivingBaseIn.hasEffect(MobEffects.SLOW_FALLING) ? amplifier + 1 : amplifier; //slow falling counts as one more level
+        double yMin = Math.min(-0.2 + 0.05 * verticalAmplifier, 0.0); //verticalAmplifier=0 : -0.2  ;  1 : -0.15  ; 2 : -0.1  ;  3 : -0.05  ;  4+ : 0.0
+        if (entityLivingBaseIn.isCrouching()) {xNew /= 1.2; zNew /= 1.2; if (yNew > -2) {yNew -= 0.02;}} //slow down horizontal speed, faster vertical speed if player is crouching
         else if (y < yMin) {yNew = yMin;} //minimize vertical speed if player is not crouching
 
         entityLivingBaseIn.setDeltaMovement(xNew, yNew, zNew);
-        */
-        entityLivingBaseIn.resetFallDistance(); //reset fall distance
-        return true;
     }
 }

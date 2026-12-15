@@ -1,27 +1,24 @@
 package fr.factionbedrock.aerialhell.Client.EntityModels;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-
 // Made with Blockbench 4.9.2
 // Exported for Minecraft version 1.17 or later with Mojang mappings
 
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import fr.factionbedrock.aerialhell.Entity.Monster.EntEntity;
-import net.minecraft.client.model.*;
+import net.minecraft.client.model.AnimationUtils;
+import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
-import net.minecraft.client.model.geom.builders.CubeDeformation;
-import net.minecraft.client.model.geom.builders.CubeListBuilder;
-import net.minecraft.client.model.geom.builders.LayerDefinition;
-import net.minecraft.client.model.geom.builders.MeshDefinition;
-import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.util.Mth;
+
 import java.awt.*;
 
 public class EntModel<T extends EntEntity> extends EntityModel<T>
 {
-	Color biomeColor;
+	float biomeRed, biomeGreen, biomeBlue;
 	private final ModelPart head;
 	private final ModelPart headLeaves;
 	private final ModelPart body;
@@ -127,7 +124,8 @@ public class EntModel<T extends EntEntity> extends EntityModel<T>
 
 	private void updateBiomeColors(T entity)
 	{
-		biomeColor = new Color(BiomeColors.getAverageFoliageColor(entity.level(), entity.getOnPos()));
+		Color color = new Color(BiomeColors.getAverageFoliageColor(entity.level(), entity.getOnPos()));
+		biomeRed = color.getRed() / 255.0F; biomeGreen = color.getGreen() / 255.0F; biomeBlue = color.getBlue() / 255.0F;
 	}
 
 	private void setupHeadAnim(ModelPart part, float netHeadYaw, float headPitch)
@@ -144,19 +142,19 @@ public class EntModel<T extends EntEntity> extends EntityModel<T>
 		right.yRot = 0.0F;
 	}
 
-	@Override public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int tint)
+	@Override public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha)
 	{
-		head.render(poseStack, vertexConsumer, packedLight, packedOverlay, tint);
-		headLeaves.render(poseStack, vertexConsumer, packedLight, packedOverlay, biomeColor.getRGB());
-		body.render(poseStack, vertexConsumer, packedLight, packedOverlay, tint);
-		bodyLeaves.render(poseStack, vertexConsumer, packedLight, packedOverlay, biomeColor.getRGB());
-		leftArm.render(poseStack, vertexConsumer, packedLight, packedOverlay, tint);
-		leftArmLeaves.render(poseStack, vertexConsumer, packedLight, packedOverlay, biomeColor.getRGB());
-		rightArm.render(poseStack, vertexConsumer, packedLight, packedOverlay, tint);
-		rightArmLeaves.render(poseStack, vertexConsumer, packedLight, packedOverlay, biomeColor.getRGB());
-		leftLeg.render(poseStack, vertexConsumer, packedLight, packedOverlay, tint);
-		leftLegLeaves.render(poseStack, vertexConsumer, packedLight, packedOverlay, biomeColor.getRGB());
-		rightLeg.render(poseStack, vertexConsumer, packedLight, packedOverlay, tint);
-		rightLegLeaves.render(poseStack, vertexConsumer, packedLight, packedOverlay, biomeColor.getRGB());
+		head.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+		headLeaves.render(poseStack, vertexConsumer, packedLight, packedOverlay, biomeRed, biomeGreen, biomeBlue, alpha);
+		body.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+		bodyLeaves.render(poseStack, vertexConsumer, packedLight, packedOverlay, biomeRed, biomeGreen, biomeBlue, alpha);
+		leftArm.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+		leftArmLeaves.render(poseStack, vertexConsumer, packedLight, packedOverlay, biomeRed, biomeGreen, biomeBlue, alpha);
+		rightArm.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+		rightArmLeaves.render(poseStack, vertexConsumer, packedLight, packedOverlay, biomeRed, biomeGreen, biomeBlue, alpha);
+		leftLeg.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+		leftLegLeaves.render(poseStack, vertexConsumer, packedLight, packedOverlay, biomeRed, biomeGreen, biomeBlue, alpha);
+		rightLeg.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+		rightLegLeaves.render(poseStack, vertexConsumer, packedLight, packedOverlay, biomeRed, biomeGreen, biomeBlue, alpha);
 	}
 }

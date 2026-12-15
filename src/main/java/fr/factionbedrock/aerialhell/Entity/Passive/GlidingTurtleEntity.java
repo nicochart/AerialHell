@@ -42,7 +42,11 @@ public class GlidingTurtleEntity extends AerialHellAnimalEntity implements Playe
     public static double RIDDEN_GLIDE_FORWARD_SPEED = 0.6D;
     public static double RIDDEN_GLIDE_Y_SCALE = 0.6D;
 
-    public GlidingTurtleEntity(EntityType<? extends GlidingTurtleEntity> type, Level worldIn) {super(type, worldIn);}
+    public GlidingTurtleEntity(EntityType<? extends GlidingTurtleEntity> type, Level worldIn)
+    {
+        super(type, worldIn);
+        this.setMaxUpStep(1.0F); //mandatory in version < 1.21.1 to avoid ridden step bug due to server-client desync
+    }
 
     public GlidingTurtleEntity(Level worldIn) {this(AerialHellEntities.GLIDING_TURTLE, worldIn);}
 
@@ -62,7 +66,7 @@ public class GlidingTurtleEntity extends AerialHellAnimalEntity implements Playe
         }
 
         InteractionResult result = super.mobInteract(player, hand);
-        if (!result.consumesAction() && stack.is(Items.SADDLE)) {return stack.interactLivingEntity(player, this, hand);}
+        if (!result.consumesAction() && stack.is(Items.SADDLE) && !this.isBaby() && this.isAlive()) {return stack.interactLivingEntity(player, this, hand);}
         return result;
     }
 
@@ -92,11 +96,11 @@ public class GlidingTurtleEntity extends AerialHellAnimalEntity implements Playe
 
     public boolean canUseGlideGoal() {return !this.isVehicle() || !(this.getControllingPassenger() instanceof Player);} //can't use glide goal if turtle is ridden by player
 
-    @Override protected void defineSynchedData(SynchedEntityData.Builder builder)
+    @Override protected void defineSynchedData()
     {
-        super.defineSynchedData(builder);
-        builder.define(GLIDING, false);
-        builder.define(SADDLED, false);
+        super.defineSynchedData();
+        this.entityData.define(GLIDING, false);
+        this.entityData.define(SADDLED, false);
     }
 
     public static AttributeSupplier.Builder registerAttributes()
@@ -104,8 +108,7 @@ public class GlidingTurtleEntity extends AerialHellAnimalEntity implements Playe
         return AerialHellAnimalEntity.createLivingAttributes()
                 .add(Attributes.MAX_HEALTH, 50.0D)
                 .add(Attributes.FOLLOW_RANGE, 16.0D)
-                .add(Attributes.MOVEMENT_SPEED, 0.26)
-                .add(Attributes.STEP_HEIGHT, 1.0D); //mandatory in version < 1.21.1 to avoid ridden step bug due to server-client desync
+                .add(Attributes.MOVEMENT_SPEED, 0.26);
     }
 
     @Nullable @Override public AgeableMob getBreedOffspring(ServerLevel world, AgeableMob mob)
@@ -114,7 +117,7 @@ public class GlidingTurtleEntity extends AerialHellAnimalEntity implements Playe
     }
 
     public boolean shouldStartGliding() {return this.getDeltaMovementY() < -0.3D;}
-    public boolean shouldStopGliding() {return this.isTurtleGliding() && (this.onGround() || this.isInLiquid()) && this.getDeltaMovementY() >= -0.1F;}
+    public boolean shouldStopGliding() {return this.isTurtleGliding() && (this.onGround() || this.isInWater() || this.isInLava()) && this.getDeltaMovementY() >= -0.1F;}
 
     public boolean isTurtleGliding() {return !this.entityData.get(GLIDING);}
     public void setTurtleGliding(boolean flag) {this.entityData.set(GLIDING, !flag);}
@@ -124,7 +127,7 @@ public class GlidingTurtleEntity extends AerialHellAnimalEntity implements Playe
 
     @Override public boolean isSaddleable() {return this.isAlive() && !this.isBaby();}
 
-    @Override public void equipSaddle(ItemStack stack, @Nullable SoundSource soundSource)
+    @Override public void equipSaddle(@Nullable SoundSource soundSource)
     {
         this.setSaddled(true);
         if (soundSource != null)
@@ -143,17 +146,22 @@ public class GlidingTurtleEntity extends AerialHellAnimalEntity implements Playe
 
     /* ---------------- Riding ---------------- */
 
-    @Override public Vec3 getPassengerRidingPosition(Entity passenger)
+    @Override protected void positionRider(Entity passenger, Entity.MoveFunction callback)
     {
-        Vec3 pos = super.getPassengerRidingPosition(passenger);
+        super.positionRider(passenger, callback);
+        if (this.hasPassenger(passenger))
+        {
+            float yaw = this.getYRot() * ((float)Math.PI / 180F);
+            float offset = -0.3F; //0.3 blocks to the back
 
-        float yaw = this.getYRot() * Mth.DEG_TO_RAD;
-        float offset = -0.3F; //0.3 blocks to the back
+            double xOffset = -Mth.sin(yaw) * offset;
+            double zOffset = Mth.cos(yaw) * offset;
 
-        return pos.add(-Mth.sin(yaw) * offset, 0, Mth.cos(yaw) * offset);
+            passenger.setPos(this.getX() + xOffset, this.getY() + this.getPassengersRidingOffset() + passenger.getMyRidingOffset(), this.getZ() + zOffset);
+        }
     }
 
-    @Override public boolean canUseSlot(EquipmentSlot slot) {return slot != EquipmentSlot.BODY ? super.canUseSlot(slot) : this.isAlive() && !this.isBaby();}
+    @Override public double getPassengersRidingOffset() {return super.getPassengersRidingOffset() * 1.2F;}
 
     @Nullable @Override public LivingEntity getControllingPassenger()
     {

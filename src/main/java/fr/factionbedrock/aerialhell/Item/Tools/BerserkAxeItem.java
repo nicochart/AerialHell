@@ -13,12 +13,12 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.Random;
@@ -92,7 +92,7 @@ public class BerserkAxeItem extends AerialHellAxeItem
 		}
 		
 		playerIn.getCooldowns().addCooldown(this, cooldown);
-		heldItem.hurtAndBreak(1, playerIn, LivingEntity.getSlotForHand(handIn));
+		heldItem.hurtAndBreak(1, playerIn, (p) -> {p.broadcastBreakEvent(handIn);});
         return InteractionResultHolder.consume(heldItem);
 	}
 	
@@ -158,9 +158,9 @@ public class BerserkAxeItem extends AerialHellAxeItem
 		}
 	}
 
-	@Override public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltipAdder, TooltipFlag flag)
+	@Override public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> components, TooltipFlag tooltipFlag)
 	{
-		this.getOptionalItemDescription(1).ifPresent(description -> tooltipAdder.add(description.withStyle(ChatFormatting.GRAY)));
-		this.getOptionalItemDescription(2).ifPresent(description -> tooltipAdder.add(description.append(Integer.toString(getStatus())).withStyle(ChatFormatting.GRAY)));
+		this.getOptionalItemDescription(1).ifPresent(description -> components.add(description.withStyle(ChatFormatting.GRAY)));
+		this.getOptionalItemDescription(2).ifPresent(description -> components.add(description.append(Integer.toString(getStatus())).withStyle(ChatFormatting.GRAY)));
 	}
 }

@@ -1,6 +1,6 @@
 package fr.factionbedrock.aerialhell.Block.Plants.Bushes;
 
-import com.mojang.serialization.MapCodec;
+
 import fr.factionbedrock.aerialhell.Registry.AerialHellBlocks;
 import fr.factionbedrock.aerialhell.Registry.AerialHellItems;
 import net.minecraft.core.BlockPos;
@@ -10,7 +10,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -27,11 +26,9 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
-import org.jetbrains.annotations.NotNull;
 
 public class VibrantAerialBerryBushBlock extends BushBlock implements BonemealableBlock
 {
-    public static final MapCodec<VibrantAerialBerryBushBlock> CODEC = simpleCodec(VibrantAerialBerryBushBlock::new);
 	public static final IntegerProperty AGE = BlockStateProperties.AGE_15;
 	
 	public VibrantAerialBerryBushBlock(BlockBehaviour.Properties settings)
@@ -39,8 +36,6 @@ public class VibrantAerialBerryBushBlock extends BushBlock implements Bonemealab
         super(settings);
         this.registerDefaultState(this.stateDefinition.any().setValue(AGE, 0));
     }
-
-    @Override protected @NotNull MapCodec<? extends VibrantAerialBerryBushBlock> codec() {return CODEC;}
 
     @Override
     public void randomTick(BlockState state, ServerLevel world, BlockPos pos, RandomSource rand)
@@ -60,16 +55,11 @@ public class VibrantAerialBerryBushBlock extends BushBlock implements Bonemealab
         return floor.is(AerialHellBlocks.STELLAR_GRASS_BLOCK) || floor.is(AerialHellBlocks.CHISELED_STELLAR_GRASS_BLOCK);
     }
 
-    @Override protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit)
+    @Override public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit)
     {
         int age = state.getValue(AGE);
-        return age != 15 && stack.is(Items.BONE_MEAL) ? ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION : super.useItemOn(stack, state, world, pos, player, hand, hit);
-    }
-
-    @Override protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit)
-    {
-        int age = state.getValue(AGE);
-        if (age > 13)
+        if (age != 15 && player.getItemInHand(hand).is(Items.BONE_MEAL)) {return InteractionResult.PASS;}
+        else if (age > 13)
         {
             int j = 1 + world.random.nextInt(2);
             popResource(world, pos, new ItemStack(AerialHellItems.VIBRANT_AERIAL_BERRY, j + (age == 15 ? 1 : 0)));
@@ -79,12 +69,12 @@ public class VibrantAerialBerryBushBlock extends BushBlock implements Bonemealab
             world.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, blockState));
             return InteractionResult.sidedSuccess(world.isClientSide);
         }
-        else {return super.useWithoutItem(state, world, pos, player, hit);}
+        else {return super.use(state, world, pos, player, hand, hit);}
     }
 
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {builder.add(AGE);}
 
-    @Override public boolean isValidBonemealTarget(LevelReader world, BlockPos pos, BlockState state) {return state.getValue(AGE) < 15;}
+    @Override public boolean isValidBonemealTarget(LevelReader world, BlockPos pos, BlockState state, boolean isClient) {return state.getValue(AGE) < 15;}
 
     @Override public boolean isBonemealSuccess(Level world, RandomSource random, BlockPos pos, BlockState state) {return state.getValue(AGE) < 13;}
 

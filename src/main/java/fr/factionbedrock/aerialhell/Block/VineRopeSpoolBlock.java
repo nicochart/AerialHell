@@ -45,5 +45,5 @@ public class VineRopeSpoolBlock extends RotatedPillarBlock
         }
     }
 
-    @Override public boolean isPathfindable(BlockState state, PathComputationType type) {return false;}
+    @Override public boolean isPathfindable(BlockState state, BlockGetter blockGetter, BlockPos pos, PathComputationType type) {return false;}
 }

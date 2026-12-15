@@ -1,0 +1,20 @@
+{
+  "type": "create:cutting",
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": ["create"]
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "aerialhell:sky_cactus_fiber_planks"
+    }
+  ],
+  "processingTime": 50,
+  "results": [
+    {
+      "item": "aerialhell:sky_cactus_fiber_trapdoor"
+    }
+  ]
+}

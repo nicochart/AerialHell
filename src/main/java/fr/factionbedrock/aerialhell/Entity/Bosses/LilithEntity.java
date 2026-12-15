@@ -104,11 +104,11 @@ public class LilithEntity extends AbstractBossEntity implements StagedActivableE
 	@Override public boolean canMisleaderHurt() {return false;}
 	/* -------------------------------------------------------------------------------------- */
 
-	@Override protected void defineSynchedData(SynchedEntityData.Builder builder)
+	@Override protected void defineSynchedData()
 	{
-		super.defineSynchedData(builder);
-		builder.define(TRANSFORMING, false);
-		builder.define(TRANSFORMED, false);
+		super.defineSynchedData();
+		this.entityData.define(TRANSFORMING, false);
+		this.entityData.define(TRANSFORMED, false);
 	}
 
 	@Override public boolean canUseGoalsAdditionalCondition() {return super.canUseGoalsAdditionalCondition() && !this.isTransforming();}

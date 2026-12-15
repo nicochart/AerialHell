@@ -1,5 +1,6 @@
 package fr.factionbedrock.aerialhell.Entity.Monster;
 
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.EntityType;
@@ -51,7 +52,7 @@ public abstract class AbstractHumanoidMonster extends Zombie
         if (!this.level().isClientSide())
         {
             AttributeInstance attributeinstance = this.getAttribute(Attributes.MOVEMENT_SPEED);
-            attributeinstance.removeModifier(SPEED_MODIFIER_BABY.id());
+            attributeinstance.removeModifier(SPEED_MODIFIER_BABY.getId());
         }
     }
 
@@ -77,7 +78,7 @@ public abstract class AbstractHumanoidMonster extends Zombie
 
     @Nullable protected abstract ItemStack getRandomHandItem(EquipmentSlot hand, RandomSource rand);
 
-    @Override @Nullable public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, MobSpawnType reason, @Nullable SpawnGroupData spawnDataIn)
+    @Override @Nullable public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, MobSpawnType reason, @Nullable SpawnGroupData spawnDataIn, @Nullable CompoundTag compoundTag)
     {
         this.setLeftHanded(random.nextFloat() < 0.5F);
         this.populateDefaultEquipmentSlots(this.random, difficultyIn);

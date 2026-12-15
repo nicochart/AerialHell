@@ -10,7 +10,7 @@ public class ClientPayloadHandler
 {
     public static void handleDataOnMain()
     {
-        ClientPlayNetworking.registerGlobalReceiver(AerialHellData.ID, (payload, context) ->
+        ClientPlayNetworking.registerGlobalReceiver(AerialHellData.ID, (payload, player, responseSender) ->
         {
             if (payload.name().equals("reloadTextures"))
             {

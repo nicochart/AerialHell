@@ -27,14 +27,14 @@ public class AerialHellDimensionSpecialEffects extends DimensionSpecialEffects i
     @Override
     public void render(WorldRenderContext context)
     {
-        AerialHellDimensionSkyRenderer.render(context.world(), context.positionMatrix(), context.projectionMatrix(), context.tickCounter().getGameTimeDeltaPartialTick(false), context.camera(), false, getSetupFog(context));
+        AerialHellDimensionSkyRenderer.render(context.world(), context.matrixStack(), context.projectionMatrix(), context.tickDelta(), context.camera(), false, getSetupFog(context));
     }
 
     private static Runnable getSetupFog(WorldRenderContext context)
     {
         float viewDistance = context.gameRenderer().getRenderDistance();
         boolean shouldThickenFog = Minecraft.getInstance().gui.getBossOverlay().shouldCreateWorldFog();
-        float f = context.tickCounter().getGameTimeDeltaPartialTick(false);
+        float f = context.tickDelta();
         return () -> FogRenderer.setupFog(context.camera(), FogRenderer.FogMode.FOG_SKY, viewDistance, shouldThickenFog, f);
     }
 

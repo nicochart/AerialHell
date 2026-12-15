@@ -8,14 +8,6 @@ mutable field net/minecraft/world/item/AxeItem STRIPPABLES Ljava/util/Map;
 accessible field net/minecraft/world/item/HoeItem TILLABLES Ljava/util/Map;
 accessible field net/minecraft/world/item/ShovelItem FLATTENABLES Ljava/util/Map;
 
-#Item Components (for all Aerial Hell tools)
-accessible field net/minecraft/world/item/Item components Lnet/minecraft/core/component/DataComponentMap;
-mutable field net/minecraft/world/item/Item components Lnet/minecraft/core/component/DataComponentMap;
-accessible method net/minecraft/world/item/Item$Properties buildAndValidateComponents ()Lnet/minecraft/core/component/DataComponentMap;
-
-#Used in ActionModule ThrowProjectile to set firedFromWeapon
-accessible field net/minecraft/world/entity/projectile/AbstractArrow firedFromWeapon Lnet/minecraft/world/item/ItemStack;
-
 #Living Entity
 accessible field net/minecraft/world/entity/LivingEntity lastDamageSource Lnet/minecraft/world/damagesource/DamageSource;
 accessible field net/minecraft/world/entity/LivingEntity lastDamageStamp J
@@ -66,4 +58,26 @@ accessible method net/minecraft/world/item/SmithingTemplateItem createNetheriteU
 accessible method net/minecraft/world/item/SmithingTemplateItem createNetheriteUpgradeIconList ()Ljava/util/List;
 
 # Chorus Like plants
-accessible field net/minecraft/world/level/block/ChorusFlowerBlock plant Lnet/minecraft/world/level/block/Block;
+accessible field net/minecraft/world/level/block/ChorusFlowerBlock plant Lnet/minecraft/world/level/block/ChorusPlantBlock;
+# Music discs (protected constructor in 1.20.1)
+accessible method net/minecraft/world/item/RecordItem <init> (ILnet/minecraft/sounds/SoundEvent;Lnet/minecraft/world/item/Item$Properties;I)V
+
+# Tools and armors attribute modifiers (1.20.1 items keep them in fields)
+accessible field net/minecraft/world/item/TieredItem tier Lnet/minecraft/world/item/Tier;
+mutable field net/minecraft/world/item/TieredItem tier Lnet/minecraft/world/item/Tier;
+accessible field net/minecraft/world/item/ArmorItem defaultModifiers Lcom/google/common/collect/Multimap;
+mutable field net/minecraft/world/item/ArmorItem defaultModifiers Lcom/google/common/collect/Multimap;
+accessible field net/minecraft/world/item/DiggerItem defaultModifiers Lcom/google/common/collect/Multimap;
+mutable field net/minecraft/world/item/DiggerItem defaultModifiers Lcom/google/common/collect/Multimap;
+accessible field net/minecraft/world/item/SwordItem defaultModifiers Lcom/google/common/collect/Multimap;
+mutable field net/minecraft/world/item/SwordItem defaultModifiers Lcom/google/common/collect/Multimap;
+accessible field net/minecraft/world/item/Item BASE_ATTACK_DAMAGE_UUID Ljava/util/UUID;
+accessible field net/minecraft/world/item/Item BASE_ATTACK_SPEED_UUID Ljava/util/UUID;
+accessible field net/minecraft/world/item/ArmorItem ARMOR_MODIFIER_UUID_PER_TYPE Ljava/util/EnumMap;
+
+# Cooking recipe serializers (Freezer, Oscillator)
+accessible class net/minecraft/world/item/crafting/SimpleCookingSerializer$CookieBaker
+
+# Core protected blocks (see CoreProtectedBlock.makeProtectedStatesUnbreakable)
+accessible field net/minecraft/world/level/block/state/BlockBehaviour$BlockStateBase destroySpeed F
+mutable field net/minecraft/world/level/block/state/BlockBehaviour$BlockStateBase destroySpeed F

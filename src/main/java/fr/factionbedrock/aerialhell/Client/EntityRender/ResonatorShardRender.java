@@ -17,8 +17,8 @@ import net.minecraft.world.entity.projectile.AbstractArrow;
 //copy of ArrowRenderer
 public class ResonatorShardRender<T extends AbstractArrow> extends EntityRenderer<T>
 {
-    public static final ResourceLocation VOLUCITE_SHARD_TEXTURE = ResourceLocation.fromNamespaceAndPath(AerialHell.MODID, "textures/entity/projectile/shard/volucite.png");
-    public static final ResourceLocation RUBY_SHARD_TEXTURE = ResourceLocation.fromNamespaceAndPath(AerialHell.MODID, "textures/entity/projectile/shard/ruby.png");
+    public static final ResourceLocation VOLUCITE_SHARD_TEXTURE = new ResourceLocation(AerialHell.MODID, "textures/entity/projectile/shard/volucite.png");
+    public static final ResourceLocation RUBY_SHARD_TEXTURE = new ResourceLocation(AerialHell.MODID, "textures/entity/projectile/shard/ruby.png");
 
     public ResonatorShardRender(EntityRendererProvider.Context pContext) {super(pContext);}
 
@@ -74,7 +74,7 @@ public class ResonatorShardRender<T extends AbstractArrow> extends EntityRendere
 
     public void vertex(PoseStack.Pose pPose, VertexConsumer pConsumer, int pX, int pY, int pZ, float pU, float pV, int pNormalX, int pNormalY, int pNormalZ, int pPackedLight)
     {
-        pConsumer.addVertex(pPose, (float)pX, (float)pY, (float)pZ).setColor(-1).setUv(pU, pV).setOverlay(OverlayTexture.NO_OVERLAY).setLight(pPackedLight).setNormal(pPose, (float)pNormalX, (float)pNormalZ, (float)pNormalY);
+        pConsumer.vertex(pPose.pose(), (float)pX, (float)pY, (float)pZ).color(255, 255, 255, 255).uv(pU, pV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(pPackedLight).normal(pPose.normal(), (float)pNormalX, (float)pNormalZ, (float)pNormalY).endVertex();
     }
 
     public ResourceLocation getTextureLocation(T entity)

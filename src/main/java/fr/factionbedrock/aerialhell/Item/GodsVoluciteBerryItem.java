@@ -13,7 +13,7 @@ public class GodsVoluciteBerryItem extends Item
     public GodsVoluciteBerryItem()
     {
         super(new Item.Properties().rarity(AerialHellRarities.MYTHICAL)
-                .food(new FoodProperties.Builder().alwaysEdible().nutrition(6).saturationModifier(0.8F)
+                .food(new FoodProperties.Builder().alwaysEat().nutrition(6).saturationMod(0.8F)
                 		.effect(new MobEffectInstance(MobEffects.SLOW_FALLING, 2400, 2), 1.0F)
                 		.effect(new MobEffectInstance(AerialHellMobEffects.HEAD_IN_THE_CLOUDS, 2000, 2), 1.0F)
                 		.effect(new MobEffectInstance(AerialHellMobEffects.SHADOW_IMMUNITY, 2400, 2), 1.0F)

@@ -6,6 +6,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 
 public class VoluciteShardEntity extends AbstractResonatorShardEntity
 {
@@ -15,9 +16,24 @@ public class VoluciteShardEntity extends AbstractResonatorShardEntity
         super(type, level);
     }
 
-    @Override protected double getDefaultGravity()
+    @Override public void tick()
     {
-        if (this.ticksLiving >= 100) {return super.getDefaultGravity();}
+        super.tick();
+        this.ticksLiving++;
+
+        if (!this.inGround)
+        {
+            double customGravity = getCustomGravity();
+            double gravityCorrection = 0.05D - customGravity;
+
+            Vec3 motion = this.getDeltaMovement();
+            this.setDeltaMovement(motion.x, motion.y + gravityCorrection, motion.z);
+        }
+    }
+
+    protected double getCustomGravity()
+    {
+        if (this.ticksLiving >= 100) {return 0.05F;}
         else if (this.ticksLiving > 90) {return 0.04F;}
         else if (this.ticksLiving > 80) {return 0.03F;}
         else if (this.ticksLiving > 65) {return 0.02F;}
@@ -25,11 +41,6 @@ public class VoluciteShardEntity extends AbstractResonatorShardEntity
         else {return 0.0F;}
     }
 
-    @Override public void tick()
-    {
-        super.tick();
-        this.ticksLiving++;
-    }
 
     @Override public void addAdditionalSaveData(CompoundTag output)
     {
@@ -45,5 +56,5 @@ public class VoluciteShardEntity extends AbstractResonatorShardEntity
 
     @Override protected float getShardDamage() {return 7.5F;}
 
-    @Override protected ItemStack getDefaultPickupItem() {return new ItemStack(AerialHellItems.VOLUCITE_SHARD);}
+    @Override protected ItemStack getPickupItem() {return new ItemStack(AerialHellItems.VOLUCITE_SHARD);}
 }

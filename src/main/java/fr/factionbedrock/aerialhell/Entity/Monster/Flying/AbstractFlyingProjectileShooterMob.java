@@ -59,10 +59,10 @@ public abstract class AbstractFlyingProjectileShooterMob extends Mob implements 
 		//no target defined here
 	}
 
-	@Override protected void defineSynchedData(SynchedEntityData.Builder builder)
+	@Override protected void defineSynchedData()
 	{
-		super.defineSynchedData(builder);
-		builder.define(ATTACKING, false);
+		super.defineSynchedData();
+		this.entityData.define(ATTACKING, false);
 	}
 	
 	public boolean isAttacking() {return this.entityData.get(ATTACKING);}

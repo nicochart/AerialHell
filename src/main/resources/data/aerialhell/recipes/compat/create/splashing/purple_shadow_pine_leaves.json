@@ -1,0 +1,19 @@
+{
+  "type": "create:splashing",
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": ["create"]
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "aerialhell:purple_shadow_pine_leaves"
+    }
+  ],
+  "results": [
+    {
+      "item": "aerialhell:hollow_purple_shadow_pine_leaves"
+    }
+  ]
+}

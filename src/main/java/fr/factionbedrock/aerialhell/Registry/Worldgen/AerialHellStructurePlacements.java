@@ -1,6 +1,6 @@
 package fr.factionbedrock.aerialhell.Registry.Worldgen;
 
-import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.Codec;
 import fr.factionbedrock.aerialhell.AerialHell;
 import fr.factionbedrock.aerialhell.World.StructurePlacement.ConfigSpacingStructurePlacement;
 import net.minecraft.core.Registry;
@@ -14,7 +14,7 @@ public class AerialHellStructurePlacements
 {
     public static StructurePlacementType<ConfigSpacingStructurePlacement> CONFIG_SPACING = register("config_spacing", ConfigSpacingStructurePlacement.CODEC);
 
-    private static <SP extends StructurePlacement> StructurePlacementType<SP> register(String id, MapCodec<SP> codec)
+    private static <SP extends StructurePlacement> StructurePlacementType<SP> register(String id, Codec<SP> codec)
     {
         return Registry.register(BuiltInRegistries.STRUCTURE_PLACEMENT, AerialHell.id(id), () -> codec);
     }

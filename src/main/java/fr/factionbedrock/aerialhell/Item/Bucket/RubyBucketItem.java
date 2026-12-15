@@ -52,14 +52,14 @@ public class RubyBucketItem extends Item
                     if (fluid == Fluids.WATER)
                     {
                         playPickupSound(fluid, user);
-                        bucketPickup.pickupBlock(user, level, blockpos, blockstate1);
+                        bucketPickup.pickupBlock(level, blockpos, blockstate1);
                         ItemStack afterPickupHandItemStack = this.fillBucket(itemstack, user, new ItemStack(AerialHellItems.RUBY_WATER_BUCKET));
                         return InteractionResultHolder.sidedSuccess(afterPickupHandItemStack, level.isClientSide());
                     }
                     else if (fluid == AerialHellFluids.LIQUID_OF_THE_GODS_STILL)
                     {
                         playPickupSound(fluid, user);
-                        bucketPickup.pickupBlock(user, level, blockpos, blockstate1);
+                        bucketPickup.pickupBlock(level, blockpos, blockstate1);
                         ItemStack afterPickupHandItemStack = this.fillBucket(itemstack, user, new ItemStack(AerialHellItems.RUBY_LIQUID_OF_GODS_BUCKET));
                         return InteractionResultHolder.sidedSuccess(afterPickupHandItemStack, level.isClientSide());
                     }
@@ -79,7 +79,7 @@ public class RubyBucketItem extends Item
         }
         else
         {
-            emptyBucket.consume(1, player);
+            emptyBucket.shrink(1);
             if (emptyBucket.isEmpty())
             {
                 return filledBucket;

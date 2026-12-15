@@ -2,11 +2,11 @@ package fr.factionbedrock.aerialhell.Block;
 
 import fr.factionbedrock.aerialhell.Util.EntityHelper;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -25,7 +25,7 @@ public class ArsonistBlock extends Block
 			{
 				entity.hurt(level.damageSources().hotFloor(), 1.0F);
 			}
-			if (!livingEntity.isInWaterOrRain()) {livingEntity.igniteForSeconds(2);}
+			if (!livingEntity.isInWaterOrRain()) {livingEntity.setSecondsOnFire(2);}
 		}
 	}
 }
