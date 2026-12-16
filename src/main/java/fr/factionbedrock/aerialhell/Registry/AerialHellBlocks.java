@@ -100,12 +100,28 @@ public class AerialHellBlocks
 	public static final DeferredBlock<ChainBlock> SHADOW_CHAIN = BLOCKS.register(Keys.SHADOW_CHAIN.identifier().getPath(), () -> new ShadowChainBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_CHAIN).setId(Keys.SHADOW_CHAIN)));
 
 	//basins & pedestals
-	public static final DeferredBlock<BasinBlock> STELLAR_STONE_BASIN = BLOCKS.register(Keys.STELLAR_STONE_BASIN.identifier().getPath(), () -> new BasinBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).setId(Keys.STELLAR_STONE_BASIN).lightLevel((state) -> {return 15;})));
-	public static final DeferredBlock<BasinBlock> RUBY_BASIN = BLOCKS.register(Keys.RUBY_BASIN.identifier().getPath(), () -> new BasinBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).setId(Keys.RUBY_BASIN).lightLevel((state) -> {return 15;})));
-	public static final DeferredBlock<BasinBlock> VOLUCITE_BASIN = BLOCKS.register(Keys.VOLUCITE_BASIN.identifier().getPath(), () -> new BasinBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DIAMOND_BLOCK).setId(Keys.VOLUCITE_BASIN).lightLevel((state) -> {return 15;})));
+	public static final DeferredBlock<BasinBlock> STELLAR_STONE_BASIN = BLOCKS.register(Keys.STELLAR_STONE_BASIN.identifier().getPath(), () -> new BasinBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).setId(Keys.STELLAR_STONE_BASIN)));
+	public static final DeferredBlock<BasinBlock> RUBY_BASIN = BLOCKS.register(Keys.RUBY_BASIN.identifier().getPath(), () -> new BasinBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).setId(Keys.RUBY_BASIN)));
+	public static final DeferredBlock<BasinBlock> VOLUCITE_BASIN = BLOCKS.register(Keys.VOLUCITE_BASIN.identifier().getPath(), () -> new BasinBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DIAMOND_BLOCK).setId(Keys.VOLUCITE_BASIN)));
 	public static final DeferredBlock<PedestalBlock> STELLAR_STONE_PEDESTAL = BLOCKS.register(Keys.STELLAR_STONE_PEDESTAL.identifier().getPath(), () -> new PedestalBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).setId(Keys.STELLAR_STONE_PEDESTAL)));
 	public static final DeferredBlock<PedestalBlock> RUBY_PEDESTAL = BLOCKS.register(Keys.RUBY_PEDESTAL.identifier().getPath(), () -> new PedestalBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).setId(Keys.RUBY_PEDESTAL)));
 	public static final DeferredBlock<PedestalBlock> VOLUCITE_PEDESTAL = BLOCKS.register(Keys.VOLUCITE_PEDESTAL.identifier().getPath(), () -> new PedestalBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DIAMOND_BLOCK).setId(Keys.VOLUCITE_PEDESTAL)));
+
+	public static final DeferredBlock<BasinBlock> STELLAR_STONE_BASIN_FLUORITE = BLOCKS.register(Keys.STELLAR_STONE_BASIN_FLUORITE.identifier().getPath(), () -> new BasinBlock(STELLAR_STONE_BASIN, AerialHellItems.FLUORITE, BlockBehaviour.Properties.ofFullCopy(STELLAR_STONE_BASIN.get()).setId(Keys.STELLAR_STONE_BASIN_FLUORITE).lightLevel((state) -> 15)));
+	public static final DeferredBlock<BasinBlock> STELLAR_STONE_BASIN_CRYSTAL = BLOCKS.register(Keys.STELLAR_STONE_BASIN_CRYSTAL.identifier().getPath(), () -> new BasinBlock(STELLAR_STONE_BASIN, AerialHellItems.CRYSTAL, BlockBehaviour.Properties.ofFullCopy(STELLAR_STONE_BASIN.get()).setId(Keys.STELLAR_STONE_BASIN_CRYSTAL).lightLevel((state) -> 14)));
+	public static final DeferredBlock<BasinBlock> STELLAR_STONE_BASIN_STELLAR_STONE_CRYSTAL = BLOCKS.register(Keys.STELLAR_STONE_BASIN_STELLAR_STONE_CRYSTAL.identifier().getPath(), () -> new BasinBlock(STELLAR_STONE_BASIN, AerialHellItems.STELLAR_STONE_CRYSTAL, BlockBehaviour.Properties.ofFullCopy(STELLAR_STONE_BASIN.get()).setId(Keys.STELLAR_STONE_BASIN_STELLAR_STONE_CRYSTAL).lightLevel((state) -> 13)));
+	public static final DeferredBlock<BasinBlock> STELLAR_STONE_BASIN_AZURITE_CRYSTAL = BLOCKS.register(Keys.STELLAR_STONE_BASIN_AZURITE_CRYSTAL.identifier().getPath(), () -> new BasinBlock(STELLAR_STONE_BASIN, AerialHellItems.AZURITE_CRYSTAL, BlockBehaviour.Properties.ofFullCopy(STELLAR_STONE_BASIN.get()).setId(Keys.STELLAR_STONE_BASIN_AZURITE_CRYSTAL)));
+	public static final DeferredBlock<BasinBlock> STELLAR_STONE_BASIN_SHADOW_CRYSTAL = BLOCKS.register(Keys.STELLAR_STONE_BASIN_SHADOW_CRYSTAL.identifier().getPath(), () -> new BasinBlock(STELLAR_STONE_BASIN, AerialHellItems.SHADOW_CRYSTAL, BlockBehaviour.Properties.ofFullCopy(STELLAR_STONE_BASIN.get()).setId(Keys.STELLAR_STONE_BASIN_SHADOW_CRYSTAL).lightLevel((state) -> 12)));
+	public static final DeferredBlock<BasinBlock> RUBY_BASIN_FLUORITE = BLOCKS.register(Keys.RUBY_BASIN_FLUORITE.identifier().getPath(), () -> new BasinBlock(RUBY_BASIN, AerialHellItems.FLUORITE, BlockBehaviour.Properties.ofFullCopy(RUBY_BASIN.get()).setId(Keys.RUBY_BASIN_FLUORITE).lightLevel((state) -> 15)));
+	public static final DeferredBlock<BasinBlock> RUBY_BASIN_CRYSTAL = BLOCKS.register(Keys.RUBY_BASIN_CRYSTAL.identifier().getPath(), () -> new BasinBlock(RUBY_BASIN, AerialHellItems.CRYSTAL, BlockBehaviour.Properties.ofFullCopy(RUBY_BASIN.get()).setId(Keys.RUBY_BASIN_CRYSTAL).lightLevel((state) -> 14)));
+	public static final DeferredBlock<BasinBlock> RUBY_BASIN_STELLAR_STONE_CRYSTAL = BLOCKS.register(Keys.RUBY_BASIN_STELLAR_STONE_CRYSTAL.identifier().getPath(), () -> new BasinBlock(RUBY_BASIN, AerialHellItems.STELLAR_STONE_CRYSTAL, BlockBehaviour.Properties.ofFullCopy(RUBY_BASIN.get()).setId(Keys.RUBY_BASIN_STELLAR_STONE_CRYSTAL).lightLevel((state) -> 13)));
+	public static final DeferredBlock<BasinBlock> RUBY_BASIN_AZURITE_CRYSTAL = BLOCKS.register(Keys.RUBY_BASIN_AZURITE_CRYSTAL.identifier().getPath(), () -> new BasinBlock(RUBY_BASIN, AerialHellItems.AZURITE_CRYSTAL, BlockBehaviour.Properties.ofFullCopy(RUBY_BASIN.get()).setId(Keys.RUBY_BASIN_AZURITE_CRYSTAL)));
+	public static final DeferredBlock<BasinBlock> RUBY_BASIN_SHADOW_CRYSTAL = BLOCKS.register(Keys.RUBY_BASIN_SHADOW_CRYSTAL.identifier().getPath(), () -> new BasinBlock(RUBY_BASIN, AerialHellItems.SHADOW_CRYSTAL, BlockBehaviour.Properties.ofFullCopy(RUBY_BASIN.get()).setId(Keys.RUBY_BASIN_SHADOW_CRYSTAL).lightLevel((state) -> 12)));
+	public static final DeferredBlock<BasinBlock> VOLUCITE_BASIN_FLUORITE = BLOCKS.register(Keys.VOLUCITE_BASIN_FLUORITE.identifier().getPath(), () -> new BasinBlock(VOLUCITE_BASIN, AerialHellItems.FLUORITE, BlockBehaviour.Properties.ofFullCopy(VOLUCITE_BASIN.get()).setId(Keys.VOLUCITE_BASIN_FLUORITE).lightLevel((state) -> 15)));
+	public static final DeferredBlock<BasinBlock> VOLUCITE_BASIN_CRYSTAL = BLOCKS.register(Keys.VOLUCITE_BASIN_CRYSTAL.identifier().getPath(), () -> new BasinBlock(VOLUCITE_BASIN, AerialHellItems.CRYSTAL, BlockBehaviour.Properties.ofFullCopy(VOLUCITE_BASIN.get()).setId(Keys.VOLUCITE_BASIN_CRYSTAL).lightLevel((state) -> 14)));
+	public static final DeferredBlock<BasinBlock> VOLUCITE_BASIN_STELLAR_STONE_CRYSTAL = BLOCKS.register(Keys.VOLUCITE_BASIN_STELLAR_STONE_CRYSTAL.identifier().getPath(), () -> new BasinBlock(VOLUCITE_BASIN, AerialHellItems.STELLAR_STONE_CRYSTAL, BlockBehaviour.Properties.ofFullCopy(VOLUCITE_BASIN.get()).setId(Keys.VOLUCITE_BASIN_STELLAR_STONE_CRYSTAL).lightLevel((state) -> 13)));
+	public static final DeferredBlock<BasinBlock> VOLUCITE_BASIN_AZURITE_CRYSTAL = BLOCKS.register(Keys.VOLUCITE_BASIN_AZURITE_CRYSTAL.identifier().getPath(), () -> new BasinBlock(VOLUCITE_BASIN, AerialHellItems.AZURITE_CRYSTAL, BlockBehaviour.Properties.ofFullCopy(VOLUCITE_BASIN.get()).setId(Keys.VOLUCITE_BASIN_AZURITE_CRYSTAL)));
+	public static final DeferredBlock<BasinBlock> VOLUCITE_BASIN_SHADOW_CRYSTAL = BLOCKS.register(Keys.VOLUCITE_BASIN_SHADOW_CRYSTAL.identifier().getPath(), () -> new BasinBlock(VOLUCITE_BASIN, AerialHellItems.SHADOW_CRYSTAL, BlockBehaviour.Properties.ofFullCopy(VOLUCITE_BASIN.get()).setId(Keys.VOLUCITE_BASIN_SHADOW_CRYSTAL).lightLevel((state) -> 12)));
 
 	//grass & dirt
 	public static final DeferredBlock<StellarGrassBlock> STELLAR_GRASS_BLOCK = BLOCKS.register(Keys.STELLAR_GRASS_BLOCK.identifier().getPath(), () -> new StellarGrassBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GRASS_BLOCK).setId(Keys.STELLAR_GRASS_BLOCK)));
@@ -858,6 +874,23 @@ public class AerialHellBlocks
 		public static final ResourceKey<Block> STELLAR_STONE_PEDESTAL = createKey("stellar_stone_pedestal");
 		public static final ResourceKey<Block> RUBY_PEDESTAL = createKey("ruby_pedestal");
 		public static final ResourceKey<Block> VOLUCITE_PEDESTAL = createKey("volucite_pedestal");
+
+		//full basins
+		public static final ResourceKey<Block> STELLAR_STONE_BASIN_FLUORITE = createKey("stellar_stone_basin_fluorite");
+		public static final ResourceKey<Block> STELLAR_STONE_BASIN_CRYSTAL = createKey("stellar_stone_basin_crystal");
+		public static final ResourceKey<Block> STELLAR_STONE_BASIN_STELLAR_STONE_CRYSTAL = createKey("stellar_stone_basin_stellar_stone_crystal");
+		public static final ResourceKey<Block> STELLAR_STONE_BASIN_AZURITE_CRYSTAL = createKey("stellar_stone_basin_azurite_crystal");
+		public static final ResourceKey<Block> STELLAR_STONE_BASIN_SHADOW_CRYSTAL = createKey("stellar_stone_basin_shadow_crystal");
+		public static final ResourceKey<Block> RUBY_BASIN_FLUORITE = createKey("ruby_basin_fluorite");
+		public static final ResourceKey<Block> RUBY_BASIN_CRYSTAL = createKey("ruby_basin_crystal");
+		public static final ResourceKey<Block> RUBY_BASIN_STELLAR_STONE_CRYSTAL = createKey("ruby_basin_stellar_stone_crystal");
+		public static final ResourceKey<Block> RUBY_BASIN_AZURITE_CRYSTAL = createKey("ruby_basin_azurite_crystal");
+		public static final ResourceKey<Block> RUBY_BASIN_SHADOW_CRYSTAL = createKey("ruby_basin_shadow_crystal");
+		public static final ResourceKey<Block> VOLUCITE_BASIN_FLUORITE = createKey("volucite_basin_fluorite");
+		public static final ResourceKey<Block> VOLUCITE_BASIN_CRYSTAL = createKey("volucite_basin_crystal");
+		public static final ResourceKey<Block> VOLUCITE_BASIN_STELLAR_STONE_CRYSTAL = createKey("volucite_basin_stellar_stone_crystal");
+		public static final ResourceKey<Block> VOLUCITE_BASIN_AZURITE_CRYSTAL = createKey("volucite_basin_azurite_crystal");
+		public static final ResourceKey<Block> VOLUCITE_BASIN_SHADOW_CRYSTAL = createKey("volucite_basin_shadow_crystal");
 
 		//grass & dirt
 		public static final ResourceKey<Block> STELLAR_GRASS_BLOCK = createKey("stellar_grass_block");

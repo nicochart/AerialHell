@@ -1,12 +1,11 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "X#X",
+    "X X",
     "XXX",
     " X "
   ],
   "key": {
-    "#": "aerialhell:fluorite",
     "X": "aerialhell:ruby"
   },
   "result": {

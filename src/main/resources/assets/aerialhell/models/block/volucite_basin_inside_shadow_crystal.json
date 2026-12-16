@@ -1,0 +1,7 @@
+{
+  "parent": "aerialhell:block/template_basin_inside_emissive",
+  "textures": {
+    "inside": "aerialhell:block/volucite_basin_inside_shadow_crystal",
+    "crystals": "aerialhell:block/basin_shadow_crystal"
+  }
+}

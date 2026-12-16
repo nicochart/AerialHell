@@ -7,6 +7,11 @@
     "aerialhell:volucite_block",
     "aerialhell:raw_volucite_block",
     "aerialhell:volucite_basin",
-    "aerialhell:volucite_pedestal"
+    "aerialhell:volucite_pedestal",
+    "aerialhell:volucite_basin_fluorite",
+    "aerialhell:volucite_basin_crystal",
+    "aerialhell:volucite_basin_stellar_stone_crystal",
+    "aerialhell:volucite_basin_azurite_crystal",
+    "aerialhell:volucite_basin_shadow_crystal"
   ]
 }

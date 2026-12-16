@@ -74,6 +74,11 @@
 
     "aerialhell:stellar_stone_basin",
     "aerialhell:stellar_stone_pedestal",
+    "aerialhell:stellar_stone_basin_fluorite",
+    "aerialhell:stellar_stone_basin_crystal",
+    "aerialhell:stellar_stone_basin_stellar_stone_crystal",
+    "aerialhell:stellar_stone_basin_azurite_crystal",
+    "aerialhell:stellar_stone_basin_shadow_crystal",
 
     "#aerialhell:smoky_quartz",
     "aerialhell:smoky_quartz_ore"

@@ -3,7 +3,6 @@
   "textures": {
     "side": "aerialhell:block/ruby_basin_side",
     "top": "aerialhell:block/ruby_basin_top",
-    "inside": "aerialhell:block/ruby_basin_inside_fluorite",
-    "crystals": "aerialhell:block/basin_fluorite"
+    "inside": "aerialhell:block/ruby_basin_inside_empty"
   }
 }

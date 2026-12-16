@@ -1,0 +1,6 @@
+{
+  "multipart": [
+    { "apply": { "model": "aerialhell:block/stellar_stone_basin" } },
+    { "apply": { "model": "aerialhell:block/stellar_stone_basin_inside_crystal" } }
+  ]
+}
