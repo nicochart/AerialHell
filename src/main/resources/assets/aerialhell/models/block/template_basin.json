@@ -1,0 +1,125 @@
+{
+  "parent": "minecraft:block/block",
+  "gui_light": "front",
+  "textures": {
+    "particle": "#side"
+  },
+  "elements": [
+    {
+      "name": "foot",
+      "from": [4, 0, 4],
+      "to": [12, 2, 12],
+      "faces": {
+        "down": {"texture": "#top", "cullface": "down"},
+        "up": {"texture": "#top"},
+        "north": {"texture": "#side"},
+        "south": {"texture": "#side"},
+        "west": {"texture": "#side"},
+        "east": {"texture": "#side"}
+      }
+    },
+    {
+      "name": "neck",
+      "from": [5, 2, 5],
+      "to": [11, 4, 11],
+      "faces": {
+        "north": {"texture": "#side"},
+        "south": {"texture": "#side"},
+        "west": {"texture": "#side"},
+        "east": {"texture": "#side"}
+      }
+    },
+    {
+      "name": "bowl",
+      "from": [2, 4, 2],
+      "to": [14, 7, 14],
+      "faces": {
+        "down": {"texture": "#top"},
+        "north": {"texture": "#side"},
+        "south": {"texture": "#side"},
+        "west": {"texture": "#side"},
+        "east": {"texture": "#side"}
+      }
+    },
+    {
+      "name": "rim",
+      "from": [0, 7, 0],
+      "to": [2, 11, 16],
+      "faces": {
+        "down": {"texture": "#top"},
+        "up": {"texture": "#top"},
+        "north": {"texture": "#side", "cullface": "north"},
+        "south": {"texture": "#side", "cullface": "south"},
+        "west": {"texture": "#side", "cullface": "west"},
+        "east": {"texture": "#side"}
+      }
+    },
+    {
+      "name": "rim",
+      "from": [14, 7, 0],
+      "to": [16, 11, 16],
+      "faces": {
+        "down": {"texture": "#top"},
+        "up": {"texture": "#top"},
+        "north": {"texture": "#side", "cullface": "north"},
+        "south": {"texture": "#side", "cullface": "south"},
+        "west": {"texture": "#side"},
+        "east": {"texture": "#side", "cullface": "east"}
+      }
+    },
+    {
+      "name": "rim",
+      "from": [2, 7, 0],
+      "to": [14, 11, 2],
+      "faces": {
+        "down": {"texture": "#top"},
+        "up": {"texture": "#top"},
+        "north": {"texture": "#side", "cullface": "north"},
+        "south": {"texture": "#side"}
+      }
+    },
+    {
+      "name": "rim",
+      "from": [2, 7, 14],
+      "to": [14, 11, 16],
+      "faces": {
+        "down": {"texture": "#top"},
+        "up": {"texture": "#top"},
+        "north": {"texture": "#side"},
+        "south": {"texture": "#side", "cullface": "south"}
+      }
+    },
+    {
+      "name": "inside",
+      "from": [2, 9, 2],
+      "to": [14, 9, 14],
+      "faces": {
+        "up": {"texture": "#inside"}
+      }
+    },
+    {
+      "name": "crystals",
+      "from": [2.8, 9, 8],
+      "to": [13.2, 16, 8],
+      "rotation": {"origin": [8, 8, 8], "axis": "y", "angle": 45, "rescale": true},
+      "light_emission": 15,
+      "shade_direction_override": "up",
+      "faces": {
+        "north": {"texture": "#crystals", "uv": [2, 9, 14, 16]},
+        "south": {"texture": "#crystals", "uv": [2, 9, 14, 16]}
+      }
+    },
+    {
+      "name": "crystals",
+      "from": [8, 9, 2.8],
+      "to": [8, 16, 13.2],
+      "rotation": {"origin": [8, 8, 8], "axis": "y", "angle": 45, "rescale": true},
+      "light_emission": 15,
+      "shade_direction_override": "up",
+      "faces": {
+        "west": {"texture": "#crystals", "uv": [2, 9, 14, 16]},
+        "east": {"texture": "#crystals", "uv": [2, 9, 14, 16]}
+      }
+    }
+  ]
+}

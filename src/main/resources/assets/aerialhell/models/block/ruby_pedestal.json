@@ -1,0 +1,7 @@
+{
+  "parent": "aerialhell:block/template_pedestal",
+  "textures": {
+    "side": "aerialhell:block/ruby_pedestal_side",
+    "top": "aerialhell:block/ruby_pedestal_top"
+  }
+}

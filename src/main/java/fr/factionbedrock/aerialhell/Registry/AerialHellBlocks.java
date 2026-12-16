@@ -99,6 +99,14 @@ public class AerialHellBlocks
 	public static final DeferredBlock<ChainBlock> LUNATIC_CHAIN = BLOCKS.register(Keys.LUNATIC_CHAIN.identifier().getPath(), () -> new ChainBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_CHAIN).setId(Keys.LUNATIC_CHAIN)));
 	public static final DeferredBlock<ChainBlock> SHADOW_CHAIN = BLOCKS.register(Keys.SHADOW_CHAIN.identifier().getPath(), () -> new ShadowChainBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_CHAIN).setId(Keys.SHADOW_CHAIN)));
 
+	//basins & pedestals
+	public static final DeferredBlock<BasinBlock> STELLAR_STONE_BASIN = BLOCKS.register(Keys.STELLAR_STONE_BASIN.identifier().getPath(), () -> new BasinBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).setId(Keys.STELLAR_STONE_BASIN).lightLevel((state) -> {return 15;})));
+	public static final DeferredBlock<BasinBlock> RUBY_BASIN = BLOCKS.register(Keys.RUBY_BASIN.identifier().getPath(), () -> new BasinBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).setId(Keys.RUBY_BASIN).lightLevel((state) -> {return 15;})));
+	public static final DeferredBlock<BasinBlock> VOLUCITE_BASIN = BLOCKS.register(Keys.VOLUCITE_BASIN.identifier().getPath(), () -> new BasinBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DIAMOND_BLOCK).setId(Keys.VOLUCITE_BASIN).lightLevel((state) -> {return 15;})));
+	public static final DeferredBlock<PedestalBlock> STELLAR_STONE_PEDESTAL = BLOCKS.register(Keys.STELLAR_STONE_PEDESTAL.identifier().getPath(), () -> new PedestalBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).setId(Keys.STELLAR_STONE_PEDESTAL)));
+	public static final DeferredBlock<PedestalBlock> RUBY_PEDESTAL = BLOCKS.register(Keys.RUBY_PEDESTAL.identifier().getPath(), () -> new PedestalBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).setId(Keys.RUBY_PEDESTAL)));
+	public static final DeferredBlock<PedestalBlock> VOLUCITE_PEDESTAL = BLOCKS.register(Keys.VOLUCITE_PEDESTAL.identifier().getPath(), () -> new PedestalBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DIAMOND_BLOCK).setId(Keys.VOLUCITE_PEDESTAL)));
+
 	//grass & dirt
 	public static final DeferredBlock<StellarGrassBlock> STELLAR_GRASS_BLOCK = BLOCKS.register(Keys.STELLAR_GRASS_BLOCK.identifier().getPath(), () -> new StellarGrassBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GRASS_BLOCK).setId(Keys.STELLAR_GRASS_BLOCK)));
 	public static final DeferredBlock<Block> CHISELED_STELLAR_GRASS_BLOCK = BLOCKS.register(Keys.CHISELED_STELLAR_GRASS_BLOCK.identifier().getPath(), () -> new StellarGrassBlock(BlockBehaviour.Properties.ofFullCopy(STELLAR_GRASS_BLOCK.get()).setId(Keys.CHISELED_STELLAR_GRASS_BLOCK)));
@@ -842,6 +850,14 @@ public class AerialHellBlocks
 		public static final ResourceKey<Block> VOLUCITE_CHAIN = createKey("volucite_chain");
 		public static final ResourceKey<Block> LUNATIC_CHAIN = createKey("lunatic_chain");
 		public static final ResourceKey<Block> SHADOW_CHAIN = createKey("shadow_chain");
+
+		//basins & pedestals
+		public static final ResourceKey<Block> STELLAR_STONE_BASIN = createKey("stellar_stone_basin");
+		public static final ResourceKey<Block> RUBY_BASIN = createKey("ruby_basin");
+		public static final ResourceKey<Block> VOLUCITE_BASIN = createKey("volucite_basin");
+		public static final ResourceKey<Block> STELLAR_STONE_PEDESTAL = createKey("stellar_stone_pedestal");
+		public static final ResourceKey<Block> RUBY_PEDESTAL = createKey("ruby_pedestal");
+		public static final ResourceKey<Block> VOLUCITE_PEDESTAL = createKey("volucite_pedestal");
 
 		//grass & dirt
 		public static final ResourceKey<Block> STELLAR_GRASS_BLOCK = createKey("stellar_grass_block");

@@ -131,6 +131,13 @@
     "#aerialhell:chains",
     "#aerialhell:lantern",
 
+    "aerialhell:stellar_stone_basin",
+    "aerialhell:ruby_basin",
+    "aerialhell:volucite_basin",
+    "aerialhell:stellar_stone_pedestal",
+    "aerialhell:ruby_pedestal",
+    "aerialhell:volucite_pedestal",
+
     "aerialhell:oscillator",
     "aerialhell:freezer",
     "aerialhell:stellar_furnace"

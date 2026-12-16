@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "X#X",
+    "XXX",
+    " X "
+  ],
+  "key": {
+    "#": "aerialhell:fluorite",
+    "X": "aerialhell:stellar_stone"
+  },
+  "result": {
+    "id": "aerialhell:stellar_stone_basin",
+    "count": 3
+  }
+}

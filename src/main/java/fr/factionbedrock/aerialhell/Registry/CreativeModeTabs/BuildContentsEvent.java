@@ -42,6 +42,13 @@ public class BuildContentsEvent
             itemsToAdd.add(AerialHellItems.RUBY_CHAIN.get());
             itemsToAdd.add(AerialHellItems.VOLUCITE_CHAIN.get());
 
+            itemsToAdd.add(AerialHellItems.STELLAR_STONE_BASIN.get());
+            itemsToAdd.add(AerialHellItems.RUBY_BASIN.get());
+            itemsToAdd.add(AerialHellItems.VOLUCITE_BASIN.get());
+            itemsToAdd.add(AerialHellItems.STELLAR_STONE_PEDESTAL.get());
+            itemsToAdd.add(AerialHellItems.RUBY_PEDESTAL.get());
+            itemsToAdd.add(AerialHellItems.VOLUCITE_PEDESTAL.get());
+
             itemsToAdd.add(AerialHellItems.GIANT_ROOT.get());
 
             itemsToAdd.add(AerialHellItems.AERIAL_TREE_LOG.get());

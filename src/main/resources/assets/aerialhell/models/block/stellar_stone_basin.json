@@ -1,0 +1,9 @@
+{
+  "parent": "aerialhell:block/template_basin",
+  "textures": {
+    "side": "aerialhell:block/stellar_stone_basin_side",
+    "top": "aerialhell:block/stellar_stone_basin_top",
+    "inside": "aerialhell:block/stellar_stone_basin_inside_fluorite",
+    "crystals": "aerialhell:block/basin_fluorite"
+  }
+}

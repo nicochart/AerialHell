@@ -76,6 +76,14 @@ public class AerialHellItems
     public static final DeferredItem<Item> LUNATIC_CHAIN = ITEMS.register(Keys.LUNATIC_CHAIN.identifier().getPath(), () -> new BlockItem(AerialHellBlocks.LUNATIC_CHAIN.get(), new Item.Properties().setId(Keys.LUNATIC_CHAIN).useBlockDescriptionPrefix()));
     public static final DeferredItem<Item> SHADOW_CHAIN = ITEMS.register(Keys.SHADOW_CHAIN.identifier().getPath(), () -> new BlockItem(AerialHellBlocks.SHADOW_CHAIN.get(), new Item.Properties().setId(Keys.SHADOW_CHAIN).useBlockDescriptionPrefix()));
 
+    //basins & pedestals
+    public static final DeferredItem<Item> STELLAR_STONE_BASIN = ITEMS.register(Keys.STELLAR_STONE_BASIN.identifier().getPath(), () -> new BlockItem(AerialHellBlocks.STELLAR_STONE_BASIN.get(), new Item.Properties().setId(Keys.STELLAR_STONE_BASIN).useBlockDescriptionPrefix()));
+    public static final DeferredItem<Item> RUBY_BASIN = ITEMS.register(Keys.RUBY_BASIN.identifier().getPath(), () -> new BlockItem(AerialHellBlocks.RUBY_BASIN.get(), new Item.Properties().setId(Keys.RUBY_BASIN).useBlockDescriptionPrefix()));
+    public static final DeferredItem<Item> VOLUCITE_BASIN = ITEMS.register(Keys.VOLUCITE_BASIN.identifier().getPath(), () -> new BlockItem(AerialHellBlocks.VOLUCITE_BASIN.get(), new Item.Properties().setId(Keys.VOLUCITE_BASIN).useBlockDescriptionPrefix()));
+    public static final DeferredItem<Item> STELLAR_STONE_PEDESTAL = ITEMS.register(Keys.STELLAR_STONE_PEDESTAL.identifier().getPath(), () -> new BlockItem(AerialHellBlocks.STELLAR_STONE_PEDESTAL.get(), new Item.Properties().setId(Keys.STELLAR_STONE_PEDESTAL).useBlockDescriptionPrefix()));
+    public static final DeferredItem<Item> RUBY_PEDESTAL = ITEMS.register(Keys.RUBY_PEDESTAL.identifier().getPath(), () -> new BlockItem(AerialHellBlocks.RUBY_PEDESTAL.get(), new Item.Properties().setId(Keys.RUBY_PEDESTAL).useBlockDescriptionPrefix()));
+    public static final DeferredItem<Item> VOLUCITE_PEDESTAL = ITEMS.register(Keys.VOLUCITE_PEDESTAL.identifier().getPath(), () -> new BlockItem(AerialHellBlocks.VOLUCITE_PEDESTAL.get(), new Item.Properties().setId(Keys.VOLUCITE_PEDESTAL).useBlockDescriptionPrefix()));
+
     //grass & dirt
     public static final DeferredItem<Item> STELLAR_GRASS_BLOCK = ITEMS.register(Keys.STELLAR_GRASS_BLOCK.identifier().getPath(), () -> new BlockItem(AerialHellBlocks.STELLAR_GRASS_BLOCK.get(), new Item.Properties().setId(Keys.STELLAR_GRASS_BLOCK).useBlockDescriptionPrefix()));
     public static final DeferredItem<Item> CHISELED_STELLAR_GRASS_BLOCK = ITEMS.register(Keys.CHISELED_STELLAR_GRASS_BLOCK.identifier().getPath(), () -> new BlockItem(AerialHellBlocks.CHISELED_STELLAR_GRASS_BLOCK.get(), new Item.Properties().setId(Keys.CHISELED_STELLAR_GRASS_BLOCK).useBlockDescriptionPrefix()));
@@ -1080,6 +1088,14 @@ public class AerialHellItems
         public static final ResourceKey<Item> VOLUCITE_CHAIN = createKey("volucite_chain");
         public static final ResourceKey<Item> LUNATIC_CHAIN = createKey("lunatic_chain");
         public static final ResourceKey<Item> SHADOW_CHAIN = createKey("shadow_chain");
+
+        //basins & pedestals
+        public static final ResourceKey<Item> STELLAR_STONE_BASIN = createKey("stellar_stone_basin");
+        public static final ResourceKey<Item> RUBY_BASIN = createKey("ruby_basin");
+        public static final ResourceKey<Item> VOLUCITE_BASIN = createKey("volucite_basin");
+        public static final ResourceKey<Item> STELLAR_STONE_PEDESTAL = createKey("stellar_stone_pedestal");
+        public static final ResourceKey<Item> RUBY_PEDESTAL = createKey("ruby_pedestal");
+        public static final ResourceKey<Item> VOLUCITE_PEDESTAL = createKey("volucite_pedestal");
 
         //grass & dirt
         public static final ResourceKey<Item> STELLAR_GRASS_BLOCK = createKey("stellar_grass_block");

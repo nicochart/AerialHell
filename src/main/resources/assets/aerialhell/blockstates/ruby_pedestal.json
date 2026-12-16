@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "down=false,up=false": { "model": "aerialhell:block/ruby_pedestal" },
+    "down=false,up=true": { "model": "aerialhell:block/ruby_pedestal_bottom" },
+    "down=true,up=true": { "model": "aerialhell:block/ruby_pedestal_middle" },
+    "down=true,up=false": { "model": "aerialhell:block/ruby_pedestal_top" }
+  }
+}
