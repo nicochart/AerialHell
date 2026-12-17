@@ -3,6 +3,7 @@
   "values": [
     "aerialhell:block_updater",
     "aerialhell:block_cracker",
+    "aerialhell:block_mosser",
     "aerialhell:structure_void_placer"
   ]
 }

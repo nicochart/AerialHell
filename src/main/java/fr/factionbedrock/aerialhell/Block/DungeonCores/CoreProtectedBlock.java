@@ -52,5 +52,12 @@ public class CoreProtectedBlock extends Block implements CoreProtectedPropertyBl
 		else {return this;}
 	}
 
+	public Block getMossyVariant()
+	{
+		if (this == AerialHellBlocks.MUD_BRICKS.get()) {return AerialHellBlocks.MOSSY_MUD_BRICKS.get();}
+		else if (this == AerialHellBlocks.SHADOW_CATACOMBS_BRICKS.get()) {return AerialHellBlocks.MOSSY_SHADOW_CATACOMBS_BRICKS.get();}
+		else {return this;}
+	}
+
 	@Override public @Nullable PushReaction getPistonPushReaction(BlockState state) {return this.isProtected(state) ? PushReaction.IMMOVEABLE : super.getPistonPushReaction(state);}
 }

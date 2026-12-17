@@ -1219,6 +1219,8 @@
   "item.aerialhell.block_updater.desc" : "Обновитель блоков от nicochart (держать в основной руке)",
   "item.aerialhell.block_cracker" : "Крекер блоков",
   "item.aerialhell.block_cracker.desc" : "Крекер блоков от nicochart (ПКМ)",
+  "item.aerialhell.block_mosser" : "Замшелитель блоков",
+  "item.aerialhell.block_mosser.desc" : "Замшелитель блоков от nicochart (ПКМ)",
   "item.aerialhell.structure_void_placer" : "Установщик структурной пустоты",
   "item.aerialhell.structure_void_placer.desc" : "Установщик структурной пустоты от nicochart",
   "item.aerialhell.structure_void_placer.radius" : "Радиус : ",

@@ -48,5 +48,12 @@ public class CoreProtectedWallBlock extends WallBlock implements CoreProtectedPr
 		else {return this;}
 	}
 
+	public WallBlock getMossyVariant()
+	{
+		if (this == AerialHellBlocks.MUD_BRICKS_WALL.get()) {return AerialHellBlocks.MOSSY_MUD_BRICKS_WALL.get();}
+		else if (this == AerialHellBlocks.SHADOW_CATACOMBS_BRICKS_WALL.get()) {return AerialHellBlocks.MOSSY_SHADOW_CATACOMBS_BRICKS_WALL.get();}
+		else {return this;}
+	}
+
 	@Override public @Nullable PushReaction getPistonPushReaction(BlockState state) {return this.isProtected(state) ? PushReaction.IMMOVEABLE : super.getPistonPushReaction(state);}
 }

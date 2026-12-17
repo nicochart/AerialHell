@@ -1218,6 +1218,8 @@
   "item.aerialhell.block_updater.desc": "Nicochart Blokkfejlesztője (tartsd a Domináns kézben)",
   "item.aerialhell.block_cracker": "Blokktörő",
   "item.aerialhell.block_cracker.desc": "Nicochart Blokktörője (jobb kattintással)",
+  "item.aerialhell.block_mosser": "Blokkmohásító",
+  "item.aerialhell.block_mosser.desc": "Nicochart Blokkmohásítója (jobb kattintással)",
   "item.aerialhell.structure_void_placer" : "Struktúra Ürességlehelyező",
   "item.aerialhell.structure_void_placer.desc" : "Nicochart Strukturális Ürességlehelyezője",
   "item.aerialhell.structure_void_placer.radius" : "Sugár: ",

@@ -49,6 +49,13 @@ public class CoreProtectedStairsBlock extends StairBlock implements CoreProtecte
 		else {return this;}
 	}
 
+	public Block getMossyVariant()
+	{
+		if (this == AerialHellBlocks.MUD_BRICKS_STAIRS.get()) {return AerialHellBlocks.MOSSY_MUD_BRICKS_STAIRS.get();}
+		else if (this == AerialHellBlocks.SHADOW_CATACOMBS_BRICKS_STAIRS.get()) {return AerialHellBlocks.MOSSY_SHADOW_CATACOMBS_BRICKS_STAIRS.get();}
+		else {return this;}
+	}
+
 	@Override public @Nullable PushReaction getPistonPushReaction(BlockState state) {return this.isProtected(state) ? PushReaction.IMMOVEABLE : super.getPistonPushReaction(state);}
 }
 

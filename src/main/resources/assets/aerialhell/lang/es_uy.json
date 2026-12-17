@@ -1191,6 +1191,8 @@
   "item.aerialhell.block_updater.desc": "Actualizador de bloques de nicochart (sostener en la mano principal)",
   "item.aerialhell.block_cracker": "Agrietador de bloques",
   "item.aerialhell.block_cracker.desc": "Agrietador de bloques de nicochart (clic derecho)",
+  "item.aerialhell.block_mosser": "Musgificador de bloques",
+  "item.aerialhell.block_mosser.desc": "Musgificador de bloques de nicochart (clic derecho)",
   "item.aerialhell.structure_void_placer": "Colocador de vacío de estructura",
   "item.aerialhell.structure_void_placer.desc": "Colocador de vacío de estructura de nicochart",
   "item.aerialhell.structure_void_placer.radius": "Radio: ",

@@ -1191,6 +1191,8 @@
   "item.aerialhell.block_updater.desc" : "nicochart制作的方块更新器（手持在主手）",
   "item.aerialhell.block_cracker" : "方块破坏器",
   "item.aerialhell.block_cracker.desc" : "nicochart制作的方块破坏器（右键使用）",
+  "item.aerialhell.block_mosser" : "方块苔化器",
+  "item.aerialhell.block_mosser.desc" : "nicochart制作的方块苔化器（右键使用）",
   "item.aerialhell.structure_void_placer" : "结构空位放置器",
   "item.aerialhell.structure_void_placer.desc" : "nicochart制作的结构空位放置器",
   "item.aerialhell.structure_void_placer.radius" : "半径：",

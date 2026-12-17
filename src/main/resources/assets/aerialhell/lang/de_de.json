@@ -1219,6 +1219,8 @@
   "item.aerialhell.block_updater.desc" : "nicocharts Blockupdater (Halte in der Haupthand)",
   "item.aerialhell.block_cracker" : "Blocknacker",
   "item.aerialhell.block_cracker.desc" : "nicocharts Blockknacker (Rechtsklick)",
+  "item.aerialhell.block_mosser" : "Blockbemooser",
+  "item.aerialhell.block_mosser.desc" : "nicocharts Blockbemooser (Rechtsklick)",
   "item.aerialhell.structure_void_placer" : "Strukturleerenplatzierer",
   "item.aerialhell.structure_void_placer.desc" : "nicocharts Strukturleerenplatzierer",
   "item.aerialhell.structure_void_placer.radius" : "Radius: ",
