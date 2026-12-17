@@ -519,6 +519,9 @@ public class AerialHellBlocks
 	public static final DeferredBlock<Block> STELLAR_WHEAT = BLOCKS.register(Keys.STELLAR_WHEAT.identifier().getPath(), () -> new StellarCropBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT).setId(Keys.STELLAR_WHEAT)));
 	public static final DeferredBlock<Block> BLUE_MEANIE_CROP = BLOCKS.register(Keys.BLUE_MEANIE_CROP.identifier().getPath(), () -> new StellarCropBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT).setId(Keys.BLUE_MEANIE_CROP)));
 
+	//hay
+	public static final DeferredBlock<HayBlock> STELLAR_HAY_BLOCK = BLOCKS.register(Keys.STELLAR_HAY_BLOCK.identifier().getPath(), () -> new HayBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.HAY_BLOCK).mapColor(MapColor.COLOR_LIGHT_BLUE).setId(Keys.STELLAR_HAY_BLOCK)));
+
 	//vertical growing plants
 	public static final DeferredBlock<VerticalGrowingPlantBlock> CLIMBING_VINE = BLOCKS.register(Keys.CLIMBING_VINE.identifier().getPath(), () -> new VerticalGrowingPlantBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SUGAR_CANE).setId(Keys.CLIMBING_VINE), 4));
 	public static final DeferredBlock<VerticalGrowingPlantBlock> STELLAR_SUGAR_CANE = BLOCKS.register(Keys.STELLAR_SUGAR_CANE.identifier().getPath(), () -> new VerticalGrowingPlantBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SUGAR_CANE).setId(Keys.STELLAR_SUGAR_CANE), 5));
@@ -1287,6 +1290,9 @@ public class AerialHellBlocks
 		//crops
 		public static final ResourceKey<Block> STELLAR_WHEAT = createKey("stellar_wheat");
 		public static final ResourceKey<Block> BLUE_MEANIE_CROP = createKey("blue_meanie_crop");
+
+		//hay
+		public static final ResourceKey<Block> STELLAR_HAY_BLOCK = createKey("stellar_hay_block");
 
 		//vertical growing plants
 		public static final ResourceKey<Block> CLIMBING_VINE = createKey("climbing_vine");

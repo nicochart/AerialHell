@@ -187,6 +187,7 @@ public class BuildContentsEvent
             itemsToAdd.add(AerialHellItems.SHADOW_GRASS_BLOCK.get());
             itemsToAdd.add(AerialHellItems.STELLAR_MOSS_BLOCK.get());
             itemsToAdd.add(AerialHellItems.STELLAR_MOSS_CARPET.get());
+            itemsToAdd.add(AerialHellItems.STELLAR_HAY_BLOCK.get());
 
             itemsToAdd.add(AerialHellItems.SLIPPERY_SAND.get());
             itemsToAdd.add(AerialHellItems.SLIPPERY_SAND_STONE.get());

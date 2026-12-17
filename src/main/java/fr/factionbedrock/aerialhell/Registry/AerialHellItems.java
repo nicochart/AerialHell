@@ -100,6 +100,9 @@ public class AerialHellItems
     public static final DeferredItem<Item> STELLAR_MOSS_BLOCK = ITEMS.register(Keys.STELLAR_MOSS_BLOCK.identifier().getPath(), () -> new BlockItem(AerialHellBlocks.STELLAR_MOSS_BLOCK.get(), new Item.Properties().setId(Keys.STELLAR_MOSS_BLOCK).useBlockDescriptionPrefix().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
     public static final DeferredItem<Item> STELLAR_MOSS_CARPET = ITEMS.register(Keys.STELLAR_MOSS_CARPET.identifier().getPath(), () -> new BlockItem(AerialHellBlocks.STELLAR_MOSS_CARPET.get(), new Item.Properties().setId(Keys.STELLAR_MOSS_CARPET).useBlockDescriptionPrefix().compostable(ContextIntProviders.COMPOSTABLE_LOW)));
 
+    //hay
+    public static final DeferredItem<Item> STELLAR_HAY_BLOCK = ITEMS.register(Keys.STELLAR_HAY_BLOCK.identifier().getPath(), () -> new BlockItem(AerialHellBlocks.STELLAR_HAY_BLOCK.get(), new Item.Properties().setId(Keys.STELLAR_HAY_BLOCK).useBlockDescriptionPrefix().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH)));
+
     //slippery sand
     public static final DeferredItem<Item> SLIPPERY_SAND = ITEMS.register(Keys.SLIPPERY_SAND.identifier().getPath(), () -> new BlockItem(AerialHellBlocks.SLIPPERY_SAND.get(), new Item.Properties().setId(Keys.SLIPPERY_SAND).useBlockDescriptionPrefix()));
     public static final DeferredItem<Item> SLIPPERY_SAND_STONE = ITEMS.register(Keys.SLIPPERY_SAND_STONE.identifier().getPath(), () -> new BlockItem(AerialHellBlocks.SLIPPERY_SAND_STONE.get(), new Item.Properties().setId(Keys.SLIPPERY_SAND_STONE).useBlockDescriptionPrefix()));
@@ -1112,6 +1115,9 @@ public class AerialHellItems
         //moss
         public static final ResourceKey<Item> STELLAR_MOSS_BLOCK = createKey("stellar_moss_block");
         public static final ResourceKey<Item> STELLAR_MOSS_CARPET = createKey("stellar_moss_carpet");
+
+        //hay
+        public static final ResourceKey<Item> STELLAR_HAY_BLOCK = createKey("stellar_hay_block");
 
         //slippery sand
         public static final ResourceKey<Item> SLIPPERY_SAND = createKey("slippery_sand");
