@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "aerialhell:smoky_quartz_block"
+  },
+  "result": {
+    "id": "aerialhell:smoky_quartz_wall",
+    "count": 6
+  }
+}

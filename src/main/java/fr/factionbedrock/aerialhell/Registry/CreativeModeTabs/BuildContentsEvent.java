@@ -163,6 +163,7 @@ public class BuildContentsEvent
             itemsToAdd.add(AerialHellItems.STELLAR_STONE_BRICKS.get());
             itemsToAdd.add(AerialHellItems.MOSSY_STELLAR_STONE_BRICKS.get());
             itemsToAdd.add(AerialHellItems.CRACKED_STELLAR_STONE_BRICKS.get());
+            itemsToAdd.add(AerialHellItems.SMOOTH_STELLAR_STONE.get());
             itemsToAdd.add(AerialHellItems.GLAUCOPHANITE.get());
             itemsToAdd.add(AerialHellItems.POLISHED_GLAUCOPHANITE.get());
 
@@ -252,6 +253,8 @@ public class BuildContentsEvent
             itemsToAdd.add(AerialHellItems.SMOOTH_SMOKY_QUARTZ_SLAB.get());
             itemsToAdd.add(AerialHellItems.SMOKY_QUARTZ_STAIRS.get());
             itemsToAdd.add(AerialHellItems.SMOOTH_SMOKY_QUARTZ_STAIRS.get());
+            itemsToAdd.add(AerialHellItems.SMOKY_QUARTZ_WALL.get());
+            itemsToAdd.add(AerialHellItems.SMOOTH_SMOKY_QUARTZ_WALL.get());
 
             itemsToAdd.add(AerialHellItems.IRON_STELLAR_ORE.get());
             itemsToAdd.add(AerialHellItems.GOLD_STELLAR_ORE.get());
@@ -348,6 +351,7 @@ public class BuildContentsEvent
             itemsToAdd.add(AerialHellItems.MOSSY_STELLAR_COBBLESTONE_WALL.get());
             itemsToAdd.add(AerialHellItems.MOSSY_STELLAR_STONE_BRICKS_WALL.get());
             itemsToAdd.add(AerialHellItems.CRACKED_STELLAR_STONE_BRICKS_WALL.get());
+            itemsToAdd.add(AerialHellItems.SMOOTH_STELLAR_STONE_WALL.get());
             itemsToAdd.add(AerialHellItems.SLIPPERY_SAND_STONE_WALL.get());
             itemsToAdd.add(AerialHellItems.SLIPPERY_SAND_STONE_BRICKS_WALL.get());
             itemsToAdd.add(AerialHellItems.CRACKED_SLIPPERY_SAND_STONE_BRICKS_WALL.get());
@@ -387,6 +391,7 @@ public class BuildContentsEvent
             itemsToAdd.add(AerialHellItems.STELLAR_STONE_BUTTON.get());
             itemsToAdd.add(AerialHellItems.STELLAR_COBBLESTONE_BUTTON.get());
             itemsToAdd.add(AerialHellItems.STELLAR_STONE_BRICKS_BUTTON.get());
+            itemsToAdd.add(AerialHellItems.SMOOTH_STELLAR_STONE_BUTTON.get());
             itemsToAdd.add(AerialHellItems.SLIPPERY_SAND_STONE_BUTTON.get());
             itemsToAdd.add(AerialHellItems.SLIPPERY_SAND_STONE_BRICKS_BUTTON.get());
             itemsToAdd.add(AerialHellItems.AERIAL_TREE_BUTTON.get());
@@ -429,6 +434,7 @@ public class BuildContentsEvent
             itemsToAdd.add(AerialHellItems.MOSSY_STELLAR_COBBLESTONE_SLAB.get());
             itemsToAdd.add(AerialHellItems.MOSSY_STELLAR_STONE_BRICKS_SLAB.get());
             itemsToAdd.add(AerialHellItems.CRACKED_STELLAR_STONE_BRICKS_SLAB.get());
+            itemsToAdd.add(AerialHellItems.SMOOTH_STELLAR_STONE_SLAB.get());
             itemsToAdd.add(AerialHellItems.SLIPPERY_SAND_STONE_SLAB.get());
             itemsToAdd.add(AerialHellItems.SLIPPERY_SAND_STONE_BRICKS_SLAB.get());
             itemsToAdd.add(AerialHellItems.CRACKED_SLIPPERY_SAND_STONE_BRICKS_SLAB.get());
@@ -450,6 +456,7 @@ public class BuildContentsEvent
             itemsToAdd.add(AerialHellItems.MOSSY_STELLAR_COBBLESTONE_STAIRS.get());
             itemsToAdd.add(AerialHellItems.MOSSY_STELLAR_STONE_BRICKS_STAIRS.get());
             itemsToAdd.add(AerialHellItems.CRACKED_STELLAR_STONE_BRICKS_STAIRS.get());
+            itemsToAdd.add(AerialHellItems.SMOOTH_STELLAR_STONE_STAIRS.get());
             itemsToAdd.add(AerialHellItems.SLIPPERY_SAND_STONE_STAIRS.get());
             itemsToAdd.add(AerialHellItems.SLIPPERY_SAND_STONE_BRICKS_STAIRS.get());
             itemsToAdd.add(AerialHellItems.CRACKED_SLIPPERY_SAND_STONE_BRICKS_STAIRS.get());

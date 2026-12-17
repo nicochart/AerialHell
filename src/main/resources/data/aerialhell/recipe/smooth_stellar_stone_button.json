@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "wooden_button",
+  "ingredients": [
+    "aerialhell:smooth_stellar_stone"
+  ],
+  "result": {
+    "id": "aerialhell:smooth_stellar_stone_button"
+  }
+}

@@ -15,6 +15,7 @@
     "#aerialhell:stone_ghost_blocks",
 
     "aerialhell:stellar_stone",
+    "aerialhell:smooth_stellar_stone",
     "aerialhell:mossy_stellar_stone",
     "aerialhell:stellar_cobblestone",
     "aerialhell:mossy_stellar_cobblestone",
@@ -33,6 +34,7 @@
     "aerialhell:stellar_portal_frame_block",
 
     "aerialhell:stellar_stone_button",
+    "aerialhell:smooth_stellar_stone_button",
     "aerialhell:stellar_cobblestone_button",
     "aerialhell:slippery_sand_stone_button",
     "aerialhell:slippery_sand_stone_bricks_button",
@@ -47,6 +49,7 @@
     "aerialhell:glaucophanite_pressure_plate",
 
     "aerialhell:stellar_stone_slab",
+    "aerialhell:smooth_stellar_stone_slab",
     "aerialhell:stellar_cobblestone_slab",
     "aerialhell:stellar_stone_bricks_slab",
     "aerialhell:mossy_stellar_stone_slab",
@@ -61,6 +64,7 @@
     "aerialhell:magmatic_gel_slab",
 
     "aerialhell:stellar_stone_stairs",
+    "aerialhell:smooth_stellar_stone_stairs",
     "aerialhell:stellar_cobblestone_stairs",
     "aerialhell:stellar_stone_bricks_stairs",
     "aerialhell:mossy_stellar_stone_stairs",
@@ -75,6 +79,7 @@
     "aerialhell:magmatic_gel_stairs",
 
     "aerialhell:stellar_stone_wall",
+    "aerialhell:smooth_stellar_stone_wall",
     "aerialhell:mossy_stellar_stone_wall",
     "aerialhell:mossy_stellar_cobblestone_wall",
     "aerialhell:stellar_cobblestone_wall",
