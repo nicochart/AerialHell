@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "X X",
+    "XXX",
+    " X "
+  ],
+  "key": {
+    "X": "aerialhell:ruby"
+  },
+  "result": {
+    "id": "aerialhell:ruby_basin",
+    "count": 3
+  }
+}

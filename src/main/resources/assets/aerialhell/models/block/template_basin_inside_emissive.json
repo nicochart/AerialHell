@@ -1,0 +1,64 @@
+{
+  "textures": {
+    "particle": "#inside"
+  },
+  "elements": [
+    {
+      "name": "inside",
+      "from": [2, 9.1, 2],
+      "to": [14, 9.1, 14],
+      "light_emission": 15,
+      "faces": {
+        "up": {"texture": "#inside"}
+      }
+    },
+    {
+      "name": "crystals",
+      "from": [2.8, 9, 8],
+      "to": [8, 16, 8],
+      "rotation": {"origin": [8, 8, 8], "axis": "y", "angle": 45, "rescale": true},
+      "light_emission": 15,
+      "shade_direction_override": "up",
+      "faces": {
+        "north": {"texture": "#crystals", "uv": [8, 9, 14, 16]},
+        "south": {"texture": "#crystals", "uv": [2, 9, 8, 16]}
+      }
+    },
+    {
+      "name": "crystals",
+      "from": [8, 9, 8],
+      "to": [13.2, 16, 8],
+      "rotation": {"origin": [8, 8, 8], "axis": "y", "angle": 45, "rescale": true},
+      "light_emission": 15,
+      "shade_direction_override": "up",
+      "faces": {
+        "north": {"texture": "#crystals", "uv": [2, 9, 8, 16]},
+        "south": {"texture": "#crystals", "uv": [8, 9, 14, 16]}
+      }
+    },
+    {
+      "name": "crystals",
+      "from": [8, 9, 2.8],
+      "to": [8, 16, 8],
+      "rotation": {"origin": [8, 8, 8], "axis": "y", "angle": 45, "rescale": true},
+      "light_emission": 15,
+      "shade_direction_override": "up",
+      "faces": {
+        "west": {"texture": "#crystals", "uv": [2, 9, 8, 16]},
+        "east": {"texture": "#crystals", "uv": [8, 9, 14, 16]}
+      }
+    },
+    {
+      "name": "crystals",
+      "from": [8, 9, 8],
+      "to": [8, 16, 13.2],
+      "rotation": {"origin": [8, 8, 8], "axis": "y", "angle": 45, "rescale": true},
+      "light_emission": 15,
+      "shade_direction_override": "up",
+      "faces": {
+        "west": {"texture": "#crystals", "uv": [8, 9, 14, 16]},
+        "east": {"texture": "#crystals", "uv": [2, 9, 8, 16]}
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "multipart": [
+    { "apply": { "model": "aerialhell:block/ruby_basin" } },
+    { "apply": { "model": "aerialhell:block/ruby_basin_inside_shadow_crystal" } }
+  ]
+}

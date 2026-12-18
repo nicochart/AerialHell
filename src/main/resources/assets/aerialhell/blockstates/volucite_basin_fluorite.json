@@ -1,0 +1,6 @@
+{
+  "multipart": [
+    { "apply": { "model": "aerialhell:block/volucite_basin" } },
+    { "apply": { "model": "aerialhell:block/volucite_basin_inside_fluorite" } }
+  ]
+}

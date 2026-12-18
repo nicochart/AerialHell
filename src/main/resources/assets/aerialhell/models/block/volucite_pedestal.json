@@ -1,0 +1,7 @@
+{
+  "parent": "aerialhell:block/template_pedestal",
+  "textures": {
+    "side": "aerialhell:block/volucite_pedestal_side",
+    "top": "aerialhell:block/volucite_pedestal_top"
+  }
+}

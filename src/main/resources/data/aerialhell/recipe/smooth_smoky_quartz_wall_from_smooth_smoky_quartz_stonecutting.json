@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "aerialhell:smooth_smoky_quartz",
+  "result": {
+    "count": 1,
+    "id": "aerialhell:smooth_smoky_quartz_wall"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "aerialhell:block/template_basin_inside",
+  "textures": {
+    "inside": "aerialhell:block/volucite_basin_inside_azurite_crystal",
+    "crystals": "aerialhell:block/basin_azurite_crystal"
+  }
+}

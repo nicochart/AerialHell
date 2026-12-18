@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XXX",
+    " X ",
+    "XXX"
+  ],
+  "key": {
+    "X": "aerialhell:stellar_stone"
+  },
+  "result": {
+    "id": "aerialhell:stellar_stone_pedestal",
+    "count": 6
+  }
+}

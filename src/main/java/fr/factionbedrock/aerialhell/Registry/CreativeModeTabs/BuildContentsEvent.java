@@ -40,6 +40,13 @@ public class BuildContentsEvent
             entries.accept(AerialHellItems.RUBY_CHAIN);
             entries.accept(AerialHellItems.VOLUCITE_CHAIN);
 
+            entries.accept(AerialHellItems.STELLAR_STONE_BASIN);
+            entries.accept(AerialHellItems.RUBY_BASIN);
+            entries.accept(AerialHellItems.VOLUCITE_BASIN);
+            entries.accept(AerialHellItems.STELLAR_STONE_PEDESTAL);
+            entries.accept(AerialHellItems.RUBY_PEDESTAL);
+            entries.accept(AerialHellItems.VOLUCITE_PEDESTAL);
+
             entries.accept(AerialHellItems.GIANT_ROOT);
 
             entries.accept(AerialHellItems.AERIAL_TREE_LOG);
@@ -154,6 +161,7 @@ public class BuildContentsEvent
             entries.accept(AerialHellItems.STELLAR_STONE_BRICKS);
             entries.accept(AerialHellItems.MOSSY_STELLAR_STONE_BRICKS);
             entries.accept(AerialHellItems.CRACKED_STELLAR_STONE_BRICKS);
+            entries.accept(AerialHellItems.SMOOTH_STELLAR_STONE);
             entries.accept(AerialHellItems.GLAUCOPHANITE);
             entries.accept(AerialHellItems.POLISHED_GLAUCOPHANITE);
 
@@ -178,6 +186,7 @@ public class BuildContentsEvent
             entries.accept(AerialHellItems.SHADOW_GRASS_BLOCK);
             entries.accept(AerialHellItems.STELLAR_MOSS_BLOCK);
             entries.accept(AerialHellItems.STELLAR_MOSS_CARPET);
+            entries.accept(AerialHellItems.STELLAR_HAY_BLOCK);
 
             entries.accept(AerialHellItems.SLIPPERY_SAND);
             entries.accept(AerialHellItems.SLIPPERY_SAND_STONE);
@@ -242,6 +251,8 @@ public class BuildContentsEvent
             entries.accept(AerialHellItems.SMOOTH_SMOKY_QUARTZ_SLAB);
             entries.accept(AerialHellItems.SMOKY_QUARTZ_STAIRS);
             entries.accept(AerialHellItems.SMOOTH_SMOKY_QUARTZ_STAIRS);
+            entries.accept(AerialHellItems.SMOKY_QUARTZ_WALL);
+            entries.accept(AerialHellItems.SMOOTH_SMOKY_QUARTZ_WALL);
 
             entries.accept(AerialHellItems.IRON_STELLAR_ORE);
             entries.accept(AerialHellItems.GOLD_STELLAR_ORE);
@@ -338,6 +349,7 @@ public class BuildContentsEvent
             entries.accept(AerialHellItems.MOSSY_STELLAR_COBBLESTONE_WALL);
             entries.accept(AerialHellItems.MOSSY_STELLAR_STONE_BRICKS_WALL);
             entries.accept(AerialHellItems.CRACKED_STELLAR_STONE_BRICKS_WALL);
+            entries.accept(AerialHellItems.SMOOTH_STELLAR_STONE_WALL);
             entries.accept(AerialHellItems.SLIPPERY_SAND_STONE_WALL);
             entries.accept(AerialHellItems.SLIPPERY_SAND_STONE_BRICKS_WALL);
             entries.accept(AerialHellItems.CRACKED_SLIPPERY_SAND_STONE_BRICKS_WALL);
@@ -377,6 +389,7 @@ public class BuildContentsEvent
             entries.accept(AerialHellItems.STELLAR_STONE_BUTTON);
             entries.accept(AerialHellItems.STELLAR_COBBLESTONE_BUTTON);
             entries.accept(AerialHellItems.STELLAR_STONE_BRICKS_BUTTON);
+            entries.accept(AerialHellItems.SMOOTH_STELLAR_STONE_BUTTON);
             entries.accept(AerialHellItems.SLIPPERY_SAND_STONE_BUTTON);
             entries.accept(AerialHellItems.SLIPPERY_SAND_STONE_BRICKS_BUTTON);
             entries.accept(AerialHellItems.AERIAL_TREE_BUTTON);
@@ -419,6 +432,7 @@ public class BuildContentsEvent
             entries.accept(AerialHellItems.MOSSY_STELLAR_COBBLESTONE_SLAB);
             entries.accept(AerialHellItems.MOSSY_STELLAR_STONE_BRICKS_SLAB);
             entries.accept(AerialHellItems.CRACKED_STELLAR_STONE_BRICKS_SLAB);
+            entries.accept(AerialHellItems.SMOOTH_STELLAR_STONE_SLAB);
             entries.accept(AerialHellItems.SLIPPERY_SAND_STONE_SLAB);
             entries.accept(AerialHellItems.SLIPPERY_SAND_STONE_BRICKS_SLAB);
             entries.accept(AerialHellItems.CRACKED_SLIPPERY_SAND_STONE_BRICKS_SLAB);
@@ -440,6 +454,7 @@ public class BuildContentsEvent
             entries.accept(AerialHellItems.MOSSY_STELLAR_COBBLESTONE_STAIRS);
             entries.accept(AerialHellItems.MOSSY_STELLAR_STONE_BRICKS_STAIRS);
             entries.accept(AerialHellItems.CRACKED_STELLAR_STONE_BRICKS_STAIRS);
+            entries.accept(AerialHellItems.SMOOTH_STELLAR_STONE_STAIRS);
             entries.accept(AerialHellItems.SLIPPERY_SAND_STONE_STAIRS);
             entries.accept(AerialHellItems.SLIPPERY_SAND_STONE_BRICKS_STAIRS);
             entries.accept(AerialHellItems.CRACKED_SLIPPERY_SAND_STONE_BRICKS_STAIRS);

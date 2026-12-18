@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "aerialhell:stellar_stone",
+  "result": {
+    "count": 1,
+    "id": "aerialhell:stellar_stone_pedestal"
+  }
+}
