@@ -10,6 +10,15 @@
 	"projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "location": "aerialhell:volucite_castle/ground_floor/pattern/nw_pattern1_4_cornerset1",
+        "processors": "minecraft:empty",
+	"projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
     }
   ]
 }
