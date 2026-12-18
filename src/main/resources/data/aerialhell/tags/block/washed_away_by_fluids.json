@@ -2,6 +2,52 @@
   "replace": false,
   "values":
   [
-    "aerialhell:stellar_moss_carpet"
+    "aerialhell:stellar_moss_carpet",
+
+    "aerialhell:crystallized_torch",
+    "aerialhell:crystallized_wall_torch",
+    "aerialhell:fluorite_torch",
+    "aerialhell:fluorite_wall_torch",
+    "aerialhell:volucite_torch",
+    "aerialhell:volucite_wall_torch",
+    "aerialhell:shadow_torch",
+    "aerialhell:shadow_wall_torch",
+
+    "#aerialhell:aerialhell_flowers",
+    "#aerialhell:aerialhell_shrooms",
+    "#aerialhell:ferns",
+    "#aerialhell:roots",
+    "#aerialhell:clovers",
+
+    "aerialhell:stellar_grass",
+    "aerialhell:stellar_grass_ball",
+    "aerialhell:stellar_tall_grass",
+    "aerialhell:stellar_very_tall_grass",
+    "aerialhell:stellar_dead_bush",
+    "aerialhell:brambles",
+    "aerialhell:shadow_grass",
+    "aerialhell:shadow_grass_ball",
+    "aerialhell:shadow_brambles",
+    "aerialhell:purplish_stellar_grass",
+    "aerialhell:glowing_stellar_grass",
+
+    "aerialhell:full_moon_plant",
+    "aerialhell:full_moon_flower",
+
+    "aerialhell:aerial_berry_bush",
+    "aerialhell:vibrant_aerial_berry_bush",
+    "aerialhell:stellar_wheat",
+    "aerialhell:blue_meanie_crop",
+
+    "aerialhell:climbing_vine",
+    "aerialhell:glowing_stick_fruit_vines",
+    "aerialhell:glowing_stick_fruit_vines_plant",
+    "aerialhell:blossoming_vines",
+    "aerialhell:blossoming_vines_plant",
+
+    "aerialhell:thorny_cobweb",
+    "aerialhell:mud_bone_pile_block",
+
+    "aerialhell:liquid_of_the_gods"
   ]
 }
